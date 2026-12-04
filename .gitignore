@@ -32,3 +32,6 @@ captures/
 node_modules/
 .venv/
 reference/
+
+# Local planning notes
+PLAN.md

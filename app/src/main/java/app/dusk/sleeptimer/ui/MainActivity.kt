@@ -215,14 +215,15 @@ private fun HomeScreen(model: SettingsModel) {
                 Spacer(Modifier.height(if (issues.isEmpty()) 8.dp else 24.dp))
 
                 // AnimatedContent cross-fades between the two layouts when the timer starts or stops.
+                // contentKey: only animate when switching between idle and running, not on every extension.
                 AnimatedContent(
-                    targetState = state is TimerState.Running,
+                    targetState = state,
+                    contentKey = { it is TimerState.Running },
                     transitionSpec = { (fadeIn() + scaleIn(initialScale = 0.92f)) togetherWith fadeOut() },
                     label = "panel",
-                ) { running ->
-                    val current = state
-                    if (running && current is TimerState.Running) {
-                        RunningPanel(current, fading, now)
+                ) { shown ->
+                    if (shown is TimerState.Running) {
+                        RunningPanel(shown, fading, now)
                     } else {
                         SetupPanel(model, now) { ms ->
                             if (Build.VERSION.SDK_INT >= 33 && SetupIssue.NOTIFICATIONS in issues) {
