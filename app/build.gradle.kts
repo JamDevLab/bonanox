@@ -71,6 +71,9 @@ android {
         unitTests {
             isIncludeAndroidResources = true
             all { test ->
+                // One test JVM with a fixed heap, so Robolectric can't eat all memory on small machines.
+                test.maxHeapSize = "1g"
+                test.maxParallelForks = 1
                 // Screenshot tests are slow; they only run with -Pscreenshots (see README).
                 if (!project.hasProperty("screenshots")) test.exclude("**/screenshots/**")
             }
