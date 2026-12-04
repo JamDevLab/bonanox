@@ -21,6 +21,7 @@ import app.dusk.sleeptimer.R
 import app.dusk.sleeptimer.core.Fade
 import app.dusk.sleeptimer.core.Phase
 import app.dusk.sleeptimer.core.TimeCalc
+import app.dusk.sleeptimer.core.TimerButtons
 import app.dusk.sleeptimer.core.TimerLogic
 import app.dusk.sleeptimer.core.TimerState
 import app.dusk.sleeptimer.lock.ScreenLocker
@@ -41,17 +42,17 @@ import java.time.ZoneId
  *
  * Why a foreground service: Android freezes or kills background apps quickly. A foreground service
  * (with its mandatory notification) keeps the process alive. Because the CPU may still sleep while the
- * screen is off, the actual wake-up comes from an AlarmManager alarm ([scheduleAlarm]); an in-process
- * coroutine is only a backup.
+ * screen is off, the actual wake-ups come from AlarmManager alarms; an in-process coroutine is only a backup.
  *
- * All commands arrive as Intents with an action (start, extend, cancel, wake), which also makes the
- * notification buttons and the alarm simple PendingIntents.
+ * All commands arrive as Intents with an action (start, adjust, cancel, wake). That makes notification
+ * buttons, widget buttons, the quick settings tile and the alarm all simple PendingIntents.
  */
 class TimerService : Service() {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private lateinit var settings: AppSettings
     private lateinit var media: MediaController
+    private lateinit var watcher: AwakeWatcher
 
     private var backupJob: Job? = null
     private var fadeJob: Job? = null
@@ -65,29 +66,31 @@ class TimerService : Service() {
         super.onCreate()
         settings = AppSettings(this)
         media = MediaController(this)
+        watcher = AwakeWatcher(this) {
+            // Shake or screen turned on near the end: the user is still awake.
+            buzz()
+            adjust(settings.quickExtendMin * MINUTE)
+        }
         TimerStore.load(this)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        val now = System.currentTimeMillis()
         when (intent?.action) {
             ACTION_START -> {
-                val ms = intent.getLongExtra(EXTRA_MS, 0)
                 resetFade()
-                TimerStore.set(this, TimerLogic.start(now, ms))
+                TimerStore.set(this, TimerLogic.start(System.currentTimeMillis(), intent.getLongExtra(EXTRA_MS, 0)))
                 onStateChanged()
             }
-            ACTION_EXTEND -> {
-                val state = TimerStore.state.value
-                if (state is TimerState.Running && finishJob == null) {
-                    resetFade()
-                    TimerStore.set(this, TimerLogic.extend(state, now, intent.getLongExtra(EXTRA_MS, 0)))
-                    onStateChanged()
-                } else {
-                    stopIfIdle()
-                }
+            ACTION_ADJUST -> {
+                // Can arrive via startForegroundService (tile, widget), so always promote first.
+                goForeground()
+                adjust(intent.getLongExtra(EXTRA_MS, 0))
+                stopIfIdle()
             }
-            ACTION_CANCEL -> stopTimer()
+            ACTION_CANCEL -> {
+                goForeground()
+                stopTimer()
+            }
             else -> {
                 // ACTION_WAKE from the alarm, or a resume from the UI after the process was restarted.
                 goForeground()
@@ -98,38 +101,59 @@ class TimerService : Service() {
     }
 
     override fun onDestroy() {
+        watcher.stop()
         scope.cancel()
         ScreenLocker.restoreTimeout(this)
         releaseWakeLock()
         super.onDestroy()
     }
 
-    /** Re-evaluates what to do after any change: count, fade or finish. */
+    private fun adjust(deltaMs: Long) {
+        val state = TimerStore.state.value
+        if (state !is TimerState.Running || finishJob != null || deltaMs == 0L) return
+        resetFade()
+        TimerStore.set(this, TimerLogic.adjust(state, System.currentTimeMillis(), deltaMs))
+        onStateChanged()
+    }
+
+    /** Re-evaluates what to do after any change: count, watch, fade or finish. */
     private fun onStateChanged() {
         val state = TimerStore.state.value as? TimerState.Running ?: return stopTimer()
+        val now = System.currentTimeMillis()
+        val fadeMs = settings.fadeMs
+        val windowMs = settings.attentiveMs
         goForeground()
-        when (TimerLogic.phase(state, System.currentTimeMillis(), settings.fadeMs)) {
+        updateWatcher(state, now, fadeMs, windowMs)
+        when (TimerLogic.phase(state, now, fadeMs)) {
             Phase.IDLE -> stopTimer()
-            Phase.COUNTING -> {
-                val wakeAt = TimerLogic.nextWakeAt(state, settings.fadeMs)
+            Phase.COUNTING, Phase.FADING -> {
+                val wakeAt = TimerLogic.nextWakeAt(state, now, fadeMs, windowMs)
                 scheduleAlarm(this, wakeAt)
                 backupJob?.cancel()
                 backupJob = scope.launch {
                     delay(wakeAt - System.currentTimeMillis())
                     onStateChanged()
                 }
-            }
-            Phase.FADING -> {
-                scheduleAlarm(this, state.endAt)
-                startFade(state)
+                if (TimerLogic.phase(state, now, fadeMs) == Phase.FADING) startFade(state)
             }
             Phase.DUE -> finish()
         }
     }
 
+    private fun updateWatcher(state: TimerState.Running, now: Long, fadeMs: Long, windowMs: Long) {
+        val attentive = windowMs > 0 && TimerLogic.isAttentive(state, now, fadeMs, windowMs)
+        if (attentive && !watcher.isActive) {
+            // Keep the CPU awake so sensor events and the countdown keep running with the screen off.
+            acquireWakeLock(state.remainingMs(now) + 30_000)
+            watcher.start(shake = settings.shakeEnabled, screen = settings.awakeEnabled)
+        } else if (!attentive && watcher.isActive) {
+            watcher.stop()
+        }
+    }
+
     private fun startFade(state: TimerState.Running) {
         if (fadeJob?.isActive == true) return
-        acquireWakeLock(settings.fadeMs + 30_000)
+        if (wakeLock?.isHeld != true) acquireWakeLock(state.remainingMs(System.currentTimeMillis()) + 30_000)
         originalVolume = media.musicVolume
         TimerStore.fading.value = true
         updateNotification()
@@ -150,13 +174,14 @@ class TimerService : Service() {
     /** Pause playback, restore volume, lock the screen, stop. */
     private fun finish() {
         if (finishJob != null) return
+        watcher.stop()
         acquireWakeLock(15_000)
         backupJob?.cancel()
         finishJob = scope.launch {
             media.pausePlayback()
             // Restore the volume for next time, but only if playback really stopped,
             // otherwise the sleeping user would get the music back at full volume.
-            if (originalVolume >= 0 && !media.isPlaying) media.setMusicVolume(originalVolume)
+            if (settings.restoreVolume && originalVolume >= 0 && !media.isPlaying) media.setMusicVolume(originalVolume)
             originalVolume = -1
             if (settings.lockEnabled) lockScreen()
             stopTimer()
@@ -181,7 +206,7 @@ class TimerService : Service() {
         }
     }
 
-    /** Undo an ongoing fade (used when the timer is extended or cancelled). */
+    /** Undo an ongoing fade (used when the timer is adjusted or cancelled). */
     private fun resetFade() {
         fadeJob?.cancel()
         fadeJob = null
@@ -193,6 +218,7 @@ class TimerService : Service() {
     private fun stopTimer() {
         if (finishJob?.isActive != true) resetFade() else TimerStore.fading.value = false
         finishJob = null
+        watcher.stop()
         backupJob?.cancel()
         cancelAlarm(this)
         TimerStore.set(this, TimerState.Idle)
@@ -238,21 +264,14 @@ class TimerService : Service() {
                 .setShowWhen(true)
                 .setUsesChronometer(true)
                 .setChronometerCountDown(true)
-                .addAction(0, getString(R.string.plus_minutes, 5), commandIntent(ACTION_EXTEND, 5 * MINUTE, 1))
-                .addAction(0, getString(R.string.plus_minutes, 15), commandIntent(ACTION_EXTEND, 15 * MINUTE, 2))
-                .addAction(0, getString(R.string.stop), commandIntent(ACTION_CANCEL, 0, 3))
+            settings.timerButtons.forEachIndexed { i, minutes ->
+                builder.addAction(0, buttonLabel(this, minutes), buttonIntent(this, minutes, REQ_NOTIFICATION + i))
+            }
         } else {
             builder.setContentTitle(getString(R.string.app_name))
         }
         return builder.build()
     }
-
-    private fun commandIntent(action: String, ms: Long, requestCode: Int): PendingIntent =
-        PendingIntent.getService(
-            this, requestCode,
-            Intent(this, TimerService::class.java).setAction(action).putExtra(EXTRA_MS, ms),
-            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
-        )
 
     private fun acquireWakeLock(timeoutMs: Long) {
         releaseWakeLock()
@@ -269,31 +288,58 @@ class TimerService : Service() {
     companion object {
         const val CHANNEL_ID = "timer"
         private const val NOTIFICATION_ID = 1
-        private const val MINUTE = 60_000L
+        const val MINUTE = 60_000L
         private const val LOCK_WAIT_MS = 120_000L
 
+        /** Request-code ranges, so PendingIntents from different places don't overwrite each other. */
+        const val REQ_NOTIFICATION = 100
+        const val REQ_WIDGET_BUTTON = 200
+        const val REQ_WIDGET_PRESET = 300
+
         private const val ACTION_START = "app.dusk.sleeptimer.START"
-        private const val ACTION_EXTEND = "app.dusk.sleeptimer.EXTEND"
+        private const val ACTION_ADJUST = "app.dusk.sleeptimer.ADJUST"
         private const val ACTION_CANCEL = "app.dusk.sleeptimer.CANCEL"
         private const val ACTION_WAKE = "app.dusk.sleeptimer.WAKE"
         private const val EXTRA_MS = "ms"
 
-        fun start(context: Context, durationMs: Long) = ContextCompat.startForegroundService(
-            context, Intent(context, TimerService::class.java).setAction(ACTION_START).putExtra(EXTRA_MS, durationMs)
-        )
+        private fun intent(context: Context, action: String, ms: Long = 0) =
+            Intent(context, TimerService::class.java).setAction(action).putExtra(EXTRA_MS, ms)
 
-        fun extend(context: Context, ms: Long) {
-            context.startService(Intent(context, TimerService::class.java).setAction(ACTION_EXTEND).putExtra(EXTRA_MS, ms))
+        fun start(context: Context, durationMs: Long) =
+            ContextCompat.startForegroundService(context, intent(context, ACTION_START, durationMs))
+
+        fun adjust(context: Context, deltaMs: Long) {
+            context.startService(intent(context, ACTION_ADJUST, deltaMs))
         }
 
         fun cancel(context: Context) {
-            context.startService(Intent(context, TimerService::class.java).setAction(ACTION_CANCEL))
+            context.startService(intent(context, ACTION_CANCEL))
         }
 
         /** Re-attach to a timer that survived a process restart. */
-        fun resume(context: Context) = ContextCompat.startForegroundService(
-            context, Intent(context, TimerService::class.java).setAction(ACTION_WAKE)
-        )
+        fun resume(context: Context) = ContextCompat.startForegroundService(context, intent(context, ACTION_WAKE))
+
+        /** PendingIntent that starts a timer, e.g. for widget preset buttons. */
+        fun startPendingIntent(context: Context, minutes: Int, requestCode: Int): PendingIntent =
+            PendingIntent.getForegroundService(
+                context, requestCode, intent(context, ACTION_START, minutes * MINUTE),
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+            )
+
+        /** PendingIntent for a configured timer button: minutes to add/remove, or [TimerButtons.STOP]. */
+        fun buttonIntent(context: Context, minutes: Int, requestCode: Int): PendingIntent {
+            val i = if (minutes == TimerButtons.STOP) intent(context, ACTION_CANCEL) else intent(context, ACTION_ADJUST, minutes * MINUTE)
+            return PendingIntent.getForegroundService(
+                context, requestCode, i, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+            )
+        }
+
+        /** "+10 min", "−10 min" or "Stop". */
+        fun buttonLabel(context: Context, minutes: Int): String = when {
+            minutes == TimerButtons.STOP -> context.getString(R.string.stop)
+            minutes > 0 -> context.getString(R.string.plus_minutes, minutes)
+            else -> context.getString(R.string.minus_minutes, -minutes)
+        }
 
         fun createChannel(context: Context) {
             val channel = NotificationChannel(
@@ -306,7 +352,7 @@ class TimerService : Service() {
             Build.VERSION.SDK_INT < 31 || context.getSystemService(AlarmManager::class.java).canScheduleExactAlarms()
 
         private fun alarmIntent(context: Context): PendingIntent = PendingIntent.getForegroundService(
-            context, 0, Intent(context, TimerService::class.java).setAction(ACTION_WAKE),
+            context, 0, intent(context, ACTION_WAKE),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
 

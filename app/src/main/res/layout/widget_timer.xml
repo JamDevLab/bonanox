@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <LinearLayout
+        android:id="@+id/widget_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_stat_moon" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:text="@string/app_name"
+            android:textColor="#A9A6C4"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <!-- Idle: preset buttons (unused ones are hidden from code) -->
+    <LinearLayout
+        android:id="@+id/widget_idle_group"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <Button android:id="@+id/widget_preset_1" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:layout_marginHorizontal="2dp" android:background="@drawable/widget_button_bg" android:textColor="#C9BFFF" android:textSize="13sp" android:padding="0dp" android:minWidth="0dp" android:minHeight="0dp" android:singleLine="true" />
+        <Button android:id="@+id/widget_preset_2" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:layout_marginHorizontal="2dp" android:background="@drawable/widget_button_bg" android:textColor="#C9BFFF" android:textSize="13sp" android:padding="0dp" android:minWidth="0dp" android:minHeight="0dp" android:singleLine="true" />
+        <Button android:id="@+id/widget_preset_3" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:layout_marginHorizontal="2dp" android:background="@drawable/widget_button_bg" android:textColor="#C9BFFF" android:textSize="13sp" android:padding="0dp" android:minWidth="0dp" android:minHeight="0dp" android:singleLine="true" />
+        <Button android:id="@+id/widget_preset_4" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:layout_marginHorizontal="2dp" android:background="@drawable/widget_button_bg" android:textColor="#C9BFFF" android:textSize="13sp" android:padding="0dp" android:minWidth="0dp" android:minHeight="0dp" android:singleLine="true" />
+        <Button android:id="@+id/widget_preset_5" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:layout_marginHorizontal="2dp" android:background="@drawable/widget_button_bg" android:textColor="#C9BFFF" android:textSize="13sp" android:padding="0dp" android:minWidth="0dp" android:minHeight="0dp" android:singleLine="true" />
+        <Button android:id="@+id/widget_preset_6" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:layout_marginHorizontal="2dp" android:background="@drawable/widget_button_bg" android:textColor="#C9BFFF" android:textSize="13sp" android:padding="0dp" android:minWidth="0dp" android:minHeight="0dp" android:singleLine="true" />
+    </LinearLayout>
+
+    <!-- Running: countdown, end time and timer buttons -->
+    <LinearLayout
+        android:id="@+id/widget_running_group"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <Chronometer
+            android:id="@+id/widget_countdown"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-light"
+            android:textColor="#E5E3F5"
+            android:textSize="40sp" />
+
+        <TextView
+            android:id="@+id/widget_ends_at"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#FFD98A"
+            android:textSize="13sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <Button android:id="@+id/widget_button_1" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:layout_marginHorizontal="2dp" android:background="@drawable/widget_button_bg" android:textColor="#C9BFFF" android:textSize="13sp" android:padding="0dp" android:minWidth="0dp" android:minHeight="0dp" android:singleLine="true" />
+            <Button android:id="@+id/widget_button_2" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:layout_marginHorizontal="2dp" android:background="@drawable/widget_button_bg" android:textColor="#C9BFFF" android:textSize="13sp" android:padding="0dp" android:minWidth="0dp" android:minHeight="0dp" android:singleLine="true" />
+            <Button android:id="@+id/widget_button_3" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:layout_marginHorizontal="2dp" android:background="@drawable/widget_button_bg" android:textColor="#C9BFFF" android:textSize="13sp" android:padding="0dp" android:minWidth="0dp" android:minHeight="0dp" android:singleLine="true" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

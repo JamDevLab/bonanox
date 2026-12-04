@@ -57,4 +57,34 @@
     <string name="setup_admin_desc">Activate Dusk as device admin so it can lock the screen.</string>
     <string name="allow">Allow</string>
     <string name="open_settings">Open settings</string>
+
+    <!-- Settings v2, tile, shortcuts -->
+    <string name="minus_minutes">−%1$d min</string>
+    <string name="tile_label">Sleep timer</string>
+    <string name="shortcut_start">Start %1$d min sleep timer</string>
+    <string name="back">Back</string>
+    <string name="remove">Remove</string>
+    <string name="add">Add</string>
+    <string name="add_preset">Add preset</string>
+    <string name="section_timer">Timer</string>
+    <string name="setting_presets">Quick presets</string>
+    <string name="setting_presets_desc">Shown below the dial, in the widget and as app shortcuts. Tap one to remove it.</string>
+    <string name="setting_dial_max">One turn of the dial</string>
+    <string name="section_buttons">Buttons</string>
+    <string name="setting_buttons">Timer buttons</string>
+    <string name="setting_buttons_desc">Used in the notification, the widget and the running screen. Set a button to 0 to make it a stop button.</string>
+    <string name="setting_button_n">Button %1$d</string>
+    <string name="section_end">When the timer ends</string>
+    <string name="setting_restore_volume">Restore volume</string>
+    <string name="setting_restore_volume_desc">Set the volume back after the fade-out, if playback has stopped.</string>
+    <string name="section_awake">Still awake?</string>
+    <string name="setting_shake">Shake to extend</string>
+    <string name="setting_shake_desc">Shake the phone near the end to get more time. It vibrates to confirm.</string>
+    <string name="setting_awake">Extend when the screen turns on</string>
+    <string name="setting_awake_desc">Turning on the screen near the end means you are still awake.</string>
+    <string name="setting_quick_extend">Extension</string>
+    <string name="setting_quick_extend_desc">For shaking, screen-on and the quick settings tile.</string>
+    <string name="setting_window">Time window</string>
+    <string name="setting_window_desc">How long before the end shaking and screen-on count.</string>
+    <string name="section_look">Appearance</string>
 </resources>

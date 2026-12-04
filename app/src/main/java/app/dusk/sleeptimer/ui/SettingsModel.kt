@@ -1,7 +1,11 @@
 package app.dusk.sleeptimer.ui
 
+import android.content.Context
 import androidx.compose.runtime.mutableStateOf
 import app.dusk.sleeptimer.AppSettings
+import app.dusk.sleeptimer.Surfaces
+import app.dusk.sleeptimer.core.Presets
+import app.dusk.sleeptimer.core.TimerButtons
 import kotlin.properties.ReadWriteProperty
 import kotlin.reflect.KProperty
 
@@ -11,13 +15,38 @@ import kotlin.reflect.KProperty
  * Each property is a Kotlin "delegated property" (`by persisted(...)`): reading it reads a Compose
  * state (so the UI redraws on change), writing it updates the state AND saves to SharedPreferences.
  */
-class SettingsModel(private val s: AppSettings) {
-    var lastDurationMin by persisted(s.lastDurationMin) { s.lastDurationMin = it }
+class SettingsModel(private val s: AppSettings, context: Context) {
+    private val app = context.applicationContext
+
+    var lastDurationMin by persisted(s.lastDurationMin) { s.lastDurationMin = it; Surfaces.refresh(app) }
+    var presets by persisted(s.presets) { s.presets = it; Surfaces.refresh(app) }
+    var dialMaxMin by persisted(s.dialMaxMin) { s.dialMaxMin = it }
+    var timerButtons by persisted(s.timerButtons) { s.timerButtons = it; Surfaces.refresh(app) }
+
     var fadeEnabled by persisted(s.fadeEnabled) { s.fadeEnabled = it }
     var fadeSeconds by persisted(s.fadeSeconds) { s.fadeSeconds = it }
+    var restoreVolume by persisted(s.restoreVolume) { s.restoreVolume = it }
     var lockEnabled by persisted(s.lockEnabled) { s.lockEnabled = it }
     var lockMethod by persisted(s.lockMethod) { s.lockMethod = it }
+
+    var shakeEnabled by persisted(s.shakeEnabled) { s.shakeEnabled = it }
+    var awakeEnabled by persisted(s.awakeEnabled) { s.awakeEnabled = it }
+    var quickExtendMin by persisted(s.quickExtendMin) { s.quickExtendMin = it }
+    var attentiveMin by persisted(s.attentiveMin) { s.attentiveMin = it }
+
     var dynamicColor by persisted(s.dynamicColor) { s.dynamicColor = it }
+
+    fun addPreset(minutes: Int) {
+        presets = Presets.normalize(presets + minutes)
+    }
+
+    fun removePreset(minutes: Int) {
+        if (presets.size > 1) presets = presets - minutes
+    }
+
+    fun stepButton(index: Int, up: Boolean) {
+        timerButtons = timerButtons.toMutableList().also { it[index] = TimerButtons.step(it[index], up) }
+    }
 }
 
 private fun <T> persisted(initial: T, save: (T) -> Unit) = object : ReadWriteProperty<Any?, T> {

@@ -4,10 +4,15 @@ Dusk is a sleep timer for Android. After a countdown, or at a chosen clock time,
 
 ## Features
 
-- **Countdown dial** with quick presets (15, 30, 45, 60 and 90 minutes).
+- **Countdown dial** with configurable quick presets.
 - **At clock time** mode as an alternative to the countdown.
 - **Gradual volume fade-out** before pausing, optional. If playback has stopped, the original volume is restored afterwards.
-- **Ongoing notification** with a live countdown and +5 min, +15 min and Stop buttons.
+- **Ongoing notification** with a live countdown and up to three configurable buttons (e.g. −10 min, +10 min, Stop).
+- **Still awake?** Near the end, shaking the phone or turning on the screen extends the timer (with a short vibration as confirmation).
+- **Quick settings tile**: start with the last duration, tap again to extend.
+- **Home screen widget** with presets, live countdown and the configured buttons.
+- **App shortcuts**: long-press the launcher icon to start one of your presets.
+- **Everything configurable**: presets, dial range, buttons, fade duration, extension amount and time window, volume restore.
 - **Two ways to lock the screen:**
   - **Screen timeout** (default). Dusk briefly sets the system screen timeout to the minimum, so the screen turns off on its own a few seconds later (usually 10–15 s, device dependent) and the original timeout is restored right after. Because this is a normal screen-off, fingerprint and face unlock keep working.
   - **Device Admin** (optional). Locks immediately, but Android then requires PIN or pattern on the next unlock.
@@ -53,7 +58,9 @@ The APK is written to `app/build/outputs/apk/debug/app-debug.apk`. Install it wi
 ```
 app/src/main/java/app/dusk/sleeptimer/
 ├── core/     Pure Kotlin timer logic, covered by unit tests
-├── service/  Foreground service, alarms, media pause
+├── service/  Foreground service, alarms, media pause, shake / screen-on watcher
+├── shortcuts/ Quick settings tile and launcher shortcuts
+├── widget/   Home screen widget
 ├── lock/     Screen-timeout lock and Device Admin receiver
 └── ui/       Compose screens
 ```

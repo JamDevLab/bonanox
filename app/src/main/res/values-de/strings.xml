@@ -52,4 +52,34 @@
     <string name="setup_admin_desc">Aktiviere Dusk als Geräteadministrator, damit es den Bildschirm sperren kann.</string>
     <string name="allow">Erlauben</string>
     <string name="open_settings">Einstellungen öffnen</string>
+
+    <!-- Settings v2, tile, shortcuts -->
+    <string name="minus_minutes">−%1$d min</string>
+    <string name="tile_label">Schlaftimer</string>
+    <string name="shortcut_start">Schlaftimer %1$d min starten</string>
+    <string name="back">Zurück</string>
+    <string name="remove">Entfernen</string>
+    <string name="add">Hinzufügen</string>
+    <string name="add_preset">Schnellwahl hinzufügen</string>
+    <string name="section_timer">Timer</string>
+    <string name="setting_presets">Schnellwahl</string>
+    <string name="setting_presets_desc">Erscheint unter dem Regler, im Widget und als App-Shortcut. Antippen zum Entfernen.</string>
+    <string name="setting_dial_max">Eine Umdrehung des Reglers</string>
+    <string name="section_buttons">Tasten</string>
+    <string name="setting_buttons">Timer-Tasten</string>
+    <string name="setting_buttons_desc">Für Benachrichtigung, Widget und die Timer-Ansicht. Auf 0 gestellt wird die Taste zur Stopp-Taste.</string>
+    <string name="setting_button_n">Taste %1$d</string>
+    <string name="section_end">Wenn der Timer abläuft</string>
+    <string name="setting_restore_volume">Lautstärke wiederherstellen</string>
+    <string name="setting_restore_volume_desc">Stellt nach dem Ausblenden die alte Lautstärke wieder her, wenn die Wiedergabe gestoppt hat.</string>
+    <string name="section_awake">Noch wach?</string>
+    <string name="setting_shake">Schütteln verlängert</string>
+    <string name="setting_shake_desc">Kurz vor Schluss das Handy schütteln, um mehr Zeit zu bekommen. Es vibriert zur Bestätigung.</string>
+    <string name="setting_awake">Verlängern, wenn der Bildschirm angeht</string>
+    <string name="setting_awake_desc">Schaltest du kurz vor Schluss den Bildschirm ein, bist du wohl noch wach.</string>
+    <string name="setting_quick_extend">Verlängerung</string>
+    <string name="setting_quick_extend_desc">Für Schütteln, Bildschirm-an und die Schnelleinstellungs-Kachel.</string>
+    <string name="setting_window">Zeitfenster</string>
+    <string name="setting_window_desc">Wie lange vor dem Ende Schütteln und Bildschirm-an zählen.</string>
+    <string name="section_look">Darstellung</string>
 </resources>

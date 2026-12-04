@@ -93,7 +93,7 @@ fun DurationDial(
             val radius = size.minDimension / 2 - stroke
             drawTicks(radius - stroke * 1.1f, maxMinutes, colors.outline)
             drawRing(radius, stroke, colors.surfaceContainerHighest)
-            val sweep = minutes.toFloat() / maxMinutes * 360f
+            val sweep = (minutes.toFloat() / maxMinutes).coerceAtMost(1f) * 360f
             drawProgressArc(radius, stroke, sweep, colors.tertiary, colors.primary)
             // Knob
             val angle = Math.toRadians(sweep - 90.0)

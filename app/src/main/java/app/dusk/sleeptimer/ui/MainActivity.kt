@@ -25,6 +25,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
@@ -82,6 +84,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.dusk.sleeptimer.AppSettings
 import app.dusk.sleeptimer.R
 import app.dusk.sleeptimer.core.TimeCalc
+import app.dusk.sleeptimer.core.TimerButtons
 import app.dusk.sleeptimer.core.TimerState
 import app.dusk.sleeptimer.lock.ScreenLocker
 import app.dusk.sleeptimer.service.TimerService
@@ -100,7 +103,7 @@ class MainActivity : ComponentActivity() {
             navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
         )
         super.onCreate(savedInstanceState)
-        val model = SettingsModel(AppSettings(this))
+        val model = SettingsModel(AppSettings(this), this)
         // If the process was restarted while a timer runs, make sure the service is attached again.
         if (TimerStore.state.value is TimerState.Running) TimerService.resume(this)
         setContent {
@@ -163,6 +166,18 @@ private fun HomeScreen(model: SettingsModel) {
             .background(MaterialTheme.colorScheme.background)
             .background(background)
     ) {
+        if (showSettings) {
+            SettingsScreen(
+                model = model,
+                adminActive = adminActive,
+                onRemoveAdmin = {
+                    ScreenLocker.removeAdmin(context)
+                    resumeCount++
+                },
+                onBack = { showSettings = false },
+            )
+            return@Box
+        }
         Scaffold(
             containerColor = androidx.compose.ui.graphics.Color.Transparent,
             topBar = {
@@ -222,7 +237,7 @@ private fun HomeScreen(model: SettingsModel) {
                     label = "panel",
                 ) { shown ->
                     if (shown is TimerState.Running) {
-                        RunningPanel(shown, fading, now)
+                        RunningPanel(shown, fading, now, model.timerButtons)
                     } else {
                         SetupPanel(model, now) { ms ->
                             if (Build.VERSION.SDK_INT >= 33 && SetupIssue.NOTIFICATIONS in issues) {
@@ -236,25 +251,14 @@ private fun HomeScreen(model: SettingsModel) {
         }
     }
 
-    if (showSettings) {
-        SettingsSheet(
-            model = model,
-            adminActive = adminActive,
-            onRemoveAdmin = {
-                ScreenLocker.removeAdmin(context)
-                showSettings = false
-            },
-            onDismiss = { showSettings = false },
-        )
-    }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 private fun SetupPanel(model: SettingsModel, now: Long, onStart: (Long) -> Unit) {
     val zone = ZoneId.systemDefault()
     var mode by rememberSaveable { mutableStateOf(Mode.DURATION) }
-    var minutes by rememberSaveable { mutableIntStateOf(model.lastDurationMin.coerceIn(1, 120)) }
+    var minutes by rememberSaveable { mutableIntStateOf(model.lastDurationMin.coerceIn(1, 24 * 60)) }
     // Clock mode default: 30 minutes from now, rounded up to the next 5 minutes. Stored as minute of day.
     var clockMinuteOfDay by rememberSaveable {
         val t = LocalTime.now().plusMinutes(30)
@@ -277,7 +281,7 @@ private fun SetupPanel(model: SettingsModel, now: Long, onStart: (Long) -> Unit)
 
         val dialModifier = Modifier.fillMaxWidth(0.88f)
         if (mode == Mode.DURATION) {
-            DurationDial(minutes = minutes, onMinutesChange = { minutes = it }, modifier = dialModifier) {
+            DurationDial(minutes = minutes, onMinutesChange = { minutes = it }, modifier = dialModifier, maxMinutes = model.dialMaxMin) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text("$minutes", style = MaterialTheme.typography.displayLarge)
                     Text(stringResource(R.string.minutes_short), style = MaterialTheme.typography.titleMedium,
@@ -291,8 +295,11 @@ private fun SetupPanel(model: SettingsModel, now: Long, onStart: (Long) -> Unit)
                 }
             }
             Spacer(Modifier.height(16.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf(15, 30, 45, 60, 90).forEach { preset ->
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                model.presets.forEach { preset ->
                     FilterChip(
                         selected = minutes == preset,
                         onClick = { minutes = preset },
@@ -390,7 +397,7 @@ private fun SetupPanel(model: SettingsModel, now: Long, onStart: (Long) -> Unit)
 }
 
 @Composable
-private fun RunningPanel(state: TimerState.Running, fading: Boolean, now: Long) {
+private fun RunningPanel(state: TimerState.Running, fading: Boolean, now: Long, buttons: List<Int>) {
     val context = LocalContext.current
     val zone = ZoneId.systemDefault()
     // Smoothly animate the ring when the timer is extended (progress jumps up).
@@ -419,12 +426,13 @@ private fun RunningPanel(state: TimerState.Running, fading: Boolean, now: Long) 
         }
         Spacer(Modifier.height(32.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            listOf(5, 15).forEach { m ->
+            // The stop button always exists below, so only the time buttons are shown here.
+            buttons.filter { it != TimerButtons.STOP }.forEach { m ->
                 FilledTonalButton(
-                    onClick = { TimerService.extend(context, m * 60_000L) },
+                    onClick = { TimerService.adjust(context, m * TimerService.MINUTE) },
                     modifier = Modifier.weight(1f).height(56.dp),
                     shape = CircleShape,
-                ) { Text(stringResource(R.string.plus_minutes, m), style = MaterialTheme.typography.titleMedium) }
+                ) { Text(TimerService.buttonLabel(context, m), style = MaterialTheme.typography.titleMedium) }
             }
         }
         Spacer(Modifier.height(12.dp))

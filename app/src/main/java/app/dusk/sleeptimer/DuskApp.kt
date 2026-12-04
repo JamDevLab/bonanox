@@ -12,5 +12,6 @@ class DuskApp : Application() {
         TimerStore.load(this)
         // If the app was killed while the screen timeout was shortened, put it back now.
         ScreenLocker.restoreTimeout(this)
+        Surfaces.refresh(this)
     }
 }

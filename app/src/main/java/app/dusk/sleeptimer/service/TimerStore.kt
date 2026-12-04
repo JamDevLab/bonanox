@@ -2,6 +2,7 @@ package app.dusk.sleeptimer.service
 
 import android.content.Context
 import androidx.core.content.edit
+import app.dusk.sleeptimer.Surfaces
 import app.dusk.sleeptimer.core.TimerState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -46,6 +47,8 @@ object TimerStore {
                 is TimerState.Running -> putLong(KEY_START, newState.startedAt).putLong(KEY_END, newState.endAt)
             }
         }
+        // Widget, quick settings tile etc. show the state too.
+        Surfaces.refresh(context)
     }
 
     private fun prefs(context: Context) =

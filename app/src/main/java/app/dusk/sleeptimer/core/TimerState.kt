@@ -35,15 +35,22 @@ object TimerLogic {
     }
 
     /**
-     * Adds [extraMs] to a running timer. If the timer is already overdue, the extension
-     * counts from [now] so the user always gets the full extra time.
+     * Moves the end of a running timer by [deltaMs] (positive = longer, negative = shorter).
+     *
+     * - Extending an overdue timer counts from [now], so the user always gets the full extra time.
+     * - Shortening never leaves less than [minRemainingMs], so "-10 min" with 3 minutes left
+     *   ends the timer gently instead of instantly.
      */
-    fun extend(state: TimerState, now: Long, extraMs: Long): TimerState {
-        require(extraMs > 0) { "extension must be positive" }
-        return when (state) {
-            TimerState.Idle -> state
-            is TimerState.Running -> state.copy(endAt = maxOf(state.endAt, now) + extraMs)
+    fun adjust(state: TimerState, now: Long, deltaMs: Long, minRemainingMs: Long = MIN_DURATION_MS): TimerState {
+        if (state !is TimerState.Running || deltaMs == 0L) return state
+        val newEnd = if (deltaMs > 0) {
+            maxOf(state.endAt, now) + deltaMs
+        } else {
+            val floor = now + minRemainingMs
+            // If the timer is already below the floor, shortening must not lengthen it.
+            maxOf(state.endAt + deltaMs, minOf(floor, state.endAt))
         }
+        return if (newEnd > state.startedAt) state.copy(endAt = newEnd) else state
     }
 
     fun phase(state: TimerState, now: Long, fadeMs: Long): Phase = when (state) {
@@ -58,7 +65,22 @@ object TimerLogic {
         }
     }
 
-    /** When the service needs to wake up next: at fade start, or at the end if no fade. */
-    fun nextWakeAt(state: TimerState.Running, fadeMs: Long): Long =
-        if (fadeMs > 0) maxOf(state.startedAt, state.endAt - fadeMs) else state.endAt
+    /**
+     * True in the last [windowMs] before the end (and during the fade): the "is the user still awake?"
+     * window in which shaking or turning on the screen extends the timer.
+     */
+    fun isAttentive(state: TimerState, now: Long, fadeMs: Long, windowMs: Long): Boolean {
+        if (state !is TimerState.Running) return false
+        val remaining = state.remainingMs(now)
+        return remaining > 0 && remaining <= maxOf(fadeMs, windowMs)
+    }
+
+    /**
+     * The next moment the service has to act: start of the attentive window, start of the fade,
+     * or the end. Returns the first of those that lies after [now].
+     */
+    fun nextWakeAt(state: TimerState.Running, now: Long, fadeMs: Long, windowMs: Long): Long =
+        listOf(state.endAt - maxOf(fadeMs, windowMs), state.endAt - fadeMs, state.endAt)
+            .filter { it > now }
+            .minOrNull() ?: state.endAt
 }

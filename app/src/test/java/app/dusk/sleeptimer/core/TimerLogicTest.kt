@@ -1,7 +1,9 @@
 package app.dusk.sleeptimer.core
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertSame
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class TimerLogicTest {
@@ -30,23 +32,47 @@ class TimerLogicTest {
     }
 
     @Test
-    fun extendAddsToEnd() {
+    fun adjustExtendsEnd() {
         val s = TimerLogic.start(now = 0, durationMs = 10 * min)
-        val e = TimerLogic.extend(s, now = 2 * min, extraMs = 5 * min) as TimerState.Running
+        val e = TimerLogic.adjust(s, now = 2 * min, deltaMs = 5 * min) as TimerState.Running
         assertEquals(15 * min, e.endAt)
         assertEquals(0L, e.startedAt)
     }
 
     @Test
-    fun extendOverdueTimerCountsFromNow() {
+    fun adjustExtendsOverdueTimerFromNow() {
         val s = TimerLogic.start(now = 0, durationMs = 10 * min)
-        val e = TimerLogic.extend(s, now = 12 * min, extraMs = 5 * min) as TimerState.Running
+        val e = TimerLogic.adjust(s, now = 12 * min, deltaMs = 5 * min) as TimerState.Running
         assertEquals(17 * min, e.endAt)
     }
 
     @Test
-    fun extendIdleDoesNothing() {
-        assertSame(TimerState.Idle, TimerLogic.extend(TimerState.Idle, 0, min))
+    fun adjustShortens() {
+        val s = TimerLogic.start(now = 0, durationMs = 30 * min)
+        val e = TimerLogic.adjust(s, now = 5 * min, deltaMs = -10 * min) as TimerState.Running
+        assertEquals(20 * min, e.endAt)
+    }
+
+    @Test
+    fun adjustShortenKeepsOneMinute() {
+        val s = TimerLogic.start(now = 0, durationMs = 30 * min)
+        val e = TimerLogic.adjust(s, now = 27 * min, deltaMs = -10 * min) as TimerState.Running
+        assertEquals(28 * min, e.endAt)
+    }
+
+    @Test
+    fun adjustShortenNeverLengthens() {
+        val s = TimerLogic.start(now = 0, durationMs = 30 * min)
+        val now = 30 * min - 20_000 // 20 s left, less than the 1 min floor
+        val e = TimerLogic.adjust(s, now = now, deltaMs = -10 * min) as TimerState.Running
+        assertEquals(30 * min, e.endAt)
+    }
+
+    @Test
+    fun adjustIdleOrZeroDoesNothing() {
+        assertSame(TimerState.Idle, TimerLogic.adjust(TimerState.Idle, 0, min))
+        val s = TimerLogic.start(now = 0, durationMs = 10 * min)
+        assertSame(s, TimerLogic.adjust(s, 0, 0))
     }
 
     @Test
@@ -62,11 +88,31 @@ class TimerLogicTest {
     }
 
     @Test
-    fun nextWakeAt() {
+    fun attentiveWindow() {
         val s = TimerLogic.start(now = 0, durationMs = 10 * min)
-        assertEquals(9 * min, TimerLogic.nextWakeAt(s, fadeMs = min))
-        assertEquals(10 * min, TimerLogic.nextWakeAt(s, fadeMs = 0))
-        // Fade longer than the whole timer starts fading immediately.
-        assertEquals(0L, TimerLogic.nextWakeAt(s, fadeMs = 20 * min))
+        assertFalse(TimerLogic.isAttentive(s, 7 * min, fadeMs = min, windowMs = 2 * min))
+        assertTrue(TimerLogic.isAttentive(s, 8 * min, fadeMs = min, windowMs = 2 * min))
+        assertTrue(TimerLogic.isAttentive(s, 9 * min + 30_000, fadeMs = min, windowMs = 2 * min))
+        assertFalse(TimerLogic.isAttentive(s, 10 * min, fadeMs = min, windowMs = 2 * min))
+        // A long fade widens the window.
+        assertTrue(TimerLogic.isAttentive(s, 6 * min, fadeMs = 4 * min, windowMs = 2 * min))
+        assertFalse(TimerLogic.isAttentive(TimerState.Idle, 0, min, min))
+    }
+
+    @Test
+    fun nextWakeAtWalksThroughBoundaries() {
+        val s = TimerLogic.start(now = 0, durationMs = 10 * min)
+        val fade = min
+        val window = 2 * min
+        assertEquals(8 * min, TimerLogic.nextWakeAt(s, now = 0, fadeMs = fade, windowMs = window))
+        assertEquals(9 * min, TimerLogic.nextWakeAt(s, now = 8 * min, fadeMs = fade, windowMs = window))
+        assertEquals(10 * min, TimerLogic.nextWakeAt(s, now = 9 * min, fadeMs = fade, windowMs = window))
+        assertEquals(10 * min, TimerLogic.nextWakeAt(s, now = 11 * min, fadeMs = fade, windowMs = window))
+    }
+
+    @Test
+    fun nextWakeAtWithoutFadeOrWindow() {
+        val s = TimerLogic.start(now = 0, durationMs = 10 * min)
+        assertEquals(10 * min, TimerLogic.nextWakeAt(s, now = 0, fadeMs = 0, windowMs = 0))
     }
 }
