@@ -10,9 +10,6 @@
     <string name="plus_minutes">+%1$d min</string>
     <string name="stop">Stop</string>
 
-    <!-- Lock -->
-    <string name="accessibility_label">Dusk – lock screen</string>
-    <string name="accessibility_description">Lets Dusk lock the screen when the sleep timer ends, just like pressing the power button. Fingerprint and face unlock keep working. Dusk does not read or change any screen content.</string>
     <string name="admin_explanation">Dusk uses this only to lock the screen when the sleep timer ends. Note: after this kind of lock, Android asks for your PIN instead of your fingerprint.</string>
 
     <!-- Home -->
@@ -40,8 +37,8 @@
     <string name="setting_fade_duration">Fade duration: %1$d s</string>
     <string name="setting_lock">Lock screen</string>
     <string name="setting_lock_desc">Lock the phone after pausing playback.</string>
-    <string name="lock_accessibility">Accessibility service (recommended)</string>
-    <string name="lock_accessibility_desc">Fingerprint and face unlock keep working.</string>
+    <string name="lock_timeout">Screen timeout (recommended)</string>
+    <string name="lock_timeout_desc">The screen turns off a few seconds later. Fingerprint and face unlock keep working.</string>
     <string name="lock_admin">Device admin</string>
     <string name="lock_admin_desc">Android then requires your PIN to unlock.</string>
     <string name="setting_dynamic">Material You colors</string>
@@ -54,11 +51,10 @@
     <string name="setup_notif_desc">Shows the countdown with +5 min and Stop buttons.</string>
     <string name="setup_exact_title">Fire on time</string>
     <string name="setup_exact_desc">Allow “Alarms &amp; reminders”, otherwise Android may delay the timer by a few minutes.</string>
-    <string name="setup_a11y_title">Set up screen lock</string>
-    <string name="setup_a11y_desc">Turn on “Dusk – lock screen” under Accessibility → Installed apps. If the switch is greyed out, open App info → ⋮ → “Allow restricted settings” first.</string>
+    <string name="setup_timeout_title">Set up screen lock</string>
+    <string name="setup_timeout_desc">Allow “Modify system settings”. Dusk briefly shortens the screen timeout when the timer ends and restores it right after.</string>
     <string name="setup_admin_title">Set up screen lock</string>
     <string name="setup_admin_desc">Activate Dusk as device admin so it can lock the screen.</string>
     <string name="allow">Allow</string>
     <string name="open_settings">Open settings</string>
-    <string name="app_info">App info</string>
 </resources>

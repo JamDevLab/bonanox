@@ -80,9 +80,9 @@ fun SettingsSheet(
             AnimatedVisibility(model.lockEnabled) {
                 Column {
                     RadioRow(
-                        stringResource(R.string.lock_accessibility), stringResource(R.string.lock_accessibility_desc),
-                        model.lockMethod == LockMethod.ACCESSIBILITY,
-                    ) { model.lockMethod = LockMethod.ACCESSIBILITY }
+                        stringResource(R.string.lock_timeout), stringResource(R.string.lock_timeout_desc),
+                        model.lockMethod == LockMethod.SCREEN_TIMEOUT,
+                    ) { model.lockMethod = LockMethod.SCREEN_TIMEOUT }
                     RadioRow(
                         stringResource(R.string.lock_admin), stringResource(R.string.lock_admin_desc),
                         model.lockMethod == LockMethod.DEVICE_ADMIN,

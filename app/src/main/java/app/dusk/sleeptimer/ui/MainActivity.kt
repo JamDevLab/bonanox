@@ -200,15 +200,14 @@ private fun HomeScreen(model: SettingsModel) {
                                         if (Build.VERSION.SDK_INT >= 33) notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
                                     SetupIssue.EXACT_ALARM -> context.safeStart(exactAlarmIntent(context))
                                     SetupIssue.LOCK -> when (model.lockMethod) {
-                                        app.dusk.sleeptimer.LockMethod.ACCESSIBILITY ->
-                                            context.safeStart(ScreenLocker.accessibilitySettingsIntent())
+                                        app.dusk.sleeptimer.LockMethod.SCREEN_TIMEOUT ->
+                                            context.safeStart(ScreenLocker.writeSettingsIntent(context))
                                         app.dusk.sleeptimer.LockMethod.DEVICE_ADMIN -> adminRequest.launch(
                                             ScreenLocker.requestAdminIntent(context, context.getString(R.string.admin_explanation))
                                         )
                                     }
                                 }
                             },
-                            onAppInfo = { context.safeStart(appInfoIntent(context)) },
                         )
                     }
                 }

@@ -4,7 +4,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import androidx.core.content.edit
 
-enum class LockMethod { ACCESSIBILITY, DEVICE_ADMIN }
+enum class LockMethod { SCREEN_TIMEOUT, DEVICE_ADMIN }
 
 /** User preferences, stored in plain SharedPreferences (small, synchronous, no extra dependency). */
 class AppSettings(context: Context) {
@@ -30,7 +30,7 @@ class AppSettings(context: Context) {
 
     var lockMethod: LockMethod
         get() = runCatching { LockMethod.valueOf(prefs.getString(KEY_LOCK_METHOD, null)!!) }
-            .getOrDefault(LockMethod.ACCESSIBILITY)
+            .getOrDefault(LockMethod.SCREEN_TIMEOUT)
         set(value) = prefs.edit { putString(KEY_LOCK_METHOD, value.name) }
 
     var dynamicColor: Boolean

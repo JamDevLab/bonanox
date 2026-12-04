@@ -25,7 +25,6 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -60,14 +59,13 @@ fun SetupCard(
     issue: SetupIssue,
     lockMethod: LockMethod,
     onAction: () -> Unit,
-    onAppInfo: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val (icon, title, desc) = when (issue) {
         SetupIssue.NOTIFICATIONS -> Triple(Icons.Filled.Notifications, R.string.setup_notif_title, R.string.setup_notif_desc)
         SetupIssue.EXACT_ALARM -> Triple(Icons.Filled.DateRange, R.string.setup_exact_title, R.string.setup_exact_desc)
-        SetupIssue.LOCK -> if (lockMethod == LockMethod.ACCESSIBILITY) {
-            Triple(Icons.Filled.Lock, R.string.setup_a11y_title, R.string.setup_a11y_desc)
+        SetupIssue.LOCK -> if (lockMethod == LockMethod.SCREEN_TIMEOUT) {
+            Triple(Icons.Filled.Lock, R.string.setup_timeout_title, R.string.setup_timeout_desc)
         } else {
             Triple(Icons.Filled.Lock, R.string.setup_admin_title, R.string.setup_admin_desc)
         }
@@ -80,10 +78,6 @@ fun SetupCard(
             if (issue == SetupIssue.NOTIFICATIONS) R.string.allow else R.string.open_settings
         ),
         onAction = onAction,
-        secondaryLabel = if (issue == SetupIssue.LOCK && lockMethod == LockMethod.ACCESSIBILITY) {
-            stringResource(R.string.app_info)
-        } else null,
-        onSecondary = onAppInfo,
         modifier = modifier,
     )
 }
@@ -95,8 +89,6 @@ private fun IssueCard(
     description: String,
     actionLabel: String,
     onAction: () -> Unit,
-    secondaryLabel: String?,
-    onSecondary: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Card(
@@ -115,7 +107,6 @@ private fun IssueCard(
                     Modifier.fillMaxWidth().padding(top = 12.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
                 ) {
-                    if (secondaryLabel != null) TextButton(onClick = onSecondary) { Text(secondaryLabel) }
                     FilledTonalButton(onClick = onAction) { Text(actionLabel) }
                 }
             }

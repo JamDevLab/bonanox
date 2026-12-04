@@ -9,8 +9,10 @@ Dusk is a sleep timer for Android. After a countdown, or at a chosen clock time,
 - **Gradual volume fade-out** before pausing, optional. If playback has stopped, the original volume is restored afterwards.
 - **Ongoing notification** with a live countdown and +5 min, +15 min and Stop buttons.
 - **Two ways to lock the screen:**
-  - **Accessibility service** (default). It behaves like pressing the power button, so fingerprint and face unlock keep working.
-  - **Device Admin** (fallback). Android then requires PIN or pattern on the next unlock.
+  - **Screen timeout** (default). Dusk briefly sets the system screen timeout to the minimum, so the screen turns off on its own a few seconds later (usually 10–15 s, device dependent) and the original timeout is restored right after. Because this is a normal screen-off, fingerprint and face unlock keep working.
+  - **Device Admin** (optional). Locks immediately, but Android then requires PIN or pattern on the next unlock.
+
+  Dusk deliberately does not use an accessibility service: Play Protect and many vendors block sideloaded apps that request one.
 - **Material 3 / Jetpack Compose UI**, dark by default, with optional Material You colors.
 - **Languages:** English and German.
 
@@ -18,7 +20,7 @@ Dusk is a sleep timer for Android. After a countdown, or at a chosen clock time,
 
 - No internet permission.
 - No ads, no tracking, no analytics.
-- The accessibility service cannot read screen content. It only performs the lock action.
+- The only system setting Dusk changes is the screen timeout, and only for a moment at the end of the timer.
 
 ## Requirements
 
@@ -26,7 +28,7 @@ Dusk is a sleep timer for Android. After a countdown, or at a chosen clock time,
 
 ## Setup notes
 
-- **Android 13 and newer:** sideloaded apps must first allow restricted settings before the accessibility service can be enabled. Open App info, tap the ⋮ menu and choose "Allow restricted settings". Then enable the accessibility service.
+- **Screen lock:** allow "Modify system settings" for Dusk (the app links to the right page).
 - **Notifications:** grant the notification permission so the countdown is visible.
 - **Alarms and reminders:** allow "Alarms & reminders" (exact alarms) so timers fire punctually.
 - **Battery optimization:** some vendors (Xiaomi, Samsung, Huawei) kill background apps aggressively. See [dontkillmyapp.com](https://dontkillmyapp.com) for vendor-specific steps.
@@ -52,7 +54,7 @@ The APK is written to `app/build/outputs/apk/debug/app-debug.apk`. Install it wi
 app/src/main/java/app/dusk/sleeptimer/
 ├── core/     Pure Kotlin timer logic, covered by unit tests
 ├── service/  Foreground service, alarms, media pause
-├── lock/     Accessibility service and Device Admin receiver
+├── lock/     Screen-timeout lock and Device Admin receiver
 └── ui/       Compose screens
 ```
 

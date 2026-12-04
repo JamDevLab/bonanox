@@ -16,6 +16,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import app.dusk.sleeptimer.AppSettings
+import app.dusk.sleeptimer.LockMethod
 import app.dusk.sleeptimer.R
 import app.dusk.sleeptimer.core.Fade
 import app.dusk.sleeptimer.core.Phase
@@ -32,6 +33,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import java.time.ZoneId
 
 /**
@@ -97,6 +99,7 @@ class TimerService : Service() {
 
     override fun onDestroy() {
         scope.cancel()
+        ScreenLocker.restoreTimeout(this)
         releaseWakeLock()
         super.onDestroy()
     }
@@ -155,8 +158,26 @@ class TimerService : Service() {
             // otherwise the sleeping user would get the music back at full volume.
             if (originalVolume >= 0 && !media.isPlaying) media.setMusicVolume(originalVolume)
             originalVolume = -1
-            if (settings.lockEnabled) ScreenLocker.lock(this@TimerService, settings.lockMethod)
+            if (settings.lockEnabled) lockScreen()
             stopTimer()
+        }
+    }
+
+    private suspend fun lockScreen() {
+        when (settings.lockMethod) {
+            LockMethod.DEVICE_ADMIN -> ScreenLocker.lockNowWithAdmin(this)
+            LockMethod.SCREEN_TIMEOUT -> {
+                // Screen already dark (the usual case at night): nothing to do.
+                if (!ScreenLocker.isScreenOn(this)) return
+                if (!ScreenLocker.shortenTimeout(this)) return
+                acquireWakeLock(LOCK_WAIT_MS + 10_000)
+                // Wait until the screen has gone dark, then put the user's timeout back.
+                // If someone keeps using the phone, give up after LOCK_WAIT_MS.
+                withTimeoutOrNull(LOCK_WAIT_MS) {
+                    while (ScreenLocker.isScreenOn(this@TimerService)) delay(500)
+                }
+                ScreenLocker.restoreTimeout(this)
+            }
         }
     }
 
@@ -249,6 +270,7 @@ class TimerService : Service() {
         const val CHANNEL_ID = "timer"
         private const val NOTIFICATION_ID = 1
         private const val MINUTE = 60_000L
+        private const val LOCK_WAIT_MS = 120_000L
 
         private const val ACTION_START = "app.dusk.sleeptimer.START"
         private const val ACTION_EXTEND = "app.dusk.sleeptimer.EXTEND"

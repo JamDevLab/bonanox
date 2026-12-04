@@ -8,8 +8,6 @@
     <string name="plus_minutes">+%1$d min</string>
     <string name="stop">Stopp</string>
 
-    <string name="accessibility_label">Dusk – Bildschirm sperren</string>
-    <string name="accessibility_description">Erlaubt Dusk, den Bildschirm am Ende des Schlaftimers zu sperren – wie ein Druck auf die Power-Taste. Entsperren per Fingerabdruck oder Gesicht funktioniert weiter. Dusk liest und verändert keine Bildschirminhalte.</string>
     <string name="admin_explanation">Dusk nutzt das nur, um den Bildschirm am Ende des Schlaftimers zu sperren. Hinweis: Nach dieser Art der Sperre verlangt Android die PIN statt des Fingerabdrucks.</string>
 
     <string name="mode_duration">Dauer</string>
@@ -35,8 +33,8 @@
     <string name="setting_fade_duration">Dauer des Ausblendens: %1$d s</string>
     <string name="setting_lock">Bildschirm sperren</string>
     <string name="setting_lock_desc">Sperrt das Handy, nachdem die Wiedergabe pausiert wurde.</string>
-    <string name="lock_accessibility">Bedienungshilfe (empfohlen)</string>
-    <string name="lock_accessibility_desc">Fingerabdruck und Gesichtsentsperrung funktionieren weiter.</string>
+    <string name="lock_timeout">Bildschirm-Timeout (empfohlen)</string>
+    <string name="lock_timeout_desc">Der Bildschirm geht wenige Sekunden später aus. Fingerabdruck und Gesichtsentsperrung funktionieren weiter.</string>
     <string name="lock_admin">Geräteadministrator</string>
     <string name="lock_admin_desc">Android verlangt danach die PIN zum Entsperren.</string>
     <string name="setting_dynamic">Material-You-Farben</string>
@@ -48,11 +46,10 @@
     <string name="setup_notif_desc">Zeigt den Countdown mit den Tasten +5 min und Stopp.</string>
     <string name="setup_exact_title">Pünktlich auslösen</string>
     <string name="setup_exact_desc">Erlaube „Wecker &amp; Erinnerungen“, sonst kann Android den Timer um einige Minuten verzögern.</string>
-    <string name="setup_a11y_title">Bildschirmsperre einrichten</string>
-    <string name="setup_a11y_desc">Aktiviere „Dusk – Bildschirm sperren“ unter Bedienungshilfen → Installierte Apps. Ist der Schalter ausgegraut, öffne zuerst App-Info → ⋮ → „Eingeschränkte Einstellungen zulassen“.</string>
+    <string name="setup_timeout_title">Bildschirmsperre einrichten</string>
+    <string name="setup_timeout_desc">Erlaube „Systemeinstellungen ändern“. Dusk verkürzt am Ende des Timers kurz den Bildschirm-Timeout und stellt ihn danach wieder her.</string>
     <string name="setup_admin_title">Bildschirmsperre einrichten</string>
     <string name="setup_admin_desc">Aktiviere Dusk als Geräteadministrator, damit es den Bildschirm sperren kann.</string>
     <string name="allow">Erlauben</string>
     <string name="open_settings">Einstellungen öffnen</string>
-    <string name="app_info">App-Info</string>
 </resources>
