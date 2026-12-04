@@ -16,7 +16,14 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
@@ -234,7 +241,16 @@ internal fun HomeScreen(model: SettingsModel, previewIssues: List<SetupIssue>? =
                 AnimatedContent(
                     targetState = state,
                     contentKey = { it is TimerState.Running },
-                    transitionSpec = { (fadeIn() + scaleIn(initialScale = 0.92f)) togetherWith fadeOut() },
+                    transitionSpec = {
+                        if (targetState is TimerState.Running) {
+                            // Start: the dial fades out quickly, then the running view fades in on the same
+                            // spot. Sequential instead of overlapping, so two rings are never visible at once.
+                            fadeIn(tween(250, delayMillis = 150)) togetherWith fadeOut(tween(150))
+                        } else {
+                            (fadeIn(tween(300, delayMillis = 100)) + scaleIn(tween(300, delayMillis = 100), initialScale = 0.96f)) togetherWith
+                                fadeOut(tween(150))
+                        }
+                    },
                     label = "panel",
                 ) { shown ->
                     if (shown is TimerState.Running) {
@@ -274,6 +290,7 @@ private fun SetupPanel(model: SettingsModel, now: Long, onStart: (Long) -> Unit)
         if (model.lastDurationMin != minutes) model.lastDurationMin = minutes
     }
     var showPicker by remember { mutableStateOf(false) }
+    val haptics = LocalHapticFeedback.current
     val clockTime = LocalTime.of(clockMinuteOfDay / 60, clockMinuteOfDay % 60)
 
     Column(Modifier.widthIn(max = 480.dp).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -362,6 +379,7 @@ private fun SetupPanel(model: SettingsModel, now: Long, onStart: (Long) -> Unit)
                 } else {
                     TimeCalc.millisUntil(System.currentTimeMillis(), clockTime, zone).coerceAtLeast(60_000L)
                 }
+                haptics.performHapticFeedback(HapticFeedbackType.Confirm)
                 onStart(ms)
             },
             modifier = Modifier.fillMaxWidth().height(64.dp),
@@ -419,10 +437,23 @@ private fun RunningPanel(state: TimerState.Running, fading: Boolean, now: Long, 
     // Smoothly animate the ring when the timer is extended (progress jumps up).
     val progress by animateFloatAsState(state.progress(now), label = "progress")
 
+    // Intro right after starting: the ring winds up clockwise, then the countdown and the buttons
+    // follow slightly staggered. One value 0..1 drives all three; each part uses its own slice of it.
+    // When the app is opened later while a timer runs, everything is shown right away.
+    val intro = remember { Animatable(if (now - state.startedAt < INTRO_WINDOW_MS) 0f else 1f) }
+    LaunchedEffect(Unit) { intro.animateTo(1f, tween(INTRO_MS, easing = LinearEasing)) }
+    val ringT = introSlice(intro.value, 0f, 0.7f)
+    val textT = introSlice(intro.value, 0.35f, 0.75f)
+    val buttonsT = introSlice(intro.value, 0.5f, 1f)
+
     Column(Modifier.widthIn(max = 480.dp).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        Spacer(Modifier.height(24.dp))
-        ProgressRing(progress, Modifier.fillMaxWidth(0.88f)) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        // Same top offset as the dial below the mode switch, so the ring stays in place on start.
+        Spacer(Modifier.height(ModeSwitchHeight + 24.dp))
+        ProgressRing(progress * ringT, Modifier.fillMaxWidth(0.88f)) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier.graphicsLayer { alpha = textT; scaleX = 0.9f + 0.1f * textT; scaleY = scaleX },
+            ) {
                 Text(TimeCalc.formatRemaining(state.remainingMs(now)), style = MaterialTheme.typography.displayLarge)
                 Spacer(Modifier.height(4.dp))
                 Text(
@@ -441,25 +472,37 @@ private fun RunningPanel(state: TimerState.Running, fading: Boolean, now: Long, 
             }
         }
         Spacer(Modifier.height(32.dp))
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            // The stop button always exists below, so only the time buttons are shown here.
-            buttons.filter { it != TimerButtons.STOP }.forEach { m ->
-                FilledTonalButton(
-                    onClick = { TimerService.adjust(context, m * TimerService.MINUTE) },
-                    modifier = Modifier.weight(1f).height(56.dp),
-                    shape = CircleShape,
-                ) { Text(TimerService.buttonLabel(context, m), style = MaterialTheme.typography.titleMedium) }
+        Column(Modifier.graphicsLayer { alpha = buttonsT; translationY = (1f - buttonsT) * 24.dp.toPx() }) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                // The stop button always exists below, so only the time buttons are shown here.
+                buttons.filter { it != TimerButtons.STOP }.forEach { m ->
+                    FilledTonalButton(
+                        onClick = { TimerService.adjust(context, m * TimerService.MINUTE) },
+                        modifier = Modifier.weight(1f).height(56.dp),
+                        shape = CircleShape,
+                    ) { Text(TimerService.buttonLabel(context, m), style = MaterialTheme.typography.titleMedium) }
+                }
             }
+            Spacer(Modifier.height(12.dp))
+            OutlinedButton(
+                onClick = { TimerService.cancel(context) },
+                modifier = Modifier.fillMaxWidth().height(56.dp),
+                shape = CircleShape,
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
+            ) { Text(stringResource(R.string.stop), style = MaterialTheme.typography.titleMedium) }
         }
-        Spacer(Modifier.height(12.dp))
-        OutlinedButton(
-            onClick = { TimerService.cancel(context) },
-            modifier = Modifier.fillMaxWidth().height(56.dp),
-            shape = CircleShape,
-            colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
-        ) { Text(stringResource(R.string.stop), style = MaterialTheme.typography.titleMedium) }
     }
 }
+
+private const val INTRO_MS = 1100
+private const val INTRO_WINDOW_MS = 3_000L
+
+/** Height of the Duration/Clock switch (Material 3 segmented buttons are 40 dp high). */
+private val ModeSwitchHeight = 40.dp
+
+/** Maps the overall intro progress to one part's progress (0..1 between start and end), eased. */
+private fun introSlice(t: Float, start: Float, end: Float): Float =
+    FastOutSlowInEasing.transform(((t - start) / (end - start)).coerceIn(0f, 1f))
 
 @Composable
 private fun formatDuration(ms: Long): String {
