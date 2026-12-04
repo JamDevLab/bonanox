@@ -12,9 +12,11 @@ import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
 import android.os.PowerManager
+import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
+import androidx.core.content.edit
 import de.jamdevlab.bonanox.AppSettings
 import de.jamdevlab.bonanox.LockMethod
 import de.jamdevlab.bonanox.R
@@ -26,6 +28,7 @@ import de.jamdevlab.bonanox.core.TimerLogic
 import de.jamdevlab.bonanox.core.TimerState
 import de.jamdevlab.bonanox.lock.ScreenLocker
 import de.jamdevlab.bonanox.ui.MainActivity
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -77,8 +80,13 @@ class TimerService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
             ACTION_START -> {
+                goForeground()
+                // A new timer while the old one is still finishing (pausing / waiting for the screen
+                // to go dark): stop that first, otherwise its final stopTimer() would end the new timer.
+                abortFinish()
                 resetFade()
-                TimerStore.set(this, TimerLogic.start(System.currentTimeMillis(), intent.getLongExtra(EXTRA_MS, 0)))
+                val ms = intent.getLongExtra(EXTRA_MS, 0).coerceIn(TimerLogic.MIN_DURATION_MS, MAX_DURATION_MS)
+                TimerStore.set(this, TimerLogic.start(System.currentTimeMillis(), ms))
                 onStateChanged()
             }
             ACTION_ADJUST -> {
@@ -89,6 +97,7 @@ class TimerService : Service() {
             }
             ACTION_CANCEL -> {
                 goForeground()
+                abortFinish()
                 stopTimer()
             }
             else -> {
@@ -142,11 +151,12 @@ class TimerService : Service() {
 
     private fun updateWatcher(state: TimerState.Running, now: Long, fadeMs: Long, windowMs: Long) {
         val attentive = windowMs > 0 && TimerLogic.isAttentive(state, now, fadeMs, windowMs)
-        if (attentive && !watcher.isActive) {
+        if (attentive) {
             // Keep the CPU awake so sensor events and the countdown keep running with the screen off.
+            // Renewed on every change, because an extension moves the end further away.
             acquireWakeLock(state.remainingMs(now) + 30_000)
-            watcher.start(shake = settings.shakeEnabled, screen = settings.awakeEnabled)
-        } else if (!attentive && watcher.isActive) {
+            if (!watcher.isActive) watcher.start(shake = settings.shakeEnabled, screen = settings.awakeEnabled)
+        } else if (watcher.isActive) {
             watcher.stop()
         }
     }
@@ -154,7 +164,10 @@ class TimerService : Service() {
     private fun startFade(state: TimerState.Running) {
         if (fadeJob?.isActive == true) return
         if (wakeLock?.isHeld != true) acquireWakeLock(state.remainingMs(System.currentTimeMillis()) + 30_000)
-        originalVolume = media.musicVolume
+        // After a process restart mid-fade the current volume is already lowered, so prefer the
+        // original value saved when the fade began.
+        originalVolume = savedVolume.takeIf { it >= 0 } ?: media.musicVolume
+        savedVolume = originalVolume
         TimerStore.fading.value = true
         updateNotification()
         val fadeMs = settings.fadeMs
@@ -178,12 +191,20 @@ class TimerService : Service() {
         acquireWakeLock(15_000)
         backupJob?.cancel()
         finishJob = scope.launch {
-            media.pausePlayback()
-            // Restore the volume for next time, but only if playback really stopped,
-            // otherwise the sleeping user would get the music back at full volume.
-            if (settings.restoreVolume && originalVolume >= 0 && !media.isPlaying) media.setMusicVolume(originalVolume)
-            originalVolume = -1
-            if (settings.lockEnabled) lockScreen()
+            // Each step on its own: a failing step (e.g. device admin revoked in the meantime) must
+            // neither crash the app at night nor skip the remaining steps.
+            try {
+                safely { media.pausePlayback() }
+                // Restore the volume for next time, but only if playback really stopped,
+                // otherwise the sleeping user would get the music back at full volume.
+                safely { if (settings.restoreVolume && originalVolume >= 0 && !media.isPlaying) media.setMusicVolume(originalVolume) }
+                originalVolume = -1
+                savedVolume = -1
+                if (settings.lockEnabled) safely { lockScreen() }
+            } finally {
+                // Also runs when this job is cancelled (new timer or stop during the lock wait).
+                ScreenLocker.restoreTimeout(this@TimerService)
+            }
             stopTimer()
         }
     }
@@ -215,14 +236,38 @@ class TimerService : Service() {
             true
         } ?: false
 
+    /** Stops a running finish sequence and puts the screen timeout back. */
+    private fun abortFinish() {
+        finishJob?.cancel()
+        finishJob = null
+        ScreenLocker.restoreTimeout(this)
+    }
+
+    /** Runs one step of the finish sequence; logs instead of crashing, but lets cancellation through. */
+    private suspend fun safely(step: suspend () -> Unit) {
+        try {
+            step()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.w(TAG, "Finish step failed", e)
+        }
+    }
+
     /** Undo an ongoing fade (used when the timer is adjusted or cancelled). */
     private fun resetFade() {
         fadeJob?.cancel()
         fadeJob = null
         if (originalVolume >= 0) media.setMusicVolume(originalVolume)
         originalVolume = -1
+        savedVolume = -1
         TimerStore.fading.value = false
     }
+
+    /** Volume before the fade, persisted so it survives a process restart mid-fade (-1 = none). */
+    private var savedVolume: Int
+        get() = getSharedPreferences("timer", MODE_PRIVATE).getInt(KEY_SAVED_VOLUME, -1)
+        set(value) = getSharedPreferences("timer", MODE_PRIVATE).edit { putInt(KEY_SAVED_VOLUME, value) }
 
     private fun stopTimer() {
         if (finishJob?.isActive != true) resetFade() else TimerStore.fading.value = false
@@ -300,6 +345,9 @@ class TimerService : Service() {
         const val MINUTE = 60_000L
         private const val LOCK_WAIT_MS = 120_000L
         private const val ADMIN_FALLBACK_MS = 45_000L
+        private const val MAX_DURATION_MS = 24 * 60 * MINUTE
+        private const val KEY_SAVED_VOLUME = "saved_volume"
+        private const val TAG = "BonaNox"
 
         /** Request-code ranges, so PendingIntents from different places don't overwrite each other. */
         const val REQ_NOTIFICATION = 100
@@ -318,12 +366,14 @@ class TimerService : Service() {
         fun start(context: Context, durationMs: Long) =
             ContextCompat.startForegroundService(context, intent(context, ACTION_START, durationMs))
 
+        // startForegroundService also works when the caller is in the background (e.g. the tile);
+        // the service promotes itself to foreground first for every command.
         fun adjust(context: Context, deltaMs: Long) {
-            context.startService(intent(context, ACTION_ADJUST, deltaMs))
+            ContextCompat.startForegroundService(context, intent(context, ACTION_ADJUST, deltaMs))
         }
 
         fun cancel(context: Context) {
-            context.startService(intent(context, ACTION_CANCEL))
+            ContextCompat.startForegroundService(context, intent(context, ACTION_CANCEL))
         }
 
         /** Re-attach to a timer that survived a process restart. */

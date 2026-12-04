@@ -43,7 +43,8 @@ object TimerStore {
         _state.value = newState
         prefs(context).edit {
             when (newState) {
-                TimerState.Idle -> clear()
+                // Only its own keys: the service keeps the pre-fade volume in the same file.
+                TimerState.Idle -> remove(KEY_START).remove(KEY_END)
                 is TimerState.Running -> putLong(KEY_START, newState.startedAt).putLong(KEY_END, newState.endAt)
             }
         }
