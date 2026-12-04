@@ -11,6 +11,7 @@ All notable changes to Bona Nox are documented here. The format follows [Keep a 
 - **Timer**
   - Countdown dial with multiple turns (one turn = 60 minutes, up to 12 h)
   - Clock-time mode as an alternative to the countdown, with a clock face dial and configurable clock quick picks
+  - Home screen card with quick picks and what happens when the timer ends
   - Configurable quick presets
 - **End of timer**
   - Volume fade-out of up to 120 s

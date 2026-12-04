@@ -35,3 +35,6 @@ reference/
 
 # Local planning notes
 PLAN.md
+
+# Third-party Claude Code skills (local only)
+.claude/skills/

@@ -37,8 +37,6 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -101,6 +99,11 @@ import java.time.LocalTime
 import java.time.ZoneId
 import java.time.Instant
 import kotlin.math.ceil
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Surface
+import androidx.compose.ui.unit.Dp
 
 class MainActivity : ComponentActivity() {
 
@@ -187,7 +190,7 @@ internal fun HomeScreen(model: SettingsModel, previewIssues: List<SetupIssue>? =
             contentColor = MaterialTheme.colorScheme.onBackground,
             topBar = {
                 TopAppBar(
-                    title = { Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineMedium) },
+                    title = { Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleLarge) },
                     actions = {
                         IconButton(onClick = { showSettings = true }) {
                             Icon(Icons.Filled.Settings, contentDescription = stringResource(R.string.settings))
@@ -208,7 +211,7 @@ internal fun HomeScreen(model: SettingsModel, previewIssues: List<SetupIssue>? =
                 Modifier
                     .fillMaxSize()
                     .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 24.dp)
+                    .padding(horizontal = 16.dp)
                     .padding(bottom = 24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
@@ -261,9 +264,12 @@ internal fun HomeScreen(model: SettingsModel, previewIssues: List<SetupIssue>? =
                     label = "panel",
                 ) { shown ->
                     if (shown is TimerState.Running) {
-                        RunningPanel(shown, fading, now, model.timerButtons, Modifier.heightIn(min = panelMinHeight))
+                        RunningPanel(shown, fading, now, model, Modifier.heightIn(min = panelMinHeight))
                     } else {
-                        SetupPanel(model, now, Modifier.heightIn(min = panelMinHeight)) { ms ->
+                        SetupPanel(
+                            model, now, Modifier.heightIn(min = panelMinHeight),
+                            onOpenSettings = { showSettings = true },
+                        ) { ms ->
                             if (Build.VERSION.SDK_INT >= 33 && SetupIssue.NOTIFICATIONS in issues) {
                                 notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
                             }
@@ -278,9 +284,15 @@ internal fun HomeScreen(model: SettingsModel, previewIssues: List<SetupIssue>? =
 
 }
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun SetupPanel(model: SettingsModel, now: Long, modifier: Modifier = Modifier, onStart: (Long) -> Unit) {
+private fun SetupPanel(
+    model: SettingsModel,
+    now: Long,
+    modifier: Modifier = Modifier,
+    onOpenSettings: () -> Unit,
+    onStart: (Long) -> Unit,
+) {
     val zone = ZoneId.systemDefault()
     // Mode, duration and clock time are remembered as soon as they change, not only on start.
     var mode by rememberSaveable { mutableStateOf(if (model.clockMode) Mode.CLOCK else Mode.DURATION) }
@@ -316,11 +328,10 @@ private fun SetupPanel(model: SettingsModel, now: Long, modifier: Modifier = Mod
             }
         }
         Spacer(Modifier.height(24.dp))
-        // Free space: one part above the dial, two below. RunningPanel uses the same split and the
-        // same fixed height below the ring, so the ring appears exactly where the dial was.
+        // The dial sits centered in the free space between mode switch and card.
         Spacer(Modifier.weight(1f))
 
-        val dialModifier = Modifier.fillMaxWidth(0.88f)
+        val dialModifier = Modifier.fillMaxWidth(0.9f)
         if (mode == Mode.DURATION) {
             DurationDial(minutes = minutes, onMinutesChange = { minutes = it }, modifier = dialModifier) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -337,20 +348,6 @@ private fun SetupPanel(model: SettingsModel, now: Long, modifier: Modifier = Mod
                         stringResource(R.string.until_clock, TimeCalc.formatClock(now + minutes * 60_000L, zone)),
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.secondary,
-                    )
-                }
-            }
-            Spacer(Modifier.height(16.dp))
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                model.presets.forEach { preset ->
-                    FilterChip(
-                        selected = minutes == preset,
-                        onClick = { minutes = preset },
-                        label = { Text("$preset", style = TabularStyle) },
-                        shape = CircleShape,
                     )
                 }
             }
@@ -382,41 +379,28 @@ private fun SetupPanel(model: SettingsModel, now: Long, modifier: Modifier = Mod
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
-            Spacer(Modifier.height(16.dp))
-            // One line that scrolls sideways instead of wrapping, so the start button stays in place.
-            // The Box centers the row while it fits; once wider than the screen it scrolls.
-            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-              Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.horizontalScroll(rememberScrollState()),
-              ) {
-                model.clockPresets.forEach { preset ->
-                    FilterChip(
-                        selected = clockMinuteOfDay == preset,
-                        onClick = { clockMinuteOfDay = preset },
-                        label = { Text(formatMinuteOfDay(preset), style = TabularStyle) },
-                        shape = CircleShape,
-                    )
-                }
-              }
-            }
         }
 
-        // Takes the free space, so hint and start button sit at the bottom, in thumb reach.
-        Spacer(Modifier.weight(2f))
-        Spacer(Modifier.height(28.dp)) // minimum gap when the screen is too short
-        Text(
-            listOfNotNull(
-                if (model.fadeEnabled) stringResource(R.string.summary_fade, model.fadeSeconds) else null,
-                stringResource(R.string.summary_pause),
-                if (model.lockEnabled) stringResource(R.string.summary_lock) else null,
-            // Non-breaking spaces inside each item: the line may only wrap after a separator dot.
-            ).joinToString("\u00A0\u00A0·  ") { it.replace(' ', '\u00A0') },
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-        )
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.weight(1f))
+        Spacer(Modifier.height(16.dp)) // minimum gap when the screen is too short
+        // RunningPanel builds the same card (label, 48dp row, divider, end actions) and a 64dp button,
+        // so the free space splits the same way and the ring appears exactly where the dial was.
+        Column {
+          // Presets and "when the timer ends" share one tonal card: Material 3 groups related
+          // controls with a surface color instead of empty space.
+          Surface(color = MaterialTheme.colorScheme.surfaceContainer, shape = MaterialTheme.shapes.extraLarge) {
+            Column(Modifier.fillMaxWidth().padding(16.dp)) {
+                CardLabel(stringResource(R.string.setting_presets))
+                if (mode == Mode.DURATION) {
+                    PresetRow(model.presets, selected = minutes, label = { "$it" }) { minutes = it }
+                } else {
+                    PresetRow(model.clockPresets, selected = clockMinuteOfDay, label = ::formatMinuteOfDay) { clockMinuteOfDay = it }
+                }
+                HorizontalDivider(Modifier.padding(vertical = 16.dp), color = MaterialTheme.colorScheme.outlineVariant)
+                EndActions(model, onClick = onOpenSettings)
+            }
+          }
+          Spacer(Modifier.height(16.dp))
         Button(
             onClick = {
                 val ms = if (mode == Mode.DURATION) {
@@ -436,6 +420,7 @@ private fun SetupPanel(model: SettingsModel, now: Long, modifier: Modifier = Mod
             Spacer(Modifier.size(ButtonDefaults.IconSpacing))
             Text(stringResource(R.string.start_timer), style = MaterialTheme.typography.titleMedium)
         }
+        }
     }
 
     if (showPicker) {
@@ -449,7 +434,14 @@ private fun SetupPanel(model: SettingsModel, now: Long, modifier: Modifier = Mod
 }
 
 @Composable
-private fun RunningPanel(state: TimerState.Running, fading: Boolean, now: Long, buttons: List<Int>, modifier: Modifier = Modifier) {
+private fun RunningPanel(
+    state: TimerState.Running,
+    fading: Boolean,
+    now: Long,
+    model: SettingsModel,
+    modifier: Modifier = Modifier,
+) {
+    val buttons = model.timerButtons
     val context = LocalContext.current
     val zone = ZoneId.systemDefault()
     // Smoothly animate the ring when the timer is extended (progress jumps up).
@@ -465,10 +457,10 @@ private fun RunningPanel(state: TimerState.Running, fading: Boolean, now: Long, 
     val buttonsT = introSlice(intro.value, 0.5f, 1f)
 
     Column(modifier.widthIn(max = 480.dp).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        // Same top offset and space split as SetupPanel, so the ring stays in place on start.
+        // Same top offset, ring size and bottom layout as SetupPanel, so the ring stays in place on start.
         Spacer(Modifier.height(ModeSwitchHeight + 24.dp))
         Spacer(Modifier.weight(1f))
-        ProgressRing(progress * ringT, Modifier.fillMaxWidth(0.88f)) {
+        ProgressRing(progress * ringT, Modifier.fillMaxWidth(0.9f)) {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier.graphicsLayer { alpha = textT; scaleX = 0.9f + 0.1f * textT; scaleY = scaleX },
@@ -490,25 +482,32 @@ private fun RunningPanel(state: TimerState.Running, fading: Boolean, now: Long, 
                 }
             }
         }
-        Spacer(Modifier.weight(2f))
-        // Matches SetupPanel's fixed height below the dial (chips, gaps, hint, button) minus the buttons
-        // here, so both panels split the free space the same way. Measured on the doc screenshots.
-        Spacer(Modifier.height(44.dp))
+        Spacer(Modifier.weight(1f))
+        Spacer(Modifier.height(16.dp))
         Column(Modifier.graphicsLayer { alpha = buttonsT; translationY = (1f - buttonsT) * 24.dp.toPx() }) {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                // The stop button always exists below, so only the time buttons are shown here.
-                buttons.filter { it != TimerButtons.STOP }.forEach { m ->
-                    FilledTonalButton(
-                        onClick = { TimerService.adjust(context, m * TimerService.MINUTE) },
-                        modifier = Modifier.weight(1f).height(56.dp),
-                        shape = CircleShape,
-                    ) { Text(TimerService.buttonLabel(context, m), style = MaterialTheme.typography.titleMedium) }
+            Surface(color = MaterialTheme.colorScheme.surfaceContainer, shape = MaterialTheme.shapes.extraLarge) {
+                Column(Modifier.fillMaxWidth().padding(16.dp)) {
+                    CardLabel(stringResource(R.string.adjust_timer))
+                    // Same 48dp height as the preset chips row in SetupPanel.
+                    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        // The stop button always exists below, so only the time buttons are shown here.
+                        buttons.filter { it != TimerButtons.STOP }.forEach { m ->
+                            FilledTonalButton(
+                                onClick = { TimerService.adjust(context, m * TimerService.MINUTE) },
+                                modifier = Modifier.weight(1f).height(48.dp),
+                                shape = CircleShape,
+                            ) { Text(TimerService.buttonLabel(context, m), style = MaterialTheme.typography.titleSmall) }
+                        }
+                    }
+                    HorizontalDivider(Modifier.padding(vertical = 16.dp), color = MaterialTheme.colorScheme.outlineVariant)
+                    EndActions(model, onClick = null)
                 }
             }
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(16.dp))
+            // Same size and place as the start button.
             OutlinedButton(
                 onClick = { TimerService.cancel(context) },
-                modifier = Modifier.fillMaxWidth().height(56.dp),
+                modifier = Modifier.fillMaxWidth().height(64.dp),
                 shape = CircleShape,
                 colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
             ) { Text(stringResource(R.string.stop), style = MaterialTheme.typography.titleMedium) }
@@ -519,8 +518,8 @@ private fun RunningPanel(state: TimerState.Running, fading: Boolean, now: Long, 
 private const val INTRO_MS = 1100
 private const val INTRO_WINDOW_MS = 3_000L
 
-/** Height of the Duration/Clock switch (Material 3 segmented buttons are 40 dp high). */
-private val ModeSwitchHeight = 40.dp
+/** Height of the Duration/Clock switch: segmented buttons are 40 dp but get a 48 dp minimum touch target. */
+private val ModeSwitchHeight = 48.dp
 
 /** Maps the overall intro progress to one part's progress (0..1 between start and end), eased. */
 private fun introSlice(t: Float, start: Float, end: Float): Float =
@@ -540,5 +539,62 @@ private fun android.content.Context.safeStart(intent: Intent) {
     } catch (_: ActivityNotFoundException) {
         // Some vendor ROMs lack a settings page; fall back to the app info page.
         startActivity(appInfoIntent(this))
+    }
+}
+
+
+/** One line of preset chips that scrolls sideways instead of wrapping, so the layout height stays fixed. */
+@Composable
+private fun PresetRow(presets: List<Int>, selected: Int, label: (Int) -> String, onSelect: (Int) -> Unit) {
+    // The Box centers the row while it fits; once wider than the card it scrolls.
+    // 48dp like the adjust buttons row in RunningPanel, which keeps both panels the same height.
+    Box(Modifier.fillMaxWidth().heightIn(min = 48.dp), contentAlignment = Alignment.Center) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
+            presets.forEach { preset ->
+                FilterChip(
+                    selected = selected == preset,
+                    onClick = { onSelect(preset) },
+                    label = { Text(label(preset), style = TabularStyle) },
+                    shape = CircleShape,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun CardLabel(text: String) {
+    Text(text, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+    Spacer(Modifier.height(8.dp))
+}
+
+/**
+ * "When the timer ends": one icon per enabled step (fade, pause, lock). Tapping it opens the settings,
+ * where these steps are switched on and off. Without onClick it is only shown.
+ */
+@Composable
+private fun EndActions(model: SettingsModel, onClick: (() -> Unit)?) {
+    val actions = listOfNotNull(
+        if (model.fadeEnabled) BonaNoxIcons.VolumeDown to stringResource(R.string.end_fade, model.fadeSeconds) else null,
+        BonaNoxIcons.Pause to stringResource(R.string.end_pause),
+        if (model.lockEnabled) Icons.Filled.Lock to stringResource(R.string.end_lock) else null,
+    )
+    // clickable() merges the children for TalkBack, so it reads label and all steps as one button.
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .clip(MaterialTheme.shapes.medium)
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier.semantics(mergeDescendants = true) {})
+    ) {
+        CardLabel(stringResource(R.string.end_title))
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceAround) {
+            actions.forEach { (icon, label) ->
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                    Spacer(Modifier.height(4.dp))
+                    Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        }
     }
 }

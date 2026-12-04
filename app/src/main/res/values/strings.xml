@@ -27,9 +27,6 @@
     <string name="ok">OK</string>
     <string name="cancel">Cancel</string>
     <string name="fading_hint">Getting quieter…</string>
-    <string name="summary_fade">Fade out %1$d s</string>
-    <string name="summary_pause">Pause media</string>
-    <string name="summary_lock">Lock screen</string>
 
     <!-- Settings -->
     <string name="settings">Settings</string>
@@ -111,4 +108,9 @@
     <string name="dial_clock_label">End time</string>
     <string name="setting_clock_presets">Clock quick picks</string>
     <string name="setting_clock_presets_desc">Shown below the clock face. Tap one to remove it.</string>
+    <string name="end_title">When the timer ends</string>
+    <string name="end_fade">%1$d s fade</string>
+    <string name="end_pause">Pause media</string>
+    <string name="end_lock">Lock screen</string>
+    <string name="adjust_timer">Adjust timer</string>
 </resources>

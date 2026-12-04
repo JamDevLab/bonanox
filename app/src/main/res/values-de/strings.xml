@@ -24,9 +24,6 @@
     <string name="ok">OK</string>
     <string name="cancel">Abbrechen</string>
     <string name="fading_hint">Wird leiser…</string>
-    <string name="summary_fade">%1$d s ausblenden</string>
-    <string name="summary_pause">Medien pausieren</string>
-    <string name="summary_lock">Bildschirm sperren</string>
 
     <string name="settings">Einstellungen</string>
     <string name="setting_fade">Lautstärke ausblenden</string>
@@ -104,4 +101,9 @@
     <string name="dial_clock_label">Endzeit</string>
     <string name="setting_clock_presets">Uhrzeit-Schnellwahl</string>
     <string name="setting_clock_presets_desc">Erscheint unter dem Ziffernblatt. Antippen zum Entfernen.</string>
+    <string name="end_title">Wenn der Timer endet</string>
+    <string name="end_fade">%1$d s leiser</string>
+    <string name="end_pause">Pausieren</string>
+    <string name="end_lock">Sperren</string>
+    <string name="adjust_timer">Timer anpassen</string>
 </resources>
