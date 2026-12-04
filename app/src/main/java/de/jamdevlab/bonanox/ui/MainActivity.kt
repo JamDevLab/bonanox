@@ -207,6 +207,16 @@ internal fun HomeScreen(model: SettingsModel, previewIssues: List<SetupIssue>? =
             val density = LocalDensity.current
             var cardsHeight by remember { mutableStateOf(0.dp) }
             val panelMinHeight = (maxHeight - cardsHeight - (if (issues.isEmpty()) 8.dp else 24.dp) - 24.dp).coerceAtLeast(0.dp)
+            // Height of card + button below the dial. Both panels report it (same layout), so it is
+            // known after the first frame no matter which one is shown.
+            var bottomHeight by remember { mutableStateOf(0.dp) }
+            // The dial is as large as the width allows, but shrinks on shorter screens so nothing
+            // needs scrolling. Below 200 dp (e.g. landscape) the page scrolls instead.
+            val dialSize = minOf(
+                (maxWidth - 32.dp).coerceAtMost(480.dp) * 0.9f,
+                panelMinHeight - ModeSwitchHeight - 24.dp - bottomHeight - 32.dp,
+            ).coerceAtLeast(200.dp)
+            val onBottomMeasured: (Int) -> Unit = { bottomHeight = with(density) { it.toDp() } }
             Column(
                 Modifier
                     .fillMaxSize()
@@ -264,10 +274,12 @@ internal fun HomeScreen(model: SettingsModel, previewIssues: List<SetupIssue>? =
                     label = "panel",
                 ) { shown ->
                     if (shown is TimerState.Running) {
-                        RunningPanel(shown, fading, now, model, Modifier.heightIn(min = panelMinHeight))
+                        RunningPanel(shown, fading, now, model, dialSize, onBottomMeasured, Modifier.heightIn(min = panelMinHeight))
                     } else {
                         SetupPanel(
                             model, now, Modifier.heightIn(min = panelMinHeight),
+                            dialSize = dialSize,
+                            onBottomMeasured = onBottomMeasured,
                             onOpenSettings = { showSettings = true },
                         ) { ms ->
                             if (Build.VERSION.SDK_INT >= 33 && SetupIssue.NOTIFICATIONS in issues) {
@@ -290,6 +302,8 @@ private fun SetupPanel(
     model: SettingsModel,
     now: Long,
     modifier: Modifier = Modifier,
+    dialSize: Dp,
+    onBottomMeasured: (Int) -> Unit,
     onOpenSettings: () -> Unit,
     onStart: (Long) -> Unit,
 ) {
@@ -331,7 +345,7 @@ private fun SetupPanel(
         // The dial sits centered in the free space between mode switch and card.
         Spacer(Modifier.weight(1f))
 
-        val dialModifier = Modifier.fillMaxWidth(0.9f)
+        val dialModifier = Modifier.size(dialSize)
         if (mode == Mode.DURATION) {
             DurationDial(minutes = minutes, onMinutesChange = { minutes = it }, modifier = dialModifier) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -385,7 +399,7 @@ private fun SetupPanel(
         Spacer(Modifier.height(16.dp)) // minimum gap when the screen is too short
         // RunningPanel builds the same card (label, 48dp row, divider, end actions) and a 64dp button,
         // so the free space splits the same way and the ring appears exactly where the dial was.
-        Column {
+        Column(Modifier.onSizeChanged { onBottomMeasured(it.height) }) {
           // Presets and "when the timer ends" share one tonal card: Material 3 groups related
           // controls with a surface color instead of empty space.
           Surface(color = MaterialTheme.colorScheme.surfaceContainer, shape = MaterialTheme.shapes.extraLarge) {
@@ -439,6 +453,8 @@ private fun RunningPanel(
     fading: Boolean,
     now: Long,
     model: SettingsModel,
+    dialSize: Dp,
+    onBottomMeasured: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val buttons = model.timerButtons
@@ -460,7 +476,7 @@ private fun RunningPanel(
         // Same top offset, ring size and bottom layout as SetupPanel, so the ring stays in place on start.
         Spacer(Modifier.height(ModeSwitchHeight + 24.dp))
         Spacer(Modifier.weight(1f))
-        ProgressRing(progress * ringT, Modifier.fillMaxWidth(0.9f)) {
+        ProgressRing(progress * ringT, Modifier.size(dialSize)) {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier.graphicsLayer { alpha = textT; scaleX = 0.9f + 0.1f * textT; scaleY = scaleX },
@@ -484,7 +500,11 @@ private fun RunningPanel(
         }
         Spacer(Modifier.weight(1f))
         Spacer(Modifier.height(16.dp))
-        Column(Modifier.graphicsLayer { alpha = buttonsT; translationY = (1f - buttonsT) * 24.dp.toPx() }) {
+        Column(
+            Modifier
+                .onSizeChanged { onBottomMeasured(it.height) }
+                .graphicsLayer { alpha = buttonsT; translationY = (1f - buttonsT) * 24.dp.toPx() },
+        ) {
             Surface(color = MaterialTheme.colorScheme.surfaceContainer, shape = MaterialTheme.shapes.extraLarge) {
                 Column(Modifier.fillMaxWidth().padding(16.dp)) {
                     CardLabel(stringResource(R.string.adjust_timer))
