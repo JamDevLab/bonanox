@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "Dusk"
+rootProject.name = "BonaNox"
 include(":app")

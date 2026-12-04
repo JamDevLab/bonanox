@@ -8,7 +8,7 @@
     <string name="plus_minutes">+%1$d min</string>
     <string name="stop">Stopp</string>
 
-    <string name="admin_explanation">Dusk nutzt das nur, um den Bildschirm am Ende des Schlaftimers zu sperren. Hinweis: Nach dieser Art der Sperre verlangt Android die PIN statt des Fingerabdrucks.</string>
+    <string name="admin_explanation">Bona Nox nutzt das nur, um den Bildschirm am Ende des Schlaftimers zu sperren. Hinweis: Nach dieser Art der Sperre verlangt Android die PIN statt des Fingerabdrucks.</string>
 
     <string name="mode_duration">Dauer</string>
     <string name="mode_clock">Uhrzeit</string>
@@ -39,16 +39,16 @@
     <string name="lock_admin">Geräteadministrator</string>
     <string name="lock_admin_desc">Sperrt sofort, Android verlangt danach die PIN. Wenn aktiviert, springt er auch ein, falls eine Video-App den Bildschirm wach hält.</string>
     <string name="remove_admin">Geräteadministrator entfernen</string>
-    <string name="remove_admin_desc">Nötig, bevor du Dusk deinstallierst.</string>
+    <string name="remove_admin_desc">Nötig, bevor du Bona Nox deinstallierst.</string>
 
     <string name="setup_notif_title">Benachrichtigungen erlauben</string>
     <string name="setup_notif_desc">Zeigt den Countdown mit den Tasten +5 min und Stopp.</string>
     <string name="setup_exact_title">Pünktlich auslösen</string>
     <string name="setup_exact_desc">Erlaube „Wecker &amp; Erinnerungen“, sonst kann Android den Timer um einige Minuten verzögern.</string>
     <string name="setup_timeout_title">Bildschirmsperre einrichten</string>
-    <string name="setup_timeout_desc">Erlaube „Systemeinstellungen ändern“. Dusk verkürzt am Ende des Timers kurz den Bildschirm-Timeout und stellt ihn danach wieder her.</string>
+    <string name="setup_timeout_desc">Erlaube „Systemeinstellungen ändern“. Bona Nox verkürzt am Ende des Timers kurz den Bildschirm-Timeout und stellt ihn danach wieder her.</string>
     <string name="setup_admin_title">Bildschirmsperre einrichten</string>
-    <string name="setup_admin_desc">Aktiviere Dusk als Geräteadministrator, damit es den Bildschirm sperren kann.</string>
+    <string name="setup_admin_desc">Aktiviere Bona Nox als Geräteadministrator, damit es den Bildschirm sperren kann.</string>
     <string name="allow">Erlauben</string>
     <string name="open_settings">Einstellungen öffnen</string>
 
@@ -83,7 +83,7 @@
     <string name="section_language">Sprache</string>
     <string name="language_system">Systemsprache</string>
     <string name="setup_battery_title">Im Hintergrund weiterlaufen</string>
-    <string name="setup_battery_desc">Empfohlen bei Samsung, Xiaomi und anderen: Nimm Dusk von der Akku-Optimierung aus, damit der Timer nie vorzeitig beendet wird.</string>
+    <string name="setup_battery_desc">Empfohlen bei Samsung, Xiaomi und anderen: Nimm Bona Nox von der Akku-Optimierung aus, damit der Timer nie vorzeitig beendet wird.</string>
     <string name="not_now">Später</string>
     <string name="section_about">Über</string>
     <string name="about_version">%1$s %2$s</string>

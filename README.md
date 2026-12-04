@@ -1,8 +1,8 @@
-# Dusk
+# Bona Nox
 
 **English** · [Deutsch](README.de.md)
 
-Dusk is a sleep timer for Android. After a countdown, or at a chosen clock time, it pauses whatever media is playing and then locks the screen.
+Bona Nox is a sleep timer for Android. After a countdown, or at a chosen clock time, it pauses whatever media is playing and then locks the screen.
 
 ## Screenshots
 
@@ -21,13 +21,13 @@ Screenshots will follow.
 - **App shortcuts**: long-press the launcher icon to start one of your presets.
 - **Everything configurable**: presets, dial range, buttons, fade duration, extension amount and time window, volume restore.
 - **Two ways to lock the screen:**
-  - **Screen timeout** (default). Dusk briefly sets the system screen timeout to the minimum, so the screen turns off on its own a few seconds later (usually 10–15 s, device dependent) and the original timeout is restored right after. Because this is a normal screen-off, fingerprint and face unlock keep working.
+  - **Screen timeout** (default). Bona Nox briefly sets the system screen timeout to the minimum, so the screen turns off on its own a few seconds later (usually 10–15 s, device dependent) and the original timeout is restored right after. Because this is a normal screen-off, fingerprint and face unlock keep working.
   - **Device Admin** (optional). Locks immediately, but Android then requires PIN or pattern on the next unlock.
 
-  If a video app keeps the screen on and the screen timeout has no effect, Dusk falls back to Device Admin (if enabled).
+  If a video app keeps the screen on and the screen timeout has no effect, Bona Nox falls back to Device Admin (if enabled).
 
-  Dusk deliberately does not use an accessibility service: Play Protect and many vendors block sideloaded apps that request one.
-- **Material 3 / Jetpack Compose UI**, dark by default, with optional Material You colors.
+  Bona Nox deliberately does not use an accessibility service: Play Protect and many vendors block sideloaded apps that request one.
+- **Material 3 / Jetpack Compose UI**, with dark color styles: Night (default), Black (AMOLED), Amber, Mono and Material You (wallpaper colors, Android 12+).
 - **Languages:** English and German, switchable per app (in-app language choice).
 - **Battery-optimization hint** in the setup cards, so timers keep running reliably.
 - **About section** with version, license and a link to the source code.
@@ -36,7 +36,7 @@ Screenshots will follow.
 
 - No internet permission.
 - No ads, no tracking, no analytics.
-- The only system setting Dusk changes is the screen timeout, and only for a moment at the end of the timer.
+- The only system setting Bona Nox changes is the screen timeout, and only for a moment at the end of the timer.
 
 ## Requirements
 
@@ -44,11 +44,11 @@ Screenshots will follow.
 
 ## Setup notes
 
-- **Screen lock:** allow "Modify system settings" for Dusk (the app links to the right page).
+- **Screen lock:** allow "Modify system settings" for Bona Nox (the app links to the right page).
 - **Notifications:** grant the notification permission so the countdown is visible.
 - **Alarms and reminders:** allow "Alarms & reminders" (exact alarms) so timers fire punctually.
 - **Battery optimization:** some vendors (Xiaomi, Samsung, Huawei) kill background apps aggressively. See [dontkillmyapp.com](https://dontkillmyapp.com) for vendor-specific steps.
-- **Device Admin:** if you use it, deactivate it in the app settings (or in the system security settings) before uninstalling Dusk.
+- **Device Admin:** if you use it, deactivate it in the app settings (or in the system security settings) before uninstalling Bona Nox.
 
 ## Building
 
@@ -73,7 +73,7 @@ Releases are signed APKs built by GitHub Actions when a version tag is pushed.
 1. Create a keystore once. Never commit it (`*.jks` and `keystore.properties` are already in `.gitignore`):
 
    ```sh
-   keytool -genkeypair -v -keystore release.jks -alias dusk \
+   keytool -genkeypair -v -keystore release.jks -alias bonanox \
      -keyalg RSA -keysize 4096 -validity 10000
    ```
 
@@ -94,12 +94,12 @@ Releases are signed APKs built by GitHub Actions when a version tag is pushed.
    git push origin vX.Y.Z
    ```
 
-The release workflow runs the tests, builds the signed APK (`Dusk-X.Y.Z.apk`) and publishes it with a SHA-256 checksum as a GitHub release. The release notes are taken from the matching CHANGELOG.md section.
+The release workflow runs the tests, builds the signed APK (`BonaNox-X.Y.Z.apk`) and publishes it with a SHA-256 checksum as a GitHub release. The release notes are taken from the matching CHANGELOG.md section.
 
 ## Project structure
 
 ```
-app/src/main/java/app/dusk/sleeptimer/
+app/src/main/java/de/jamdevlab/bonanox/
 ├── core/     Pure Kotlin timer logic, covered by unit tests
 ├── service/  Foreground service, alarms, media pause, shake / screen-on watcher
 ├── shortcuts/ Quick settings tile and launcher shortcuts
@@ -110,7 +110,7 @@ app/src/main/java/app/dusk/sleeptimer/
 
 ## License
 
-Dusk is licensed under the GNU Affero General Public License v3.0 (AGPL-3.0). See [LICENSE](LICENSE).
+Bona Nox is licensed under the GNU Affero General Public License v3.0 (AGPL-3.0). See [LICENSE](LICENSE).
 
 ## AI assistance
 

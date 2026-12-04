@@ -9,11 +9,11 @@ plugins {
 }
 
 android {
-    namespace = "app.dusk.sleeptimer"
+    namespace = "de.jamdevlab.bonanox"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "app.dusk.sleeptimer"
+        applicationId = "de.jamdevlab.bonanox"
         minSdk = 28
         targetSdk = 36
         versionCode = 1

@@ -45,7 +45,7 @@ jobs:
       - name: Prepare release files
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
-          APK="Dusk-${VERSION}.apk"
+          APK="BonaNox-${VERSION}.apk"
           mv app/build/outputs/apk/release/app-release.apk "$APK"
           sha256sum "$APK" > "$APK.sha256"
           echo "APK=$APK" >> "$GITHUB_ENV"

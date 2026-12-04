@@ -2,7 +2,7 @@
 
 [English](CHANGELOG.md) · **Deutsch**
 
-Alle nennenswerten Änderungen an Dusk werden hier dokumentiert. Das Format orientiert sich an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
+Alle nennenswerten Änderungen an Bona Nox werden hier dokumentiert. Das Format orientiert sich an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
 ## [0.1.0] – unveröffentlicht
 
@@ -28,7 +28,8 @@ Alle nennenswerten Änderungen an Dusk werden hier dokumentiert. Das Format orie
   - Homescreen-Widget
   - Launcher-Verknüpfungen
 - **App**
-  - Material-3-Design, dunkel
+  - Dunkles Material-3-Design mit Farbstilen: Nacht, Schwarz (AMOLED), Bernstein, Mono, Material You
+  - Merkt sich zuletzt eingestellte Dauer, Uhrzeit und Modus
   - Englisch und Deutsch mit Sprachauswahl in der App
   - Einrichtungskarten, u. a. für die Akku-Optimierung
   - Info-Bereich mit Version, Lizenz und Link zum Quellcode

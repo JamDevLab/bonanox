@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">Dusk</string>
+    <string name="app_name" translatable="false">Bona Nox</string>
 
     <!-- Notification -->
     <string name="channel_timer">Sleep timer</string>
@@ -10,7 +10,7 @@
     <string name="plus_minutes">+%1$d min</string>
     <string name="stop">Stop</string>
 
-    <string name="admin_explanation">Dusk uses this only to lock the screen when the sleep timer ends. Note: after this kind of lock, Android asks for your PIN instead of your fingerprint.</string>
+    <string name="admin_explanation">Bona Nox uses this only to lock the screen when the sleep timer ends. Note: after this kind of lock, Android asks for your PIN instead of your fingerprint.</string>
 
     <!-- Home -->
     <string name="mode_duration">Duration</string>
@@ -43,7 +43,7 @@
     <string name="lock_admin">Device admin</string>
     <string name="lock_admin_desc">Locks immediately, Android then requires your PIN to unlock. If active, it is also used as a fallback when a video app keeps the screen on.</string>
     <string name="remove_admin">Remove device admin</string>
-    <string name="remove_admin_desc">Required before uninstalling Dusk.</string>
+    <string name="remove_admin_desc">Required before uninstalling Bona Nox.</string>
 
     <!-- Setup -->
     <string name="setup_notif_title">Allow notifications</string>
@@ -51,9 +51,9 @@
     <string name="setup_exact_title">Fire on time</string>
     <string name="setup_exact_desc">Allow “Alarms &amp; reminders”, otherwise Android may delay the timer by a few minutes.</string>
     <string name="setup_timeout_title">Set up screen lock</string>
-    <string name="setup_timeout_desc">Allow “Modify system settings”. Dusk briefly shortens the screen timeout when the timer ends and restores it right after.</string>
+    <string name="setup_timeout_desc">Allow “Modify system settings”. Bona Nox briefly shortens the screen timeout when the timer ends and restores it right after.</string>
     <string name="setup_admin_title">Set up screen lock</string>
-    <string name="setup_admin_desc">Activate Dusk as device admin so it can lock the screen.</string>
+    <string name="setup_admin_desc">Activate Bona Nox as device admin so it can lock the screen.</string>
     <string name="allow">Allow</string>
     <string name="open_settings">Open settings</string>
 
@@ -90,7 +90,7 @@
     <string name="language_english" translatable="false">English</string>
     <string name="language_german" translatable="false">Deutsch</string>
     <string name="setup_battery_title">Keep running in the background</string>
-    <string name="setup_battery_desc">Recommended on Samsung, Xiaomi and others: exclude Dusk from battery optimization so the timer is never stopped early.</string>
+    <string name="setup_battery_desc">Recommended on Samsung, Xiaomi and others: exclude Bona Nox from battery optimization so the timer is never stopped early.</string>
     <string name="not_now">Not now</string>
     <string name="section_about">About</string>
     <string name="about_version">%1$s %2$s</string>

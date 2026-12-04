@@ -2,7 +2,7 @@
 
 **English** · [Deutsch](CHANGELOG.de.md)
 
-All notable changes to Dusk are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+All notable changes to Bona Nox are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [0.1.0] – unreleased
 
@@ -28,7 +28,8 @@ All notable changes to Dusk are documented here. The format follows [Keep a Chan
   - Home screen widget
   - Launcher shortcuts
 - **App**
-  - Material 3 dark design
+  - Material 3 dark design with color styles: Night, Black (AMOLED), Amber, Mono, Material You
+  - Remembers the last duration, clock time and mode
   - English and German with in-app language choice
   - Setup cards, including battery optimization
   - About section with version, license and source link

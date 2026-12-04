@@ -1,8 +1,8 @@
-# Dusk
+# Bona Nox
 
 [English](README.md) · **Deutsch**
 
-Dusk ist ein Sleep-Timer für Android. Nach einem Countdown oder zu einer gewählten Uhrzeit pausiert die App die laufende Medienwiedergabe und sperrt danach den Bildschirm.
+Bona Nox ist ein Sleep-Timer für Android. Nach einem Countdown oder zu einer gewählten Uhrzeit pausiert die App die laufende Medienwiedergabe und sperrt danach den Bildschirm.
 
 ## Screenshots
 
@@ -21,13 +21,13 @@ Screenshots folgen.
 - **App-Verknüpfungen**: Halte das Launcher-Symbol gedrückt, um eine deiner Schnellauswahlen zu starten.
 - **Alles konfigurierbar**: Schnellauswahlen, Bereich des Drehreglers, Buttons, Dauer des Ausblendens, Länge und Zeitfenster der Verlängerung, Lautstärke wiederherstellen.
 - **Zwei Arten, den Bildschirm zu sperren:**
-  - **Bildschirm-Timeout** (Standard). Dusk setzt kurz das System-Timeout auf das Minimum, sodass sich der Bildschirm wenige Sekunden später von selbst ausschaltet (meist 10–15 s, geräteabhängig). Danach wird das ursprüngliche Timeout sofort wiederhergestellt. Da es ein normales Ausschalten ist, funktionieren Fingerabdruck- und Gesichtsentsperrung weiterhin.
+  - **Bildschirm-Timeout** (Standard). Bona Nox setzt kurz das System-Timeout auf das Minimum, sodass sich der Bildschirm wenige Sekunden später von selbst ausschaltet (meist 10–15 s, geräteabhängig). Danach wird das ursprüngliche Timeout sofort wiederhergestellt. Da es ein normales Ausschalten ist, funktionieren Fingerabdruck- und Gesichtsentsperrung weiterhin.
   - **Geräteadministrator** (optional). Sperrt sofort, Android verlangt danach aber beim nächsten Entsperren PIN oder Muster.
 
-  Hält eine Video-App den Bildschirm an und das Bildschirm-Timeout greift nicht, weicht Dusk auf den Geräteadministrator aus (sofern aktiviert).
+  Hält eine Video-App den Bildschirm an und das Bildschirm-Timeout greift nicht, weicht Bona Nox auf den Geräteadministrator aus (sofern aktiviert).
 
-  Dusk verwendet bewusst keinen Bedienungshilfen-Dienst: Play Protect und viele Hersteller blockieren Apps aus anderen Quellen, die einen solchen anfordern.
-- **Material-3-/Jetpack-Compose-Oberfläche**, standardmäßig dunkel, optional mit Material-You-Farben.
+  Bona Nox verwendet bewusst keinen Bedienungshilfen-Dienst: Play Protect und viele Hersteller blockieren Apps aus anderen Quellen, die einen solchen anfordern.
+- **Material-3-/Jetpack-Compose-Oberfläche**, mit dunklen Farbstilen: Nacht (Standard), Schwarz (AMOLED), Bernstein, Mono und Material You (Hintergrundbildfarben, ab Android 12).
 - **Sprachen:** Englisch und Deutsch, pro App umschaltbar (Sprachauswahl in der App).
 - **Hinweis zur Akku-Optimierung** in den Einrichtungskarten, damit Timer zuverlässig laufen.
 - **Info-Bereich** mit Version, Lizenz und Link zum Quellcode.
@@ -36,7 +36,7 @@ Screenshots folgen.
 
 - Keine Internet-Berechtigung.
 - Keine Werbung, kein Tracking, keine Analyse.
-- Die einzige Systemeinstellung, die Dusk ändert, ist das Bildschirm-Timeout, und nur kurz am Ende des Timers.
+- Die einzige Systemeinstellung, die Bona Nox ändert, ist das Bildschirm-Timeout, und nur kurz am Ende des Timers.
 
 ## Voraussetzungen
 
@@ -44,11 +44,11 @@ Screenshots folgen.
 
 ## Einrichtungshinweise
 
-- **Bildschirmsperre:** Erlaube Dusk „Systemeinstellungen ändern“ (die App verlinkt die richtige Seite).
+- **Bildschirmsperre:** Erlaube Bona Nox „Systemeinstellungen ändern“ (die App verlinkt die richtige Seite).
 - **Benachrichtigungen:** Erteile die Benachrichtigungsberechtigung, damit der Countdown sichtbar ist.
 - **Alarme und Erinnerungen:** Erlaube „Alarme & Erinnerungen“ (exakte Alarme), damit Timer pünktlich auslösen.
 - **Akku-Optimierung:** Manche Hersteller (Xiaomi, Samsung, Huawei) beenden Hintergrund-Apps aggressiv. Herstellerspezifische Schritte findest du auf [dontkillmyapp.com](https://dontkillmyapp.com).
-- **Geräteadministrator:** Wenn du ihn nutzt, deaktiviere ihn vor dem Deinstallieren von Dusk in den App-Einstellungen (oder in den System-Sicherheitseinstellungen).
+- **Geräteadministrator:** Wenn du ihn nutzt, deaktiviere ihn vor dem Deinstallieren von Bona Nox in den App-Einstellungen (oder in den System-Sicherheitseinstellungen).
 
 ## Bauen
 
@@ -73,7 +73,7 @@ Releases sind signierte APKs, die GitHub Actions baut, sobald ein Versions-Tag g
 1. Erstelle einmalig einen Keystore. Committe ihn niemals (`*.jks` und `keystore.properties` stehen bereits in der `.gitignore`):
 
    ```sh
-   keytool -genkeypair -v -keystore release.jks -alias dusk \
+   keytool -genkeypair -v -keystore release.jks -alias bonanox \
      -keyalg RSA -keysize 4096 -validity 10000
    ```
 
@@ -94,12 +94,12 @@ Releases sind signierte APKs, die GitHub Actions baut, sobald ein Versions-Tag g
    git push origin vX.Y.Z
    ```
 
-Der Release-Workflow führt die Tests aus, baut die signierte APK (`Dusk-X.Y.Z.apk`) und veröffentlicht sie mit einer SHA-256-Prüfsumme als GitHub-Release. Die Release-Notizen stammen aus dem passenden Abschnitt der CHANGELOG.md.
+Der Release-Workflow führt die Tests aus, baut die signierte APK (`BonaNox-X.Y.Z.apk`) und veröffentlicht sie mit einer SHA-256-Prüfsumme als GitHub-Release. Die Release-Notizen stammen aus dem passenden Abschnitt der CHANGELOG.md.
 
 ## Projektstruktur
 
 ```
-app/src/main/java/app/dusk/sleeptimer/
+app/src/main/java/de/jamdevlab/bonanox/
 ├── core/     Reine Kotlin-Timerlogik, durch Unit-Tests abgedeckt
 ├── service/  Vordergrunddienst, Alarme, Medien pausieren, Schüttel-/Display-an-Erkennung
 ├── shortcuts/ Schnelleinstellungs-Kachel und Launcher-Verknüpfungen
@@ -110,7 +110,7 @@ app/src/main/java/app/dusk/sleeptimer/
 
 ## Lizenz
 
-Dusk steht unter der GNU Affero General Public License v3.0 (AGPL-3.0). Siehe [LICENSE](LICENSE).
+Bona Nox steht unter der GNU Affero General Public License v3.0 (AGPL-3.0). Siehe [LICENSE](LICENSE).
 
 ## KI-Unterstützung
 
