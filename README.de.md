@@ -1,0 +1,117 @@
+# Dusk
+
+[English](README.md) · **Deutsch**
+
+Dusk ist ein Sleep-Timer für Android. Nach einem Countdown oder zu einer gewählten Uhrzeit pausiert die App die laufende Medienwiedergabe und sperrt danach den Bildschirm.
+
+## Screenshots
+
+<!-- screenshots: docs/screenshots/ -->
+Screenshots folgen.
+
+## Funktionen
+
+- **Countdown-Drehregler** mit konfigurierbaren Schnellauswahlen. Eine Umdrehung entspricht 60 Minuten; für längere Timer drehst du mehrmals (bis zu 12 h).
+- **Uhrzeit-Modus** als Alternative zum Countdown.
+- **Optionales Ausblenden der Lautstärke** vor dem Pausieren. Wurde die Wiedergabe gestoppt, wird danach die ursprüngliche Lautstärke wiederhergestellt.
+- **Dauerhafte Benachrichtigung** mit laufendem Countdown und bis zu drei konfigurierbaren Buttons (z. B. −10 Min, +10 Min, Stopp).
+- **Noch wach?** Kurz vor Ende verlängert Schütteln des Handys oder Einschalten des Displays den Timer (mit kurzer Vibration als Bestätigung).
+- **Schnelleinstellungs-Kachel**: Start mit der letzten Dauer, erneutes Tippen verlängert.
+- **Homescreen-Widget** mit Schnellauswahlen, laufendem Countdown und den konfigurierten Buttons.
+- **App-Verknüpfungen**: Halte das Launcher-Symbol gedrückt, um eine deiner Schnellauswahlen zu starten.
+- **Alles konfigurierbar**: Schnellauswahlen, Bereich des Drehreglers, Buttons, Dauer des Ausblendens, Länge und Zeitfenster der Verlängerung, Lautstärke wiederherstellen.
+- **Zwei Arten, den Bildschirm zu sperren:**
+  - **Bildschirm-Timeout** (Standard). Dusk setzt kurz das System-Timeout auf das Minimum, sodass sich der Bildschirm wenige Sekunden später von selbst ausschaltet (meist 10–15 s, geräteabhängig). Danach wird das ursprüngliche Timeout sofort wiederhergestellt. Da es ein normales Ausschalten ist, funktionieren Fingerabdruck- und Gesichtsentsperrung weiterhin.
+  - **Geräteadministrator** (optional). Sperrt sofort, Android verlangt danach aber beim nächsten Entsperren PIN oder Muster.
+
+  Hält eine Video-App den Bildschirm an und das Bildschirm-Timeout greift nicht, weicht Dusk auf den Geräteadministrator aus (sofern aktiviert).
+
+  Dusk verwendet bewusst keinen Bedienungshilfen-Dienst: Play Protect und viele Hersteller blockieren Apps aus anderen Quellen, die einen solchen anfordern.
+- **Material-3-/Jetpack-Compose-Oberfläche**, standardmäßig dunkel, optional mit Material-You-Farben.
+- **Sprachen:** Englisch und Deutsch, pro App umschaltbar (Sprachauswahl in der App).
+- **Hinweis zur Akku-Optimierung** in den Einrichtungskarten, damit Timer zuverlässig laufen.
+- **Info-Bereich** mit Version, Lizenz und Link zum Quellcode.
+
+## Datenschutz
+
+- Keine Internet-Berechtigung.
+- Keine Werbung, kein Tracking, keine Analyse.
+- Die einzige Systemeinstellung, die Dusk ändert, ist das Bildschirm-Timeout, und nur kurz am Ende des Timers.
+
+## Voraussetzungen
+
+- Android 9 (API 28) oder neuer.
+
+## Einrichtungshinweise
+
+- **Bildschirmsperre:** Erlaube Dusk „Systemeinstellungen ändern“ (die App verlinkt die richtige Seite).
+- **Benachrichtigungen:** Erteile die Benachrichtigungsberechtigung, damit der Countdown sichtbar ist.
+- **Alarme und Erinnerungen:** Erlaube „Alarme & Erinnerungen“ (exakte Alarme), damit Timer pünktlich auslösen.
+- **Akku-Optimierung:** Manche Hersteller (Xiaomi, Samsung, Huawei) beenden Hintergrund-Apps aggressiv. Herstellerspezifische Schritte findest du auf [dontkillmyapp.com](https://dontkillmyapp.com).
+- **Geräteadministrator:** Wenn du ihn nutzt, deaktiviere ihn vor dem Deinstallieren von Dusk in den App-Einstellungen (oder in den System-Sicherheitseinstellungen).
+
+## Bauen
+
+Voraussetzungen: JDK 17 oder neuer und das Android SDK (Plattform 36).
+
+```sh
+# Unit-Tests
+./gradlew testDebugUnitTest
+
+# Debug-APK
+./gradlew assembleDebug
+```
+
+Die APK liegt danach unter `app/build/outputs/apk/debug/app-debug.apk`. Installiere sie mit `adb install app/build/outputs/apk/debug/app-debug.apk` oder kopiere sie aufs Handy und öffne sie dort.
+
+Jeder Push und jeder Pull Request wird außerdem per CI (GitHub Actions) gebaut: Unit-Tests, Lint und eine Debug-APK, die als Workflow-Artefakte hochgeladen werden.
+
+## Release erstellen
+
+Releases sind signierte APKs, die GitHub Actions baut, sobald ein Versions-Tag gepusht wird.
+
+1. Erstelle einmalig einen Keystore. Committe ihn niemals (`*.jks` und `keystore.properties` stehen bereits in der `.gitignore`):
+
+   ```sh
+   keytool -genkeypair -v -keystore release.jks -alias dusk \
+     -keyalg RSA -keysize 4096 -validity 10000
+   ```
+
+2. Lokale Release-Builds (`./gradlew assembleRelease`) lesen die Signierkonfiguration entweder aus
+   - `keystore.properties` im Projektverzeichnis mit den Schlüsseln `storeFile`, `storePassword`, `keyAlias`, `keyPassword`, oder aus
+   - den Umgebungsvariablen `SIGNING_KEYSTORE`, `SIGNING_STORE_PASSWORD`, `SIGNING_KEY_ALIAS`, `SIGNING_KEY_PASSWORD`.
+
+3. Lege für GitHub diese Repository-Secrets an (Settings > Secrets and variables > Actions):
+   - `SIGNING_KEYSTORE_BASE64`: Ausgabe von `base64 -w0 release.jks`
+   - `SIGNING_STORE_PASSWORD`
+   - `SIGNING_KEY_ALIAS`
+   - `SIGNING_KEY_PASSWORD`
+
+4. Aktualisiere [CHANGELOG.md](CHANGELOG.md) und [CHANGELOG.de.md](CHANGELOG.de.md), setze dann den Tag und pushe ihn:
+
+   ```sh
+   git tag vX.Y.Z
+   git push origin vX.Y.Z
+   ```
+
+Der Release-Workflow führt die Tests aus, baut die signierte APK (`Dusk-X.Y.Z.apk`) und veröffentlicht sie mit einer SHA-256-Prüfsumme als GitHub-Release. Die Release-Notizen stammen aus dem passenden Abschnitt der CHANGELOG.md.
+
+## Projektstruktur
+
+```
+app/src/main/java/app/dusk/sleeptimer/
+├── core/     Reine Kotlin-Timerlogik, durch Unit-Tests abgedeckt
+├── service/  Vordergrunddienst, Alarme, Medien pausieren, Schüttel-/Display-an-Erkennung
+├── shortcuts/ Schnelleinstellungs-Kachel und Launcher-Verknüpfungen
+├── widget/   Homescreen-Widget
+├── lock/     Bildschirm-Timeout-Sperre und Geräteadministrator-Receiver
+└── ui/       Compose-Bildschirme
+```
+
+## Lizenz
+
+Dusk steht unter der GNU Affero General Public License v3.0 (AGPL-3.0). Siehe [LICENSE](LICENSE).
+
+## KI-Unterstützung
+
+Bei der Entwicklung dieses Projekts wurden KI-Werkzeuge genutzt.

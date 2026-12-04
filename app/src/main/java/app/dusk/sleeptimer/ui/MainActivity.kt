@@ -140,8 +140,8 @@ private fun HomeScreen(model: SettingsModel) {
         resumeCount++
         onPauseOrDispose { }
     }
-    val issues = remember(resumeCount, model.lockEnabled, model.lockMethod) {
-        findSetupIssues(context, model.lockEnabled, model.lockMethod)
+    val issues = remember(resumeCount, model.lockEnabled, model.lockMethod, model.batteryHintDismissed) {
+        findSetupIssues(context, model.lockEnabled, model.lockMethod, model.batteryHintDismissed)
     }
     val adminActive = remember(resumeCount, showSettings) { ScreenLocker.isAdminActive(context) }
 
@@ -181,6 +181,8 @@ private fun HomeScreen(model: SettingsModel) {
         }
         Scaffold(
             containerColor = androidx.compose.ui.graphics.Color.Transparent,
+            // A transparent container has no matching content color, so text would fall back to black.
+            contentColor = MaterialTheme.colorScheme.onBackground,
             topBar = {
                 TopAppBar(
                     title = { Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineMedium) },
@@ -210,11 +212,15 @@ private fun HomeScreen(model: SettingsModel) {
                         SetupCard(
                             issue = issue,
                             lockMethod = model.lockMethod,
+                            onDismiss = if (issue == SetupIssue.BATTERY) {
+                                { model.batteryHintDismissed = true }
+                            } else null,
                             onAction = {
                                 when (issue) {
                                     SetupIssue.NOTIFICATIONS ->
                                         if (Build.VERSION.SDK_INT >= 33) notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
                                     SetupIssue.EXACT_ALARM -> context.safeStart(exactAlarmIntent(context))
+                                    SetupIssue.BATTERY -> context.safeStart(batteryIntent(context))
                                     SetupIssue.LOCK -> when (model.lockMethod) {
                                         app.dusk.sleeptimer.LockMethod.SCREEN_TIMEOUT ->
                                             context.safeStart(ScreenLocker.writeSettingsIntent(context))

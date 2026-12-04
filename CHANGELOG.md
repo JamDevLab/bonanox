@@ -1,0 +1,37 @@
+# Changelog
+
+**English** · [Deutsch](CHANGELOG.de.md)
+
+All notable changes to Dusk are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [0.1.0] – unreleased
+
+### Added
+
+- **Timer**
+  - Countdown dial with multiple turns (one turn = 60 minutes, up to 12 h)
+  - Clock-time mode as an alternative to the countdown
+  - Configurable quick presets
+- **End of timer**
+  - Volume fade-out of up to 120 s
+  - Pauses media via audio focus and media key
+  - Switch to restore the original volume afterwards
+  - Screen lock via screen timeout, so fingerprint and face unlock keep working
+  - Optional Device Admin lock, also used as fallback when a video app keeps the screen on
+- **Still awake?**
+  - Shake the phone to extend the timer
+  - Turning on the screen extends the timer
+  - Configurable extension amount and time window
+- **Controls**
+  - Ongoing notification with three configurable buttons (default +10, −10, Stop)
+  - Quick settings tile
+  - Home screen widget
+  - Launcher shortcuts
+- **App**
+  - Material 3 dark design
+  - English and German with in-app language choice
+  - Setup cards, including battery optimization
+  - About section with version, license and source link
+- **Privacy**
+  - No internet permission
+  - No ads, no tracking

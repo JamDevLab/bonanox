@@ -1,5 +1,8 @@
 package app.dusk.sleeptimer.ui
 
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
@@ -48,6 +51,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -64,6 +68,13 @@ import app.dusk.sleeptimer.core.Presets
 import app.dusk.sleeptimer.service.TimerService
 import kotlin.math.roundToInt
 
+/** Public source code (AGPL requires that users can get it). */
+const val SOURCE_URL = "https://github.com/JamDevLab/dusk"
+
+private fun Context.openUrl(url: String) {
+    runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+}
+
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun SettingsScreen(
@@ -79,6 +90,8 @@ fun SettingsScreen(
 
     Scaffold(
         containerColor = Color.Transparent,
+        // A transparent container has no matching content color, so text would fall back to black.
+        contentColor = MaterialTheme.colorScheme.onBackground,
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.settings)) },
@@ -226,6 +239,29 @@ fun SettingsScreen(
                                 current = lang
                                 AppLanguage.apply(context, lang)
                             }
+                        }
+                    }
+                }
+
+                Section(stringResource(R.string.section_about)) {
+                    val version = remember {
+                        runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull() ?: "?"
+                    }
+                    Text(
+                        stringResource(R.string.about_version, stringResource(R.string.app_name), version),
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.padding(top = 8.dp),
+                    )
+                    Text(
+                        stringResource(R.string.about_text),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(top = 4.dp, bottom = 8.dp),
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OutlinedButton(onClick = { context.openUrl(SOURCE_URL) }) { Text(stringResource(R.string.about_source)) }
+                        OutlinedButton(onClick = { context.openUrl("$SOURCE_URL/blob/main/LICENSE") }) {
+                            Text(stringResource(R.string.about_license))
                         }
                     }
                 }

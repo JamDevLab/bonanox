@@ -74,6 +74,10 @@ class AppSettings(context: Context) {
         get() = prefs.getBoolean(KEY_DYNAMIC_COLOR, false)
         set(value) = prefs.edit { putBoolean(KEY_DYNAMIC_COLOR, value) }
 
+    var batteryHintDismissed: Boolean
+        get() = prefs.getBoolean(KEY_BATTERY_HINT, false)
+        set(value) = prefs.edit { putBoolean(KEY_BATTERY_HINT, value) }
+
     val fadeMs: Long get() = if (fadeEnabled) fadeSeconds * 1000L else 0L
 
     /** The attentive window only matters if at least one of its features is on. */
@@ -96,5 +100,6 @@ class AppSettings(context: Context) {
         private const val KEY_QUICK_EXTEND = "quick_extend_min"
         private const val KEY_ATTENTIVE = "attentive_min"
         private const val KEY_DYNAMIC_COLOR = "dynamic_color"
+        private const val KEY_BATTERY_HINT = "battery_hint_dismissed"
     }
 }

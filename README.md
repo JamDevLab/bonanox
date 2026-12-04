@@ -1,10 +1,17 @@
 # Dusk
 
+**English** · [Deutsch](README.de.md)
+
 Dusk is a sleep timer for Android. After a countdown, or at a chosen clock time, it pauses whatever media is playing and then locks the screen.
+
+## Screenshots
+
+<!-- screenshots: docs/screenshots/ -->
+Screenshots will follow.
 
 ## Features
 
-- **Countdown dial** with configurable quick presets.
+- **Countdown dial** with configurable quick presets. One turn of the dial is 60 minutes; turn it several times for longer timers (up to 12 h).
 - **At clock time** mode as an alternative to the countdown.
 - **Gradual volume fade-out** before pausing, optional. If playback has stopped, the original volume is restored afterwards.
 - **Ongoing notification** with a live countdown and up to three configurable buttons (e.g. −10 min, +10 min, Stop).
@@ -17,9 +24,13 @@ Dusk is a sleep timer for Android. After a countdown, or at a chosen clock time,
   - **Screen timeout** (default). Dusk briefly sets the system screen timeout to the minimum, so the screen turns off on its own a few seconds later (usually 10–15 s, device dependent) and the original timeout is restored right after. Because this is a normal screen-off, fingerprint and face unlock keep working.
   - **Device Admin** (optional). Locks immediately, but Android then requires PIN or pattern on the next unlock.
 
+  If a video app keeps the screen on and the screen timeout has no effect, Dusk falls back to Device Admin (if enabled).
+
   Dusk deliberately does not use an accessibility service: Play Protect and many vendors block sideloaded apps that request one.
 - **Material 3 / Jetpack Compose UI**, dark by default, with optional Material You colors.
-- **Languages:** English and German.
+- **Languages:** English and German, switchable per app (in-app language choice).
+- **Battery-optimization hint** in the setup cards, so timers keep running reliably.
+- **About section** with version, license and a link to the source code.
 
 ## Privacy
 
@@ -52,6 +63,38 @@ Requirements: JDK 17 or newer and the Android SDK (platform 36).
 ```
 
 The APK is written to `app/build/outputs/apk/debug/app-debug.apk`. Install it with `adb install app/build/outputs/apk/debug/app-debug.apk`, or copy it to the phone and open it there.
+
+Every push and pull request is also built by CI (GitHub Actions): unit tests, lint and a debug APK, uploaded as workflow artifacts.
+
+## Releasing
+
+Releases are signed APKs built by GitHub Actions when a version tag is pushed.
+
+1. Create a keystore once. Never commit it (`*.jks` and `keystore.properties` are already in `.gitignore`):
+
+   ```sh
+   keytool -genkeypair -v -keystore release.jks -alias dusk \
+     -keyalg RSA -keysize 4096 -validity 10000
+   ```
+
+2. Local release builds (`./gradlew assembleRelease`) read the signing config from either
+   - `keystore.properties` in the project root with the keys `storeFile`, `storePassword`, `keyAlias`, `keyPassword`, or
+   - the environment variables `SIGNING_KEYSTORE`, `SIGNING_STORE_PASSWORD`, `SIGNING_KEY_ALIAS`, `SIGNING_KEY_PASSWORD`.
+
+3. For GitHub, add these repository secrets (Settings > Secrets and variables > Actions):
+   - `SIGNING_KEYSTORE_BASE64`: output of `base64 -w0 release.jks`
+   - `SIGNING_STORE_PASSWORD`
+   - `SIGNING_KEY_ALIAS`
+   - `SIGNING_KEY_PASSWORD`
+
+4. Update [CHANGELOG.md](CHANGELOG.md) and [CHANGELOG.de.md](CHANGELOG.de.md), then tag and push:
+
+   ```sh
+   git tag vX.Y.Z
+   git push origin vX.Y.Z
+   ```
+
+The release workflow runs the tests, builds the signed APK (`Dusk-X.Y.Z.apk`) and publishes it with a SHA-256 checksum as a GitHub release. The release notes are taken from the matching CHANGELOG.md section.
 
 ## Project structure
 

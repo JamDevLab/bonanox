@@ -1,0 +1,37 @@
+# Changelog
+
+[English](CHANGELOG.md) · **Deutsch**
+
+Alle nennenswerten Änderungen an Dusk werden hier dokumentiert. Das Format orientiert sich an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
+
+## [0.1.0] – unveröffentlicht
+
+### Hinzugefügt
+
+- **Timer**
+  - Countdown-Drehregler mit mehreren Umdrehungen (eine Umdrehung = 60 Minuten, bis zu 12 h)
+  - Uhrzeit-Modus als Alternative zum Countdown
+  - Konfigurierbare Schnellauswahlen
+- **Ende des Timers**
+  - Lautstärke ausblenden bis zu 120 s
+  - Medien pausieren per Audio-Fokus und Medientaste
+  - Schalter, um danach die ursprüngliche Lautstärke wiederherzustellen
+  - Bildschirmsperre über das Bildschirm-Timeout, sodass Fingerabdruck- und Gesichtsentsperrung erhalten bleiben
+  - Optionale Sperre per Geräteadministrator, auch als Fallback, wenn eine Video-App den Bildschirm anhält
+- **Noch wach?**
+  - Handy schütteln verlängert den Timer
+  - Einschalten des Displays verlängert den Timer
+  - Konfigurierbare Verlängerung und konfigurierbares Zeitfenster
+- **Bedienung**
+  - Dauerhafte Benachrichtigung mit drei konfigurierbaren Buttons (Standard +10, −10, Stopp)
+  - Schnelleinstellungs-Kachel
+  - Homescreen-Widget
+  - Launcher-Verknüpfungen
+- **App**
+  - Material-3-Design, dunkel
+  - Englisch und Deutsch mit Sprachauswahl in der App
+  - Einrichtungskarten, u. a. für die Akku-Optimierung
+  - Info-Bereich mit Version, Lizenz und Link zum Quellcode
+- **Datenschutz**
+  - Keine Internet-Berechtigung
+  - Keine Werbung, kein Tracking

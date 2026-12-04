@@ -1,11 +1,13 @@
 package app.dusk.sleeptimer.ui
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
+import android.os.PowerManager
 import android.provider.Settings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -19,12 +21,14 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -37,19 +41,32 @@ import app.dusk.sleeptimer.R
 import app.dusk.sleeptimer.lock.ScreenLocker
 import app.dusk.sleeptimer.service.TimerService
 
-enum class SetupIssue { NOTIFICATIONS, EXACT_ALARM, LOCK }
+enum class SetupIssue { NOTIFICATIONS, EXACT_ALARM, LOCK, BATTERY }
 
 /** Things the user still has to allow. Recomputed whenever the app comes back to the foreground. */
-fun findSetupIssues(context: Context, lockEnabled: Boolean, lockMethod: LockMethod): List<SetupIssue> = buildList {
+fun findSetupIssues(
+    context: Context,
+    lockEnabled: Boolean,
+    lockMethod: LockMethod,
+    batteryHintDismissed: Boolean,
+): List<SetupIssue> = buildList {
     if (Build.VERSION.SDK_INT >= 33 &&
         ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
     ) add(SetupIssue.NOTIFICATIONS)
     if (!TimerService.canScheduleExactAlarms(context)) add(SetupIssue.EXACT_ALARM)
     if (lockEnabled && !ScreenLocker.isReady(context, lockMethod)) add(SetupIssue.LOCK)
+    // Optional: vendors like Samsung stop background apps despite the foreground service.
+    val power = context.getSystemService(PowerManager::class.java)
+    if (!batteryHintDismissed && !power.isIgnoringBatteryOptimizations(context.packageName)) add(SetupIssue.BATTERY)
 }
 
 fun appInfoIntent(context: Context) =
     Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null))
+
+/** Asks directly "Allow Dusk to always run in the background?" (one tap for the user). */
+@SuppressLint("BatteryLife")
+fun batteryIntent(context: Context) =
+    Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.fromParts("package", context.packageName, null))
 
 fun exactAlarmIntent(context: Context) =
     Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.fromParts("package", context.packageName, null))
@@ -60,10 +77,12 @@ fun SetupCard(
     lockMethod: LockMethod,
     onAction: () -> Unit,
     modifier: Modifier = Modifier,
+    onDismiss: (() -> Unit)? = null,
 ) {
     val (icon, title, desc) = when (issue) {
         SetupIssue.NOTIFICATIONS -> Triple(Icons.Filled.Notifications, R.string.setup_notif_title, R.string.setup_notif_desc)
         SetupIssue.EXACT_ALARM -> Triple(Icons.Filled.DateRange, R.string.setup_exact_title, R.string.setup_exact_desc)
+        SetupIssue.BATTERY -> Triple(Icons.Filled.Warning, R.string.setup_battery_title, R.string.setup_battery_desc)
         SetupIssue.LOCK -> if (lockMethod == LockMethod.SCREEN_TIMEOUT) {
             Triple(Icons.Filled.Lock, R.string.setup_timeout_title, R.string.setup_timeout_desc)
         } else {
@@ -78,6 +97,7 @@ fun SetupCard(
             if (issue == SetupIssue.NOTIFICATIONS) R.string.allow else R.string.open_settings
         ),
         onAction = onAction,
+        onDismiss = onDismiss,
         modifier = modifier,
     )
 }
@@ -89,6 +109,7 @@ private fun IssueCard(
     description: String,
     actionLabel: String,
     onAction: () -> Unit,
+    onDismiss: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
     Card(
@@ -107,6 +128,7 @@ private fun IssueCard(
                     Modifier.fillMaxWidth().padding(top = 12.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
                 ) {
+                    if (onDismiss != null) TextButton(onClick = onDismiss) { Text(stringResource(R.string.not_now)) }
                     FilledTonalButton(onClick = onAction) { Text(actionLabel) }
                 }
             }

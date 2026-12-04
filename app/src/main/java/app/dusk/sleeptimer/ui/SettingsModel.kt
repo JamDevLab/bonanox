@@ -34,6 +34,7 @@ class SettingsModel(private val s: AppSettings, context: Context) {
     var attentiveMin by persisted(s.attentiveMin) { s.attentiveMin = it }
 
     var dynamicColor by persisted(s.dynamicColor) { s.dynamicColor = it }
+    var batteryHintDismissed by persisted(s.batteryHintDismissed) { s.batteryHintDismissed = it }
 
     fun addPreset(minutes: Int) {
         presets = Presets.normalize(presets + minutes)
