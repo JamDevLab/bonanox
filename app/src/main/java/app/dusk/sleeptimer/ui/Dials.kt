@@ -1,10 +1,5 @@
 package app.dusk.sleeptimer.ui
 
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -58,8 +53,6 @@ fun DurationDial(
     val current by rememberUpdatedState(minutes)
     val onChange by rememberUpdatedState(onMinutesChange)
     val colors = MaterialTheme.colorScheme
-    val design = LocalDesign.current
-
     Box(
         modifier = modifier
             .aspectRatio(1f)
@@ -99,7 +92,7 @@ fun DurationDial(
             drawRing(radius, stroke, colors.surfaceContainerHighest)
             repeat(laps.coerceAtMost(3)) { drawRing(radius, stroke, colors.primary.copy(alpha = 0.22f)) }
             val sweep = part.toFloat() / DialMath.MINUTES_PER_TURN * 360f
-            drawProgressArc(radius, stroke, sweep, if (design.gradient) colors.tertiary else colors.primary, colors.primary)
+            drawProgressArc(radius, stroke, sweep, colors.primary, colors.primary)
             // Knob
             val angle = Math.toRadians(sweep - 90.0)
             val knob = center + Offset((radius * cos(angle)).toFloat(), (radius * sin(angle)).toFloat())
@@ -110,34 +103,17 @@ fun DurationDial(
     }
 }
 
-/** Ring showing how much of the running timer is left, with a slow "breathing" glow. */
+/** Ring showing how much of the running timer is left. */
 @Composable
 fun ProgressRing(progress: Float, modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
     val colors = MaterialTheme.colorScheme
-    val design = LocalDesign.current
-    val glow = if (design.glow) {
-        rememberInfiniteTransition(label = "glow").animateFloat(
-            initialValue = 0.10f, targetValue = 0.32f,
-            animationSpec = infiniteRepeatable(tween(2800), RepeatMode.Reverse), label = "glowAlpha",
-        ).value
-    } else 0f
     Box(modifier.aspectRatio(1f), contentAlignment = Alignment.Center) {
         Canvas(Modifier.fillMaxSize()) {
             val stroke = RingStroke.toPx()
             val radius = size.minDimension / 2 - stroke
             drawRing(radius, stroke, colors.surfaceContainerHighest)
             val sweep = progress.coerceIn(0f, 1f) * 360f
-            if (sweep > 0f && glow > 0f) {
-                rotate(-90f) {
-                    drawArc(
-                        color = colors.primary.copy(alpha = glow),
-                        startAngle = 0f, sweepAngle = sweep, useCenter = false,
-                        topLeft = center - Offset(radius, radius), size = Size(radius * 2, radius * 2),
-                        style = Stroke(stroke * 2.2f, cap = StrokeCap.Round),
-                    )
-                }
-            }
-            drawProgressArc(radius, stroke, sweep, if (design.gradient) colors.tertiary else colors.primary, colors.primary)
+            drawProgressArc(radius, stroke, sweep, colors.primary, colors.primary)
         }
         content()
     }

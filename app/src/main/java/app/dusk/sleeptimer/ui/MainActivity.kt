@@ -74,8 +74,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -109,7 +107,7 @@ class MainActivity : ComponentActivity() {
         // If the process was restarted while a timer runs, make sure the service is attached again.
         if (TimerStore.state.value is TimerState.Running) TimerService.resume(this)
         setContent {
-            DuskTheme(dynamicColor = model.dynamicColor, style = model.designStyle) {
+            DuskTheme(style = model.designStyle) {
                 HomeScreen(model)
             }
         }
@@ -158,21 +156,10 @@ internal fun HomeScreen(model: SettingsModel, previewIssues: List<SetupIssue>? =
     }
     val adminRequest = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { resumeCount++ }
 
-    // Flat styles use a plain background; the "night" style fades softly from the accent color.
-    val background = if (LocalDesign.current.gradient) {
-        Brush.verticalGradient(
-            listOf(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f), MaterialTheme.colorScheme.background),
-            endY = 1400f,
-        )
-    } else {
-        SolidColor(MaterialTheme.colorScheme.background)
-    }
-
     Box(
         Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .background(background)
     ) {
         if (showSettings) {
             SettingsScreen(
@@ -271,12 +258,20 @@ internal fun HomeScreen(model: SettingsModel, previewIssues: List<SetupIssue>? =
 @Composable
 private fun SetupPanel(model: SettingsModel, now: Long, onStart: (Long) -> Unit) {
     val zone = ZoneId.systemDefault()
-    var mode by rememberSaveable { mutableStateOf(Mode.DURATION) }
+    // Mode, duration and clock time are remembered as soon as they change, not only on start.
+    var mode by rememberSaveable { mutableStateOf(if (model.clockMode) Mode.CLOCK else Mode.DURATION) }
     var minutes by rememberSaveable { mutableIntStateOf(model.lastDurationMin.coerceIn(1, DialMath.MAX_MINUTES)) }
-    // Clock mode default: 30 minutes from now, rounded up to the next 5 minutes. Stored as minute of day.
+    // Clock mode: last picked time, or 30 minutes from now rounded up to 5 minutes. Stored as minute of day.
     var clockMinuteOfDay by rememberSaveable {
         val t = LocalTime.now().plusMinutes(30)
-        mutableIntStateOf((((t.hour * 60 + t.minute) + 4) / 5 * 5) % (24 * 60))
+        mutableIntStateOf(model.lastClockMinute.takeIf { it in 0 until 24 * 60 }
+            ?: ((((t.hour * 60 + t.minute) + 4) / 5 * 5) % (24 * 60)))
+    }
+    // Saving also refreshes widget and shortcuts, so wait until the dial rests: every change restarts
+    // this effect and cancels the pending delay (a simple debounce).
+    LaunchedEffect(minutes) {
+        delay(400)
+        if (model.lastDurationMin != minutes) model.lastDurationMin = minutes
     }
     var showPicker by remember { mutableStateOf(false) }
     val clockTime = LocalTime.of(clockMinuteOfDay / 60, clockMinuteOfDay % 60)
@@ -286,7 +281,7 @@ private fun SetupPanel(model: SettingsModel, now: Long, onStart: (Long) -> Unit)
             Mode.entries.forEachIndexed { i, m ->
                 SegmentedButton(
                     selected = mode == m,
-                    onClick = { mode = m },
+                    onClick = { mode = m; model.clockMode = m == Mode.CLOCK },
                     shape = SegmentedButtonDefaults.itemShape(i, Mode.entries.size),
                 ) { Text(stringResource(if (m == Mode.DURATION) R.string.mode_duration else R.string.mode_clock)) }
             }
@@ -383,7 +378,8 @@ private fun SetupPanel(model: SettingsModel, now: Long, onStart: (Long) -> Unit)
                 if (model.fadeEnabled) stringResource(R.string.summary_fade, model.fadeSeconds) else null,
                 stringResource(R.string.summary_pause),
                 if (model.lockEnabled) stringResource(R.string.summary_lock) else null,
-            ).joinToString("  ·  "),
+            // Non-breaking spaces inside each item: the line may only wrap after a separator dot.
+            ).joinToString("\u00A0\u00A0·  ") { it.replace(' ', '\u00A0') },
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
@@ -406,6 +402,7 @@ private fun SetupPanel(model: SettingsModel, now: Long, onStart: (Long) -> Unit)
                         TextButton(onClick = { showPicker = false }) { Text(stringResource(R.string.cancel)) }
                         TextButton(onClick = {
                             clockMinuteOfDay = pickerState.hour * 60 + pickerState.minute
+                            model.lastClockMinute = clockMinuteOfDay
                             showPicker = false
                         }) { Text(stringResource(R.string.ok)) }
                     }

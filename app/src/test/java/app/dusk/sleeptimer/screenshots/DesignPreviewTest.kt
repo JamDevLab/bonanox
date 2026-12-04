@@ -43,7 +43,7 @@ class DesignPreviewTest {
         // Freeze time so endless animations and the clock ticker don't keep the test busy.
         compose.mainClock.autoAdvance = false
         compose.setContent {
-            DuskTheme(dynamicColor = false, style = style) {
+            DuskTheme(style = style) {
                 HomeScreen(model, previewIssues = emptyList())
             }
         }
@@ -54,8 +54,6 @@ class DesignPreviewTest {
 
     @Test fun nightIdle() = render(DesignStyle.NIGHT, false)
     @Test fun nightRunning() = render(DesignStyle.NIGHT, true)
-    @Test fun flatIdle() = render(DesignStyle.FLAT, false)
-    @Test fun flatRunning() = render(DesignStyle.FLAT, true)
     @Test fun amoledIdle() = render(DesignStyle.AMOLED, false)
     @Test fun amoledRunning() = render(DesignStyle.AMOLED, true)
     @Test fun amberIdle() = render(DesignStyle.AMBER, false)

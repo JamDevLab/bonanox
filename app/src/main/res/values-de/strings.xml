@@ -38,8 +38,6 @@
     <string name="lock_timeout_desc">Der Bildschirm geht wenige Sekunden später aus. Fingerabdruck und Gesichtsentsperrung funktionieren weiter.</string>
     <string name="lock_admin">Geräteadministrator</string>
     <string name="lock_admin_desc">Sperrt sofort, Android verlangt danach die PIN. Wenn aktiviert, springt er auch ein, falls eine Video-App den Bildschirm wach hält.</string>
-    <string name="setting_dynamic">Material-You-Farben</string>
-    <string name="setting_dynamic_desc">Farben aus deinem Hintergrundbild verwenden.</string>
     <string name="remove_admin">Geräteadministrator entfernen</string>
     <string name="remove_admin_desc">Nötig, bevor du Dusk deinstallierst.</string>
 
@@ -94,8 +92,8 @@
     <string name="about_license">Lizenz</string>
     <string name="setting_design">Stil</string>
     <string name="design_night">Nacht</string>
-    <string name="design_flat">Flach</string>
     <string name="design_amoled">Schwarz</string>
     <string name="design_amber">Bernstein</string>
     <string name="design_mono">Mono</string>
+    <string name="design_material_you">Material You</string>
 </resources>

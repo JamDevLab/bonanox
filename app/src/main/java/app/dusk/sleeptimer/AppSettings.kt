@@ -19,6 +19,16 @@ class AppSettings(context: Context) {
         get() = prefs.getInt(KEY_DURATION, 30)
         set(value) = prefs.edit { putInt(KEY_DURATION, value) }
 
+    /** Last time picked in clock mode as minute of day, -1 if never picked. */
+    var lastClockMinute: Int
+        get() = prefs.getInt(KEY_CLOCK_MINUTE, -1)
+        set(value) = prefs.edit { putInt(KEY_CLOCK_MINUTE, value) }
+
+    /** Whether the setup screen was last left in clock mode. */
+    var clockMode: Boolean
+        get() = prefs.getBoolean(KEY_CLOCK_MODE, false)
+        set(value) = prefs.edit { putBoolean(KEY_CLOCK_MODE, value) }
+
     var presets: List<Int>
         get() = Presets.parse(prefs.getString(KEY_PRESETS, null))
         set(value) = prefs.edit { putString(KEY_PRESETS, Presets.format(value)) }
@@ -70,12 +80,8 @@ class AppSettings(context: Context) {
         set(value) = prefs.edit { putInt(KEY_ATTENTIVE, value) }
 
     // --- Look ---
-    var dynamicColor: Boolean
-        get() = prefs.getBoolean(KEY_DYNAMIC_COLOR, false)
-        set(value) = prefs.edit { putBoolean(KEY_DYNAMIC_COLOR, value) }
-
     var designStyle: String
-        get() = prefs.getString(KEY_DESIGN, null) ?: "NIGHT"
+        get() = prefs.getString(KEY_DESIGN, null) ?: ""
         set(value) = prefs.edit { putString(KEY_DESIGN, value) }
 
     var batteryHintDismissed: Boolean
@@ -92,6 +98,8 @@ class AppSettings(context: Context) {
         const val MAX_FADE_S = 120
 
         private const val KEY_DURATION = "last_duration_min"
+        private const val KEY_CLOCK_MINUTE = "last_clock_minute"
+        private const val KEY_CLOCK_MODE = "clock_mode"
         private const val KEY_PRESETS = "presets"
         private const val KEY_BUTTONS = "timer_buttons"
         private const val KEY_FADE = "fade_enabled"
@@ -103,7 +111,6 @@ class AppSettings(context: Context) {
         private const val KEY_AWAKE = "awake_enabled"
         private const val KEY_QUICK_EXTEND = "quick_extend_min"
         private const val KEY_ATTENTIVE = "attentive_min"
-        private const val KEY_DYNAMIC_COLOR = "dynamic_color"
         private const val KEY_BATTERY_HINT = "battery_hint_dismissed"
         private const val KEY_DESIGN = "design_style"
     }

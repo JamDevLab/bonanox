@@ -71,10 +71,10 @@ import kotlin.math.roundToInt
 
 private fun DesignStyle.label() = when (this) {
     DesignStyle.NIGHT -> R.string.design_night
-    DesignStyle.FLAT -> R.string.design_flat
     DesignStyle.AMOLED -> R.string.design_amoled
     DesignStyle.AMBER -> R.string.design_amber
     DesignStyle.MONO -> R.string.design_mono
+    DesignStyle.MATERIAL_YOU -> R.string.design_material_you
 }
 
 /** Public source code (AGPL requires that users can get it). */
@@ -237,21 +237,13 @@ fun SettingsScreen(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         modifier = Modifier.padding(vertical = 8.dp),
                     ) {
-                        DesignStyle.entries.forEach { style ->
+                        DesignStyle.entries.filter { it.isAvailable }.forEach { style ->
                             FilterChip(
                                 selected = model.designStyle == style,
                                 onClick = { model.designStyle = style },
                                 label = { Text(stringResource(style.label())) },
                                 shape = CircleShape,
                             )
-                        }
-                    }
-                }
-
-                if (Build.VERSION.SDK_INT >= 31) {
-                    Section(stringResource(R.string.setting_dynamic)) {
-                        SwitchRow(stringResource(R.string.setting_dynamic), stringResource(R.string.setting_dynamic_desc), model.dynamicColor) {
-                            model.dynamicColor = it
                         }
                     }
                 }

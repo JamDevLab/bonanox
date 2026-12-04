@@ -19,6 +19,8 @@ class SettingsModel(private val s: AppSettings, context: Context) {
     private val app = context.applicationContext
 
     var lastDurationMin by persisted(s.lastDurationMin) { s.lastDurationMin = it; Surfaces.refresh(app) }
+    var lastClockMinute by persisted(s.lastClockMinute) { s.lastClockMinute = it }
+    var clockMode by persisted(s.clockMode) { s.clockMode = it }
     var presets by persisted(s.presets) { s.presets = it; Surfaces.refresh(app) }
     var timerButtons by persisted(s.timerButtons) { s.timerButtons = it; Surfaces.refresh(app) }
 
@@ -33,10 +35,7 @@ class SettingsModel(private val s: AppSettings, context: Context) {
     var quickExtendMin by persisted(s.quickExtendMin) { s.quickExtendMin = it }
     var attentiveMin by persisted(s.attentiveMin) { s.attentiveMin = it }
 
-    var dynamicColor by persisted(s.dynamicColor) { s.dynamicColor = it }
-    var designStyle by persisted(
-        runCatching { DesignStyle.valueOf(s.designStyle) }.getOrDefault(DesignStyle.NIGHT)
-    ) { s.designStyle = it.name }
+    var designStyle by persisted(DesignStyle.fromName(s.designStyle)) { s.designStyle = it.name }
     var batteryHintDismissed by persisted(s.batteryHintDismissed) { s.batteryHintDismissed = it }
 
     fun addPreset(minutes: Int) {
