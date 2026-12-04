@@ -69,6 +69,10 @@ import de.jamdevlab.bonanox.core.ClockPresets
 import de.jamdevlab.bonanox.core.Presets
 import de.jamdevlab.bonanox.service.TimerService
 import kotlin.math.roundToInt
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.layout.onGloballyPositioned
 
 private fun DesignStyle.label() = when (this) {
     DesignStyle.NIGHT -> R.string.design_night
@@ -92,9 +96,20 @@ fun SettingsScreen(
     adminActive: Boolean,
     onRemoveAdmin: () -> Unit,
     onBack: () -> Unit,
+    scrollToEndSection: Boolean = false,
 ) {
     // The system back gesture closes the settings instead of the app.
     BackHandler(onBack = onBack)
+    val scroll = rememberScrollState()
+    // Position of the "when the timer ends" section, known after the first layout pass.
+    var endSectionY by remember { mutableIntStateOf(-1) }
+    var scrolled by rememberSaveable { mutableStateOf(!scrollToEndSection) }
+    LaunchedEffect(endSectionY) {
+        if (!scrolled && endSectionY >= 0) {
+            scroll.animateScrollTo(endSectionY)
+            scrolled = true
+        }
+    }
     val context = LocalContext.current
     var showAddPreset by rememberSaveable { mutableStateOf(false) }
     var showAddClockPreset by rememberSaveable { mutableStateOf(false) }
@@ -119,7 +134,7 @@ fun SettingsScreen(
             Modifier
                 .padding(padding)
                 .fillMaxSize()
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(scroll)
                 .padding(horizontal = 16.dp)
                 .padding(bottom = 32.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -194,7 +209,10 @@ fun SettingsScreen(
                     }
                 }
 
-                Section(stringResource(R.string.section_end)) {
+                Section(
+                    stringResource(R.string.section_end),
+                    Modifier.onGloballyPositioned { endSectionY = it.positionInParent().y.toInt() },
+                ) {
                     SwitchRow(stringResource(R.string.setting_fade), stringResource(R.string.setting_fade_desc), model.fadeEnabled) {
                         model.fadeEnabled = it
                     }
@@ -382,8 +400,9 @@ private fun AddPresetDialog(onAdd: (Int) -> Unit, onDismiss: () -> Unit) {
 
 /** A titled card that groups related settings. */
 @Composable
-private fun Section(title: String, content: @Composable () -> Unit) {
+private fun Section(title: String, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     Card(
+        modifier = modifier,
         shape = MaterialTheme.shapes.extraLarge,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
     ) {

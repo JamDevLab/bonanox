@@ -101,7 +101,6 @@
     <string name="dial_clock_label">Endzeit</string>
     <string name="setting_clock_presets">Uhrzeit-Schnellwahl</string>
     <string name="setting_clock_presets_desc">Erscheint unter dem Ziffernblatt. Antippen zum Entfernen.</string>
-    <string name="end_title">Wenn der Timer endet</string>
     <string name="end_fade">%1$d s leiser</string>
     <string name="end_pause">Pausieren</string>
     <string name="end_lock">Sperren</string>

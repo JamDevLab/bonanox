@@ -108,7 +108,6 @@
     <string name="dial_clock_label">End time</string>
     <string name="setting_clock_presets">Clock quick picks</string>
     <string name="setting_clock_presets_desc">Shown below the clock face. Tap one to remove it.</string>
-    <string name="end_title">When the timer ends</string>
     <string name="end_fade">%1$d s fade</string>
     <string name="end_pause">Pause media</string>
     <string name="end_lock">Lock screen</string>

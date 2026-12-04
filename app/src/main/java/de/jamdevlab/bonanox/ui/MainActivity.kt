@@ -134,6 +134,8 @@ internal fun HomeScreen(model: SettingsModel, previewIssues: List<SetupIssue>? =
     val state by TimerStore.state.collectAsStateWithLifecycle()
     val fading by TimerStore.fading.collectAsStateWithLifecycle()
     var showSettings by rememberSaveable { mutableStateOf(false) }
+    // Opened from "when the timer ends": scroll straight to that section.
+    var settingsAtEnd by rememberSaveable { mutableStateOf(false) }
 
     // "now" ticks a few times per second so countdowns and "until 23:41" stay current.
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
@@ -181,6 +183,7 @@ internal fun HomeScreen(model: SettingsModel, previewIssues: List<SetupIssue>? =
                     resumeCount++
                 },
                 onBack = { showSettings = false },
+                scrollToEndSection = settingsAtEnd,
             )
             return@Box
         }
@@ -192,7 +195,7 @@ internal fun HomeScreen(model: SettingsModel, previewIssues: List<SetupIssue>? =
                 TopAppBar(
                     title = { Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleLarge) },
                     actions = {
-                        IconButton(onClick = { showSettings = true }) {
+                        IconButton(onClick = { settingsAtEnd = false; showSettings = true }) {
                             Icon(Icons.Filled.Settings, contentDescription = stringResource(R.string.settings))
                         }
                     },
@@ -280,7 +283,7 @@ internal fun HomeScreen(model: SettingsModel, previewIssues: List<SetupIssue>? =
                             model, now, Modifier.heightIn(min = panelMinHeight),
                             dialSize = dialSize,
                             onBottomMeasured = onBottomMeasured,
-                            onOpenSettings = { showSettings = true },
+                            onOpenSettings = { settingsAtEnd = true; showSettings = true },
                         ) { ms ->
                             if (Build.VERSION.SDK_INT >= 33 && SetupIssue.NOTIFICATIONS in issues) {
                                 notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
@@ -603,10 +606,9 @@ private fun EndActions(model: SettingsModel, onClick: (() -> Unit)?) {
     Column(
         Modifier
             .fillMaxWidth()
-            .clip(MaterialTheme.shapes.medium)
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier.semantics(mergeDescendants = true) {})
     ) {
-        CardLabel(stringResource(R.string.end_title))
+        CardLabel(stringResource(R.string.section_end))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceAround) {
             actions.forEach { (icon, label) ->
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
