@@ -50,7 +50,9 @@ class DocScreenshotTest {
         val model = SettingsModel(AppSettings(ctx), ctx).apply {
             lastDurationMin = 45
             clockMode = screen == Screen.CLOCK
-            lastClockMinute = 23 * 60 + 30
+            // Relative to the real clock, so the screenshot shows a sensible "in 1 h ..." at any time of day.
+            val nowMinute = java.time.LocalTime.now().let { it.hour * 60 + it.minute }
+            lastClockMinute = (nowMinute + 90) / 30 * 30 % (24 * 60)
         }
         compose.mainClock.autoAdvance = false
         compose.setContent {

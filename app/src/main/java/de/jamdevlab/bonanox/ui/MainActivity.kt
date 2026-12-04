@@ -32,6 +32,10 @@ import androidx.compose.foundation.clickable
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -193,9 +197,15 @@ internal fun HomeScreen(model: SettingsModel, previewIssues: List<SetupIssue>? =
                 )
             },
         ) { padding ->
+          // BoxWithConstraints tells us the visible height. Inside a scrolling Column the height is
+          // unbounded, so the setup panel gets a minimum height instead: it fills the screen (start
+          // button at the bottom) but can still grow and scroll on small screens.
+          BoxWithConstraints(Modifier.padding(padding).fillMaxSize()) {
+            val density = LocalDensity.current
+            var cardsHeight by remember { mutableStateOf(0.dp) }
+            val panelMinHeight = (maxHeight - cardsHeight - (if (issues.isEmpty()) 8.dp else 24.dp) - 24.dp).coerceAtLeast(0.dp)
             Column(
                 Modifier
-                    .padding(padding)
                     .fillMaxSize()
                     .verticalScroll(rememberScrollState())
                     .padding(horizontal = 24.dp)
@@ -203,7 +213,7 @@ internal fun HomeScreen(model: SettingsModel, previewIssues: List<SetupIssue>? =
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Column(
-                    Modifier.widthIn(max = 480.dp),
+                    Modifier.widthIn(max = 480.dp).onSizeChanged { cardsHeight = with(density) { it.height.toDp() } },
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     issues.forEach { issue ->
@@ -251,9 +261,9 @@ internal fun HomeScreen(model: SettingsModel, previewIssues: List<SetupIssue>? =
                     label = "panel",
                 ) { shown ->
                     if (shown is TimerState.Running) {
-                        RunningPanel(shown, fading, now, model.timerButtons)
+                        RunningPanel(shown, fading, now, model.timerButtons, Modifier.heightIn(min = panelMinHeight))
                     } else {
-                        SetupPanel(model, now) { ms ->
+                        SetupPanel(model, now, Modifier.heightIn(min = panelMinHeight)) { ms ->
                             if (Build.VERSION.SDK_INT >= 33 && SetupIssue.NOTIFICATIONS in issues) {
                                 notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
                             }
@@ -262,6 +272,7 @@ internal fun HomeScreen(model: SettingsModel, previewIssues: List<SetupIssue>? =
                     }
                 }
             }
+          }
         }
     }
 
@@ -269,7 +280,7 @@ internal fun HomeScreen(model: SettingsModel, previewIssues: List<SetupIssue>? =
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
-private fun SetupPanel(model: SettingsModel, now: Long, onStart: (Long) -> Unit) {
+private fun SetupPanel(model: SettingsModel, now: Long, modifier: Modifier = Modifier, onStart: (Long) -> Unit) {
     val zone = ZoneId.systemDefault()
     // Mode, duration and clock time are remembered as soon as they change, not only on start.
     var mode by rememberSaveable { mutableStateOf(if (model.clockMode) Mode.CLOCK else Mode.DURATION) }
@@ -294,7 +305,7 @@ private fun SetupPanel(model: SettingsModel, now: Long, onStart: (Long) -> Unit)
     val haptics = LocalHapticFeedback.current
     val clockTime = LocalTime.of(clockMinuteOfDay / 60, clockMinuteOfDay % 60)
 
-    Column(Modifier.widthIn(max = 480.dp).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(modifier.widthIn(max = 480.dp).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
             Mode.entries.forEachIndexed { i, m ->
                 SegmentedButton(
@@ -305,6 +316,9 @@ private fun SetupPanel(model: SettingsModel, now: Long, onStart: (Long) -> Unit)
             }
         }
         Spacer(Modifier.height(24.dp))
+        // Free space: one part above the dial, two below. RunningPanel uses the same split and the
+        // same fixed height below the ring, so the ring appears exactly where the dial was.
+        Spacer(Modifier.weight(1f))
 
         val dialModifier = Modifier.fillMaxWidth(0.88f)
         if (mode == Mode.DURATION) {
@@ -388,7 +402,21 @@ private fun SetupPanel(model: SettingsModel, now: Long, onStart: (Long) -> Unit)
             }
         }
 
-        Spacer(Modifier.height(28.dp))
+        // Takes the free space, so hint and start button sit at the bottom, in thumb reach.
+        Spacer(Modifier.weight(2f))
+        Spacer(Modifier.height(28.dp)) // minimum gap when the screen is too short
+        Text(
+            listOfNotNull(
+                if (model.fadeEnabled) stringResource(R.string.summary_fade, model.fadeSeconds) else null,
+                stringResource(R.string.summary_pause),
+                if (model.lockEnabled) stringResource(R.string.summary_lock) else null,
+            // Non-breaking spaces inside each item: the line may only wrap after a separator dot.
+            ).joinToString("\u00A0\u00A0·  ") { it.replace(' ', '\u00A0') },
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+        )
+        Spacer(Modifier.height(12.dp))
         Button(
             onClick = {
                 val ms = if (mode == Mode.DURATION) {
@@ -408,18 +436,6 @@ private fun SetupPanel(model: SettingsModel, now: Long, onStart: (Long) -> Unit)
             Spacer(Modifier.size(ButtonDefaults.IconSpacing))
             Text(stringResource(R.string.start_timer), style = MaterialTheme.typography.titleMedium)
         }
-        Spacer(Modifier.height(12.dp))
-        Text(
-            listOfNotNull(
-                if (model.fadeEnabled) stringResource(R.string.summary_fade, model.fadeSeconds) else null,
-                stringResource(R.string.summary_pause),
-                if (model.lockEnabled) stringResource(R.string.summary_lock) else null,
-            // Non-breaking spaces inside each item: the line may only wrap after a separator dot.
-            ).joinToString("\u00A0\u00A0·  ") { it.replace(' ', '\u00A0') },
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-        )
     }
 
     if (showPicker) {
@@ -433,7 +449,7 @@ private fun SetupPanel(model: SettingsModel, now: Long, onStart: (Long) -> Unit)
 }
 
 @Composable
-private fun RunningPanel(state: TimerState.Running, fading: Boolean, now: Long, buttons: List<Int>) {
+private fun RunningPanel(state: TimerState.Running, fading: Boolean, now: Long, buttons: List<Int>, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val zone = ZoneId.systemDefault()
     // Smoothly animate the ring when the timer is extended (progress jumps up).
@@ -448,9 +464,10 @@ private fun RunningPanel(state: TimerState.Running, fading: Boolean, now: Long, 
     val textT = introSlice(intro.value, 0.35f, 0.75f)
     val buttonsT = introSlice(intro.value, 0.5f, 1f)
 
-    Column(Modifier.widthIn(max = 480.dp).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        // Same top offset as the dial below the mode switch, so the ring stays in place on start.
+    Column(modifier.widthIn(max = 480.dp).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+        // Same top offset and space split as SetupPanel, so the ring stays in place on start.
         Spacer(Modifier.height(ModeSwitchHeight + 24.dp))
+        Spacer(Modifier.weight(1f))
         ProgressRing(progress * ringT, Modifier.fillMaxWidth(0.88f)) {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -473,7 +490,10 @@ private fun RunningPanel(state: TimerState.Running, fading: Boolean, now: Long, 
                 }
             }
         }
-        Spacer(Modifier.height(32.dp))
+        Spacer(Modifier.weight(2f))
+        // Matches SetupPanel's fixed height below the dial (chips, gaps, hint, button) minus the buttons
+        // here, so both panels split the free space the same way. Measured on the doc screenshots.
+        Spacer(Modifier.height(44.dp))
         Column(Modifier.graphicsLayer { alpha = buttonsT; translationY = (1f - buttonsT) * 24.dp.toPx() }) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 // The stop button always exists below, so only the time buttons are shown here.
