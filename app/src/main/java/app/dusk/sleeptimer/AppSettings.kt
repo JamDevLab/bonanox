@@ -74,6 +74,10 @@ class AppSettings(context: Context) {
         get() = prefs.getBoolean(KEY_DYNAMIC_COLOR, false)
         set(value) = prefs.edit { putBoolean(KEY_DYNAMIC_COLOR, value) }
 
+    var designStyle: String
+        get() = prefs.getString(KEY_DESIGN, null) ?: "NIGHT"
+        set(value) = prefs.edit { putString(KEY_DESIGN, value) }
+
     var batteryHintDismissed: Boolean
         get() = prefs.getBoolean(KEY_BATTERY_HINT, false)
         set(value) = prefs.edit { putBoolean(KEY_BATTERY_HINT, value) }
@@ -101,5 +105,6 @@ class AppSettings(context: Context) {
         private const val KEY_ATTENTIVE = "attentive_min"
         private const val KEY_DYNAMIC_COLOR = "dynamic_color"
         private const val KEY_BATTERY_HINT = "battery_hint_dismissed"
+        private const val KEY_DESIGN = "design_style"
     }
 }

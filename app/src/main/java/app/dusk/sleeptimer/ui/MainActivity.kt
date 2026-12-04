@@ -75,6 +75,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -108,7 +109,7 @@ class MainActivity : ComponentActivity() {
         // If the process was restarted while a timer runs, make sure the service is attached again.
         if (TimerStore.state.value is TimerState.Running) TimerService.resume(this)
         setContent {
-            DuskTheme(dynamicColor = model.dynamicColor) {
+            DuskTheme(dynamicColor = model.dynamicColor, style = model.designStyle) {
                 HomeScreen(model)
             }
         }
@@ -119,7 +120,7 @@ private enum class Mode { DURATION, CLOCK }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun HomeScreen(model: SettingsModel) {
+internal fun HomeScreen(model: SettingsModel, previewIssues: List<SetupIssue>? = null) {
     val context = LocalContext.current
     val state by TimerStore.state.collectAsStateWithLifecycle()
     val fading by TimerStore.fading.collectAsStateWithLifecycle()
@@ -141,7 +142,8 @@ private fun HomeScreen(model: SettingsModel) {
         onPauseOrDispose { }
     }
     val issues = remember(resumeCount, model.lockEnabled, model.lockMethod, model.batteryHintDismissed) {
-        findSetupIssues(context, model.lockEnabled, model.lockMethod, model.batteryHintDismissed)
+        // Screenshots pass a fixed list, the real app asks the system.
+        previewIssues ?: findSetupIssues(context, model.lockEnabled, model.lockMethod, model.batteryHintDismissed)
     }
     val adminActive = remember(resumeCount, showSettings) { ScreenLocker.isAdminActive(context) }
 
@@ -156,10 +158,15 @@ private fun HomeScreen(model: SettingsModel) {
     }
     val adminRequest = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { resumeCount++ }
 
-    val background = Brush.verticalGradient(
-        listOf(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f), MaterialTheme.colorScheme.background),
-        endY = 1400f,
-    )
+    // Flat styles use a plain background; the "night" style fades softly from the accent color.
+    val background = if (LocalDesign.current.gradient) {
+        Brush.verticalGradient(
+            listOf(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f), MaterialTheme.colorScheme.background),
+            endY = 1400f,
+        )
+    } else {
+        SolidColor(MaterialTheme.colorScheme.background)
+    }
 
     Box(
         Modifier

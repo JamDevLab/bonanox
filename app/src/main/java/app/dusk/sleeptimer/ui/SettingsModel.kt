@@ -34,6 +34,9 @@ class SettingsModel(private val s: AppSettings, context: Context) {
     var attentiveMin by persisted(s.attentiveMin) { s.attentiveMin = it }
 
     var dynamicColor by persisted(s.dynamicColor) { s.dynamicColor = it }
+    var designStyle by persisted(
+        runCatching { DesignStyle.valueOf(s.designStyle) }.getOrDefault(DesignStyle.NIGHT)
+    ) { s.designStyle = it.name }
     var batteryHintDismissed by persisted(s.batteryHintDismissed) { s.batteryHintDismissed = it }
 
     fun addPreset(minutes: Int) {

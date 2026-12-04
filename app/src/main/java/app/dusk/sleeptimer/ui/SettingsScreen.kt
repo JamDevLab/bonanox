@@ -34,6 +34,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.InputChip
@@ -67,6 +68,14 @@ import app.dusk.sleeptimer.R
 import app.dusk.sleeptimer.core.Presets
 import app.dusk.sleeptimer.service.TimerService
 import kotlin.math.roundToInt
+
+private fun DesignStyle.label() = when (this) {
+    DesignStyle.NIGHT -> R.string.design_night
+    DesignStyle.FLAT -> R.string.design_flat
+    DesignStyle.AMOLED -> R.string.design_amoled
+    DesignStyle.AMBER -> R.string.design_amber
+    DesignStyle.MONO -> R.string.design_mono
+}
 
 /** Public source code (AGPL requires that users can get it). */
 const val SOURCE_URL = "https://github.com/JamDevLab/dusk"
@@ -222,8 +231,25 @@ fun SettingsScreen(
                     )
                 }
 
+                Section(stringResource(R.string.section_look)) {
+                    Label(stringResource(R.string.setting_design), null)
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        modifier = Modifier.padding(vertical = 8.dp),
+                    ) {
+                        DesignStyle.entries.forEach { style ->
+                            FilterChip(
+                                selected = model.designStyle == style,
+                                onClick = { model.designStyle = style },
+                                label = { Text(stringResource(style.label())) },
+                                shape = CircleShape,
+                            )
+                        }
+                    }
+                }
+
                 if (Build.VERSION.SDK_INT >= 31) {
-                    Section(stringResource(R.string.section_look)) {
+                    Section(stringResource(R.string.setting_dynamic)) {
                         SwitchRow(stringResource(R.string.setting_dynamic), stringResource(R.string.setting_dynamic_desc), model.dynamicColor) {
                             model.dynamicColor = it
                         }

@@ -99,4 +99,10 @@
     <string name="about_text">Free and open source under the AGPL-3.0. No internet permission, no ads, no tracking. Nothing leaves your phone.</string>
     <string name="about_source">Source code</string>
     <string name="about_license">License</string>
+    <string name="setting_design">Style</string>
+    <string name="design_night">Night</string>
+    <string name="design_flat">Flat</string>
+    <string name="design_amoled">Black</string>
+    <string name="design_amber">Amber</string>
+    <string name="design_mono">Mono</string>
 </resources>

@@ -4,6 +4,8 @@ plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
+    // Renders Compose screens to PNG on the JVM (Robolectric), no phone or emulator needed.
+    id("io.github.takahirom.roborazzi")
 }
 
 android {
@@ -65,6 +67,16 @@ android {
         compose = true
     }
 
+    testOptions {
+        unitTests {
+            isIncludeAndroidResources = true
+            all { test ->
+                // Screenshot tests are slow; they only run with -Pscreenshots (see README).
+                if (!project.hasProperty("screenshots")) test.exclude("**/screenshots/**")
+            }
+        }
+    }
+
     // Lets Android 13+ offer a per-app language choice (English / German) in system settings.
     androidResources {
         generateLocaleConfig = true
@@ -91,4 +103,12 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
 
     testImplementation("junit:junit:4.13.2")
+
+    // Screenshot tests (only used for docs/screenshots and design previews)
+    testImplementation("org.robolectric:robolectric:4.18.1")
+    testImplementation("io.github.takahirom.roborazzi:roborazzi:1.81.0")
+    testImplementation("io.github.takahirom.roborazzi:roborazzi-compose:1.81.0")
+    testImplementation("androidx.compose.ui:ui-test-junit4")
+    testImplementation("androidx.test.ext:junit:1.3.0")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
 }
