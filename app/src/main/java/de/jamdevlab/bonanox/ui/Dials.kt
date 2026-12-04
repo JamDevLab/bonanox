@@ -26,6 +26,15 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.setProgress
+import androidx.compose.ui.semantics.stateDescription
+import de.jamdevlab.bonanox.R
 import de.jamdevlab.bonanox.core.DialMath
 import kotlin.math.PI
 import kotlin.math.cos
@@ -53,9 +62,25 @@ fun DurationDial(
     val current by rememberUpdatedState(minutes)
     val onChange by rememberUpdatedState(onMinutesChange)
     val colors = MaterialTheme.colorScheme
+    val label = stringResource(R.string.dial_label)
+    val state = pluralStringResource(R.plurals.dial_minutes, minutes, minutes)
     Box(
         modifier = modifier
             .aspectRatio(1f)
+            // For TalkBack the dial behaves like a slider: it reads the value and swipe up/down
+            // (or the volume keys) change it in 5-minute steps.
+            .semantics {
+                contentDescription = label
+                stateDescription = state
+                progressBarRangeInfo = ProgressBarRangeInfo(
+                    current.toFloat(), DialMath.MIN_MINUTES.toFloat()..DialMath.MAX_MINUTES.toFloat(),
+                )
+                setProgress { requested ->
+                    val m = DialMath.accessibilityStep(current, requested)
+                    if (m != current) onChange(m)
+                    true
+                }
+            }
             .pointerInput(Unit) {
                 awaitEachGesture {
                     val down = awaitFirstDown()

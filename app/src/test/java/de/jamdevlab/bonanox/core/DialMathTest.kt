@@ -42,4 +42,16 @@ class DialMathTest {
         assertEquals(1 to 60, DialMath.laps(120))
         assertEquals(0 to 0, DialMath.laps(0))
     }
+
+    @Test
+    fun accessibilityStepMovesOneSnappedStep() {
+        assertEquals(50, DialMath.accessibilityStep(47, 200f))
+        assertEquals(45, DialMath.accessibilityStep(47, 1f))
+        assertEquals(50, DialMath.accessibilityStep(45, 46f))
+        assertEquals(40, DialMath.accessibilityStep(45, 44f))
+        assertEquals(DialMath.MIN_MINUTES, DialMath.accessibilityStep(5, 0f))
+        assertEquals(5, DialMath.accessibilityStep(1, 2f))
+        assertEquals(DialMath.MAX_MINUTES, DialMath.accessibilityStep(DialMath.MAX_MINUTES, 9999f))
+        assertEquals(30, DialMath.accessibilityStep(30, 30f))
+    }
 }

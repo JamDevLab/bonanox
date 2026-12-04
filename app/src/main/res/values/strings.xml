@@ -103,4 +103,9 @@
     <string name="design_amber">Amber</string>
     <string name="design_mono">Mono</string>
     <string name="design_material_you">Material You</string>
+    <string name="dial_label">Timer duration</string>
+    <plurals name="dial_minutes">
+        <item quantity="one">%d minute</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
 </resources>

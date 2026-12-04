@@ -37,4 +37,20 @@ object DialMath {
         return if (part == 0) (minutes / MINUTES_PER_TURN - 1) to MINUTES_PER_TURN
         else (minutes / MINUTES_PER_TURN) to part
     }
+
+    /** Step used by screen readers (TalkBack swipe up/down or volume keys). */
+    const val A11Y_STEP = 5
+
+    /**
+     * Screen readers ask for a new value; we only take its direction and move one 5-minute step,
+     * snapping to the 5-minute grid (47 -> 50 up, 47 -> 45 down).
+     */
+    fun accessibilityStep(current: Int, requested: Float): Int {
+        val next = when {
+            requested > current -> (current / A11Y_STEP + 1) * A11Y_STEP
+            requested < current -> ((current - 1) / A11Y_STEP) * A11Y_STEP
+            else -> current
+        }
+        return next.coerceIn(MIN_MINUTES, MAX_MINUTES)
+    }
 }

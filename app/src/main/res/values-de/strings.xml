@@ -96,4 +96,9 @@
     <string name="design_amber">Bernstein</string>
     <string name="design_mono">Mono</string>
     <string name="design_material_you">Material You</string>
+    <string name="dial_label">Timer-Dauer</string>
+    <plurals name="dial_minutes">
+        <item quantity="one">%d Minute</item>
+        <item quantity="other">%d Minuten</item>
+    </plurals>
 </resources>
