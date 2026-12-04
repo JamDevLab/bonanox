@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 9-11 backup: keep the settings, skip device-specific runtime state
+     (saved screen timeout of this phone, running timer). -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="lock.xml" />
+    <exclude domain="sharedpref" path="timer.xml" />
+</full-backup-content>

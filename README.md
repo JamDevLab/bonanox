@@ -20,7 +20,7 @@ Bona Nox is a sleep timer for Android. After a countdown, or at a chosen clock t
 - **Quick settings tile**: start with the last duration, tap again to extend.
 - **Home screen widgets** in three sizes: large (4×2) with last duration, presets, live countdown and the configured buttons; compact (2×1) with start, extend and stop; quick start (1×1) that starts the last duration with one tap.
 - **App shortcuts**: long-press the launcher icon to start one of your presets.
-- **Everything configurable**: presets, dial range, buttons, fade duration, extension amount and time window, volume restore.
+- **Everything configurable**: presets, buttons, fade duration, extension amount and time window, volume restore.
 - **Two ways to lock the screen:**
   - **Screen timeout** (default). Bona Nox briefly sets the system screen timeout to the minimum, so the screen turns off on its own a few seconds later (usually 10–15 s, device dependent) and the original timeout is restored right after. Because this is a normal screen-off, fingerprint and face unlock keep working.
   - **Device Admin** (optional). Locks immediately, but Android then requires PIN or pattern on the next unlock.
@@ -42,6 +42,14 @@ Bona Nox is a sleep timer for Android. After a countdown, or at a chosen clock t
 ## Requirements
 
 - Android 9 (API 28) or newer.
+
+## Installation
+
+1. Download `BonaNox-X.Y.Z.apk` from the [latest release](https://github.com/JamDevLab/bonanox/releases/latest).
+2. Optional: compare its SHA-256 checksum with the `.sha256` file next to it (`sha256sum BonaNox-X.Y.Z.apk`).
+3. Open the APK on the phone and allow installing from this source when Android asks.
+
+Updates are installed the same way, over the existing app. Your settings are kept.
 
 ## Setup notes
 

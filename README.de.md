@@ -20,7 +20,7 @@ Bona Nox ist ein Sleep-Timer für Android. Nach einem Countdown oder zu einer ge
 - **Schnelleinstellungs-Kachel**: Start mit der letzten Dauer, erneutes Tippen verlängert.
 - **Homescreen-Widgets** in drei Größen: groß (4×2) mit letzter Dauer, Schnellauswahlen, laufendem Countdown und den konfigurierten Buttons; kompakt (2×1) mit Starten, Verlängern und Stopp; Schnellstart (1×1), der die letzte Dauer mit einem Tippen startet.
 - **App-Verknüpfungen**: Halte das Launcher-Symbol gedrückt, um eine deiner Schnellauswahlen zu starten.
-- **Alles konfigurierbar**: Schnellauswahlen, Bereich des Drehreglers, Buttons, Dauer des Ausblendens, Länge und Zeitfenster der Verlängerung, Lautstärke wiederherstellen.
+- **Alles konfigurierbar**: Schnellauswahlen, Buttons, Dauer des Ausblendens, Länge und Zeitfenster der Verlängerung, Lautstärke wiederherstellen.
 - **Zwei Arten, den Bildschirm zu sperren:**
   - **Bildschirm-Timeout** (Standard). Bona Nox setzt kurz das System-Timeout auf das Minimum, sodass sich der Bildschirm wenige Sekunden später von selbst ausschaltet (meist 10–15 s, geräteabhängig). Danach wird das ursprüngliche Timeout sofort wiederhergestellt. Da es ein normales Ausschalten ist, funktionieren Fingerabdruck- und Gesichtsentsperrung weiterhin.
   - **Geräteadministrator** (optional). Sperrt sofort, Android verlangt danach aber beim nächsten Entsperren PIN oder Muster.
@@ -42,6 +42,14 @@ Bona Nox ist ein Sleep-Timer für Android. Nach einem Countdown oder zu einer ge
 ## Voraussetzungen
 
 - Android 9 (API 28) oder neuer.
+
+## Installation
+
+1. `BonaNox-X.Y.Z.apk` aus dem [neuesten Release](https://github.com/JamDevLab/bonanox/releases/latest) herunterladen.
+2. Optional: die SHA-256-Prüfsumme mit der `.sha256`-Datei daneben vergleichen (`sha256sum BonaNox-X.Y.Z.apk`).
+3. Die APK auf dem Handy öffnen und die Installation aus dieser Quelle erlauben, wenn Android fragt.
+
+Updates werden genauso installiert, über die vorhandene App. Die Einstellungen bleiben erhalten.
 
 ## Einrichtungshinweise
 
