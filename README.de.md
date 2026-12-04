@@ -120,9 +120,13 @@ app/src/main/java/de/jamdevlab/bonanox/
 └── ui/       Compose-Bildschirme
 ```
 
+## Mitwirken
+
+Issues und Pull Requests sind willkommen, siehe [CONTRIBUTING.md](CONTRIBUTING.md#deutsch). Sicherheitslücken bitte privat melden, wie in [SECURITY.md](SECURITY.md) beschrieben.
+
 ## Lizenz
 
-Bona Nox steht unter der GNU Affero General Public License v3.0 (AGPL-3.0). Siehe [LICENSE](LICENSE).
+Bona Nox steht unter der GNU Affero General Public License v3.0 (AGPL-3.0). Siehe [LICENSE](LICENSE). Fremde Komponenten sind in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) aufgeführt.
 
 ## KI-Unterstützung
 

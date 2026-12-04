@@ -1,0 +1,63 @@
+name: Fehler melden (Bug report)
+description: Etwas funktioniert nicht wie erwartet / Something does not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Sicherheitslücken bitte privat melden (siehe SECURITY.md). / Please report security issues privately (see SECURITY.md).
+  - type: textarea
+    id: what
+    attributes:
+      label: Was ist passiert? (What happened?)
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Schritte zum Nachstellen (Steps to reproduce)
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Was hast du erwartet? (Expected behavior)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App-Version
+      description: Zu finden unter Einstellungen → Über (Settings → About).
+      placeholder: z. B. 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Gerät und Android-Version (Device and Android version)
+      placeholder: z. B. Samsung Galaxy S24, Android 16 / One UI 8
+    validations:
+      required: true
+  - type: input
+    id: player
+    attributes:
+      label: Wiedergabe-App (Media app)
+      description: Welche App lief, als der Timer ablief? (Which app was playing?)
+      placeholder: z. B. Jellyfin, YouTube, Spotify
+  - type: dropdown
+    id: lock
+    attributes:
+      label: Sperrmethode (Lock method)
+      options:
+        - Bildschirm-Timeout (Screen timeout)
+        - Geräteadministrator (Device admin)
+        - Sperren aus (Lock off)
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs oder Screenshots (optional)
+      render: shell
