@@ -10,7 +10,7 @@ Alle nennenswerten Änderungen an Bona Nox werden hier dokumentiert. Das Format 
 
 - **Timer**
   - Countdown-Drehregler mit mehreren Umdrehungen (eine Umdrehung = 60 Minuten, bis zu 12 h)
-  - Uhrzeit-Modus als Alternative zum Countdown
+  - Uhrzeit-Modus als Alternative zum Countdown, mit Ziffernblatt und einstellbarer Uhrzeit-Schnellwahl
   - Konfigurierbare Schnellauswahlen
 - **Ende des Timers**
   - Lautstärke ausblenden bis zu 120 s

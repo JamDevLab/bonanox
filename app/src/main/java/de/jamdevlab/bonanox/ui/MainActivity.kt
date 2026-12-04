@@ -7,7 +7,6 @@ import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
-import android.text.format.DateFormat
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -29,6 +28,8 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -36,13 +37,13 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
@@ -62,14 +63,9 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TimePicker
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.material3.BasicAlertDialog
-import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -99,6 +95,7 @@ import de.jamdevlab.bonanox.service.TimerStore
 import kotlinx.coroutines.delay
 import java.time.LocalTime
 import java.time.ZoneId
+import java.time.Instant
 import kotlin.math.ceil
 
 class MainActivity : ComponentActivity() {
@@ -289,6 +286,10 @@ private fun SetupPanel(model: SettingsModel, now: Long, onStart: (Long) -> Unit)
         delay(400)
         if (model.lastDurationMin != minutes) model.lastDurationMin = minutes
     }
+    LaunchedEffect(clockMinuteOfDay) {
+        delay(400)
+        if (model.lastClockMinute != clockMinuteOfDay) model.lastClockMinute = clockMinuteOfDay
+    }
     var showPicker by remember { mutableStateOf(false) }
     val haptics = LocalHapticFeedback.current
     val clockTime = LocalTime.of(clockMinuteOfDay / 60, clockMinuteOfDay % 60)
@@ -340,34 +341,51 @@ private fun SetupPanel(model: SettingsModel, now: Long, onStart: (Long) -> Unit)
                 }
             }
         } else {
-            Box(dialModifier.aspectRatio(1f), contentAlignment = Alignment.Center) {
-                Surface(
-                    onClick = { showPicker = true },
-                    shape = CircleShape,
-                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    modifier = Modifier.fillMaxSize().padding(12.dp),
+            val nowMinute = Instant.ofEpochMilli(now).atZone(zone).toLocalTime().let { it.hour * 60 + it.minute }
+            ClockDial(
+                minuteOfDay = clockMinuteOfDay,
+                nowMinuteOfDay = nowMinute,
+                onChange = { clockMinuteOfDay = it },
+                modifier = dialModifier,
+            ) {
+                // Tapping the time opens the picker for an exact value.
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    modifier = Modifier
+                        .clip(MaterialTheme.shapes.large)
+                        .clickable { showPicker = true }
+                        .padding(horizontal = 16.dp, vertical = 8.dp),
                 ) {
-                    Column(
-                        Modifier.fillMaxSize(),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.Center,
-                    ) {
-                        Text(TimeCalc.formatClock(
-                            now + TimeCalc.millisUntil(now, clockTime, zone), zone
-                        ), style = MaterialTheme.typography.displayLarge)
-                        Spacer(Modifier.height(8.dp))
-                        Text(
-                            stringResource(R.string.in_duration, formatDuration(TimeCalc.millisUntil(now, clockTime, zone))),
-                            style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.secondary,
-                        )
-                        Text(stringResource(R.string.tap_to_change), style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
+                    // A bit smaller than in duration mode, so it fits between the 9 and the 3 of the face.
+                    Text(formatMinuteOfDay(clockMinuteOfDay), style = MaterialTheme.typography.displayMedium)
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        stringResource(R.string.in_duration, formatDuration(TimeCalc.millisUntil(now, clockTime, zone))),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.secondary,
+                    )
+                    Text(stringResource(R.string.tap_to_change), style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
-            // Keep the button at the same height as in duration mode (chips row).
-            Spacer(Modifier.height(16.dp + 32.dp))
+            Spacer(Modifier.height(16.dp))
+            // One line that scrolls sideways instead of wrapping, so the start button stays in place.
+            // The Box centers the row while it fits; once wider than the screen it scrolls.
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+              Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.horizontalScroll(rememberScrollState()),
+              ) {
+                model.clockPresets.forEach { preset ->
+                    FilterChip(
+                        selected = clockMinuteOfDay == preset,
+                        onClick = { clockMinuteOfDay = preset },
+                        label = { Text(formatMinuteOfDay(preset), style = TabularStyle) },
+                        shape = CircleShape,
+                    )
+                }
+              }
+            }
         }
 
         Spacer(Modifier.height(28.dp))
@@ -405,28 +423,12 @@ private fun SetupPanel(model: SettingsModel, now: Long, onStart: (Long) -> Unit)
     }
 
     if (showPicker) {
-        val context = LocalContext.current
-        val pickerState = rememberTimePickerState(clockTime.hour, clockTime.minute, DateFormat.is24HourFormat(context))
-        BasicAlertDialog(onDismissRequest = { showPicker = false }) {
-            Surface(shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.surfaceContainerHigh) {
-                Column(Modifier.padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(
-                        stringResource(R.string.choose_time),
-                        style = MaterialTheme.typography.labelLarge,
-                        modifier = Modifier.fillMaxWidth().padding(bottom = 20.dp),
-                    )
-                    TimePicker(state = pickerState)
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                        TextButton(onClick = { showPicker = false }) { Text(stringResource(R.string.cancel)) }
-                        TextButton(onClick = {
-                            clockMinuteOfDay = pickerState.hour * 60 + pickerState.minute
-                            model.lastClockMinute = clockMinuteOfDay
-                            showPicker = false
-                        }) { Text(stringResource(R.string.ok)) }
-                    }
-                }
-            }
-        }
+        ClockTimePickerDialog(
+            title = stringResource(R.string.choose_time),
+            initialMinuteOfDay = clockMinuteOfDay,
+            onConfirm = { clockMinuteOfDay = it; showPicker = false },
+            onDismiss = { showPicker = false },
+        )
     }
 }
 

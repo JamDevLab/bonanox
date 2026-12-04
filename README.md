@@ -13,7 +13,7 @@ Bona Nox is a sleep timer for Android. After a countdown, or at a chosen clock t
 ## Features
 
 - **Countdown dial** with configurable quick presets. One turn of the dial is 60 minutes; turn it several times for longer timers (up to 12 h).
-- **At clock time** mode as an alternative to the countdown.
+- **At clock time** mode as an alternative to the countdown: drag the end time on a clock face, tap for an exact time, or use your own clock quick picks.
 - **Gradual volume fade-out** before pausing, optional. If playback has stopped, the original volume is restored afterwards.
 - **Ongoing notification** with a live countdown and up to three configurable buttons (e.g. −10 min, +10 min, Stop).
 - **Still awake?** Near the end, shaking the phone or turning on the screen extends the timer (with a short vibration as confirmation).

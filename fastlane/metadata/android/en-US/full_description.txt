@@ -2,7 +2,7 @@
 
 <p><b>Features</b></p>
 <ul>
-<li>Set a duration on a dial (one turn = 60 minutes, several turns possible) or pick a clock time</li>
+<li>Set a duration on a dial (one turn = 60 minutes, several turns possible) or pick the end time on a clock face, with your own quick picks</li>
 <li>Your own quick presets</li>
 <li>Volume fade-out (15 to 120 seconds), volume is restored afterwards</li>
 <li>Turns the screen off without an accessibility service, so fingerprint unlock keeps working. Device admin is available as an option.</li>

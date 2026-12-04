@@ -23,7 +23,7 @@
     <string name="minutes_only">%1$d min</string>
     <string name="start_timer">Start timer</string>
     <string name="choose_time">Stop playback at</string>
-    <string name="tap_to_change">Tap to change</string>
+    <string name="tap_to_change">Tap for exact time</string>
     <string name="ok">OK</string>
     <string name="cancel">Cancel</string>
     <string name="fading_hint">Getting quieter…</string>
@@ -108,4 +108,7 @@
         <item quantity="one">%d minute</item>
         <item quantity="other">%d minutes</item>
     </plurals>
+    <string name="dial_clock_label">End time</string>
+    <string name="setting_clock_presets">Clock quick picks</string>
+    <string name="setting_clock_presets_desc">Shown below the clock face. Tap one to remove it.</string>
 </resources>

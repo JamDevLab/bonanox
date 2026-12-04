@@ -3,6 +3,7 @@ package de.jamdevlab.bonanox
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.core.content.edit
+import de.jamdevlab.bonanox.core.ClockPresets
 import de.jamdevlab.bonanox.core.Presets
 import de.jamdevlab.bonanox.core.TimerButtons
 
@@ -32,6 +33,11 @@ class AppSettings(context: Context) {
     var presets: List<Int>
         get() = Presets.parse(prefs.getString(KEY_PRESETS, null))
         set(value) = prefs.edit { putString(KEY_PRESETS, Presets.format(value)) }
+
+    /** Clock-time quick picks as minutes of the day. */
+    var clockPresets: List<Int>
+        get() = ClockPresets.parse(prefs.getString(KEY_CLOCK_PRESETS, null))
+        set(value) = prefs.edit { putString(KEY_CLOCK_PRESETS, ClockPresets.format(value)) }
 
     /** Buttons in notification, widget and running screen (minutes, 0 = stop). */
     var timerButtons: List<Int>
@@ -101,6 +107,7 @@ class AppSettings(context: Context) {
         private const val KEY_CLOCK_MINUTE = "last_clock_minute"
         private const val KEY_CLOCK_MODE = "clock_mode"
         private const val KEY_PRESETS = "presets"
+        private const val KEY_CLOCK_PRESETS = "clock_presets"
         private const val KEY_BUTTONS = "timer_buttons"
         private const val KEY_FADE = "fade_enabled"
         private const val KEY_FADE_SECONDS = "fade_seconds"

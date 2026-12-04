@@ -65,6 +65,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import de.jamdevlab.bonanox.LockMethod
 import de.jamdevlab.bonanox.R
+import de.jamdevlab.bonanox.core.ClockPresets
 import de.jamdevlab.bonanox.core.Presets
 import de.jamdevlab.bonanox.service.TimerService
 import kotlin.math.roundToInt
@@ -96,6 +97,7 @@ fun SettingsScreen(
     BackHandler(onBack = onBack)
     val context = LocalContext.current
     var showAddPreset by rememberSaveable { mutableStateOf(false) }
+    var showAddClockPreset by rememberSaveable { mutableStateOf(false) }
 
     Scaffold(
         containerColor = Color.Transparent,
@@ -144,6 +146,34 @@ fun SettingsScreen(
                         if (model.presets.size < Presets.MAX_COUNT) {
                             AssistChip(
                                 onClick = { showAddPreset = true },
+                                label = { Text(stringResource(R.string.add)) },
+                                leadingIcon = { Icon(Icons.Filled.Add, contentDescription = null, Modifier.size(18.dp)) },
+                                shape = CircleShape,
+                            )
+                        }
+                    }
+                }
+
+                Section(stringResource(R.string.mode_clock)) {
+                    Label(stringResource(R.string.setting_clock_presets), stringResource(R.string.setting_clock_presets_desc))
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        modifier = Modifier.padding(vertical = 8.dp),
+                    ) {
+                        model.clockPresets.forEach { minuteOfDay ->
+                            InputChip(
+                                selected = false,
+                                onClick = { model.removeClockPreset(minuteOfDay) },
+                                label = { Text(formatMinuteOfDay(minuteOfDay), style = TabularStyle) },
+                                trailingIcon = if (model.clockPresets.size > 1) {
+                                    { Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.remove), Modifier.size(18.dp)) }
+                                } else null,
+                                shape = CircleShape,
+                            )
+                        }
+                        if (model.clockPresets.size < ClockPresets.MAX_COUNT) {
+                            AssistChip(
+                                onClick = { showAddClockPreset = true },
                                 label = { Text(stringResource(R.string.add)) },
                                 leadingIcon = { Icon(Icons.Filled.Add, contentDescription = null, Modifier.size(18.dp)) },
                                 shape = CircleShape,
@@ -299,6 +329,18 @@ fun SettingsScreen(
                 }
             }
         }
+    }
+
+    if (showAddClockPreset) {
+        ClockTimePickerDialog(
+            title = stringResource(R.string.setting_clock_presets),
+            initialMinuteOfDay = 23 * 60,
+            onConfirm = {
+                model.addClockPreset(it)
+                showAddClockPreset = false
+            },
+            onDismiss = { showAddClockPreset = false },
+        )
     }
 
     if (showAddPreset) {

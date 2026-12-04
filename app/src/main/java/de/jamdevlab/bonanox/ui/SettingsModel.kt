@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.compose.runtime.mutableStateOf
 import de.jamdevlab.bonanox.AppSettings
 import de.jamdevlab.bonanox.Surfaces
+import de.jamdevlab.bonanox.core.ClockPresets
 import de.jamdevlab.bonanox.core.Presets
 import de.jamdevlab.bonanox.core.TimerButtons
 import kotlin.properties.ReadWriteProperty
@@ -22,6 +23,7 @@ class SettingsModel(private val s: AppSettings, context: Context) {
     var lastClockMinute by persisted(s.lastClockMinute) { s.lastClockMinute = it }
     var clockMode by persisted(s.clockMode) { s.clockMode = it }
     var presets by persisted(s.presets) { s.presets = it; Surfaces.refresh(app) }
+    var clockPresets by persisted(s.clockPresets) { s.clockPresets = it }
     var timerButtons by persisted(s.timerButtons) { s.timerButtons = it; Surfaces.refresh(app) }
 
     var fadeEnabled by persisted(s.fadeEnabled) { s.fadeEnabled = it }
@@ -44,6 +46,14 @@ class SettingsModel(private val s: AppSettings, context: Context) {
 
     fun removePreset(minutes: Int) {
         if (presets.size > 1) presets = presets - minutes
+    }
+
+    fun addClockPreset(minuteOfDay: Int) {
+        clockPresets = ClockPresets.normalize(clockPresets + minuteOfDay)
+    }
+
+    fun removeClockPreset(minuteOfDay: Int) {
+        if (clockPresets.size > 1) clockPresets = clockPresets - minuteOfDay
     }
 
     fun stepButton(index: Int, up: Boolean) {

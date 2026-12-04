@@ -41,7 +41,7 @@ import kotlin.math.cos
 import kotlin.math.roundToInt
 import kotlin.math.sin
 
-private val RingStroke = 20.dp
+internal val RingStroke = 20.dp
 
 /**
  * Circular dial to pick a duration. One full turn = 60 minutes; keep turning for more hours.
@@ -144,14 +144,17 @@ fun ProgressRing(progress: Float, modifier: Modifier = Modifier, content: @Compo
     }
 }
 
-private fun DrawScope.drawRing(radius: Float, stroke: Float, color: Color) {
+internal fun DrawScope.drawRing(radius: Float, stroke: Float, color: Color) {
     drawCircle(color, radius = radius, style = Stroke(stroke))
 }
 
-private fun DrawScope.drawProgressArc(radius: Float, stroke: Float, sweep: Float, start: Color, end: Color) {
+internal fun DrawScope.drawProgressArc(
+    radius: Float, stroke: Float, sweep: Float, start: Color, end: Color, startAngle: Float = 0f,
+) {
     if (sweep <= 0f) return
-    // The sweep gradient starts at 3 o'clock, so draw rotated by -90° to start at 12 o'clock.
-    rotate(-90f) {
+    // The sweep gradient starts at 3 o'clock, so draw rotated by -90° to start at 12 o'clock
+    // (plus [startAngle], measured clockwise from 12 o'clock).
+    rotate(-90f + startAngle) {
         drawArc(
             brush = Brush.sweepGradient(0f to start, (sweep / 360f).coerceAtLeast(0.01f) to end, center = center),
             startAngle = 0f, sweepAngle = sweep, useCenter = false,

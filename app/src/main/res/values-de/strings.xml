@@ -20,7 +20,7 @@
     <string name="minutes_only">%1$d min</string>
     <string name="start_timer">Timer starten</string>
     <string name="choose_time">Wiedergabe stoppen um</string>
-    <string name="tap_to_change">Tippen zum Ändern</string>
+    <string name="tap_to_change">Tippen für genaue Uhrzeit</string>
     <string name="ok">OK</string>
     <string name="cancel">Abbrechen</string>
     <string name="fading_hint">Wird leiser…</string>
@@ -101,4 +101,7 @@
         <item quantity="one">%d Minute</item>
         <item quantity="other">%d Minuten</item>
     </plurals>
+    <string name="dial_clock_label">Endzeit</string>
+    <string name="setting_clock_presets">Uhrzeit-Schnellwahl</string>
+    <string name="setting_clock_presets_desc">Erscheint unter dem Ziffernblatt. Antippen zum Entfernen.</string>
 </resources>
