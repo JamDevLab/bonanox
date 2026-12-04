@@ -16,6 +16,7 @@
     <string name="mode_duration">Duration</string>
     <string name="mode_clock">Clock time</string>
     <string name="minutes_short">min</string>
+    <string name="hours_short">h</string>
     <string name="until_clock">until %1$s</string>
     <string name="in_duration">in %1$s</string>
     <string name="hours_minutes">%1$d h %2$d min</string>
@@ -40,7 +41,7 @@
     <string name="lock_timeout">Screen timeout (recommended)</string>
     <string name="lock_timeout_desc">The screen turns off a few seconds later. Fingerprint and face unlock keep working.</string>
     <string name="lock_admin">Device admin</string>
-    <string name="lock_admin_desc">Android then requires your PIN to unlock.</string>
+    <string name="lock_admin_desc">Locks immediately, Android then requires your PIN to unlock. If active, it is also used as a fallback when a video app keeps the screen on.</string>
     <string name="setting_dynamic">Material You colors</string>
     <string name="setting_dynamic_desc">Use colors from your wallpaper.</string>
     <string name="remove_admin">Remove device admin</string>
@@ -69,7 +70,6 @@
     <string name="section_timer">Timer</string>
     <string name="setting_presets">Quick presets</string>
     <string name="setting_presets_desc">Shown below the dial, in the widget and as app shortcuts. Tap one to remove it.</string>
-    <string name="setting_dial_max">One turn of the dial</string>
     <string name="section_buttons">Buttons</string>
     <string name="setting_buttons">Timer buttons</string>
     <string name="setting_buttons_desc">Used in the notification, the widget and the running screen. Set a button to 0 to make it a stop button.</string>
@@ -87,4 +87,8 @@
     <string name="setting_window">Time window</string>
     <string name="setting_window_desc">How long before the end shaking and screen-on count.</string>
     <string name="section_look">Appearance</string>
+    <string name="section_language">Language</string>
+    <string name="language_system">System default</string>
+    <string name="language_english" translatable="false">English</string>
+    <string name="language_german" translatable="false">Deutsch</string>
 </resources>

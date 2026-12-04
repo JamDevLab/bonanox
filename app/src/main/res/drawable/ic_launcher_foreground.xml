@@ -1,10 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Crescent + star, mirror-symmetric about the 45° diagonal and centered in the 108dp canvas. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <!-- Crescent: big circle minus an offset circle (even-odd fill). -->
-    <path android:fillColor="#FFC9BFFF" 
-        android:pathData="M48.54,34.05 A22,22 0 1,0 71.33,61.39 A18,18 0 0,1 48.54,34.05 Z" />
-    <path android:fillColor="#FFFFE7A8"
-        android:pathData="M70,36 l1.6,3.6 3.6,1.6 -3.6,1.6 -1.6,3.6 -1.6,-3.6 -3.6,-1.6 3.6,-1.6z" />
+    <path android:fillColor="#FFC9BFFF" android:pathData="M49.74,30.20 A24,24 0 1,0 77.80,58.26 A20,20 0 0,1 49.74,30.20 Z" />
+    <path android:fillColor="#FFFFE7A8" android:pathData="M66.60,35.00 L68.16,39.84 L73.00,41.40 L68.16,42.96 L66.60,47.80 L65.04,42.96 L60.20,41.40 L65.04,39.84 Z" />
 </vector>

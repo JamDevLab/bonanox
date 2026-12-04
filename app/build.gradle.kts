@@ -32,6 +32,11 @@ android {
     buildFeatures {
         compose = true
     }
+
+    // Lets Android 13+ offer a per-app language choice (English / German) in system settings.
+    androidResources {
+        generateLocaleConfig = true
+    }
 }
 
 kotlin {

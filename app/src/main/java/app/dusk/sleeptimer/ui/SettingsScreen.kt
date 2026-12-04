@@ -128,14 +128,6 @@ fun SettingsScreen(
                             )
                         }
                     }
-                    StepperRow(
-                        title = stringResource(R.string.setting_dial_max),
-                        value = stringResource(R.string.minutes_only, model.dialMaxMin),
-                        onMinus = { model.dialMaxMin = (model.dialMaxMin - 30).coerceAtLeast(60) },
-                        onPlus = { model.dialMaxMin = (model.dialMaxMin + 30).coerceAtMost(240) },
-                        minusEnabled = model.dialMaxMin > 60,
-                        plusEnabled = model.dialMaxMin < 240,
-                    )
                 }
 
                 Section(stringResource(R.string.section_buttons)) {
@@ -164,8 +156,8 @@ fun SettingsScreen(
                             Slider(
                                 value = model.fadeSeconds.toFloat(),
                                 onValueChange = { model.fadeSeconds = (it / 15f).roundToInt() * 15 },
-                                valueRange = 15f..300f,
-                                steps = 18,
+                                valueRange = 15f..120f,
+                                steps = 6,
                             )
                         }
                     }
@@ -221,6 +213,19 @@ fun SettingsScreen(
                     Section(stringResource(R.string.section_look)) {
                         SwitchRow(stringResource(R.string.setting_dynamic), stringResource(R.string.setting_dynamic_desc), model.dynamicColor) {
                             model.dynamicColor = it
+                        }
+                    }
+                }
+
+                if (Build.VERSION.SDK_INT >= 33) {
+                    Section(stringResource(R.string.section_language)) {
+                        // Changing the language recreates the activity automatically.
+                        var current by rememberSaveable { mutableStateOf(AppLanguage.current(context)) }
+                        AppLanguage.entries.forEach { lang ->
+                            RadioRow(stringResource(lang.label), null, current == lang) {
+                                current = lang
+                                AppLanguage.apply(context, lang)
+                            }
                         }
                     }
                 }
@@ -356,7 +361,7 @@ private fun SwitchRow(title: String, description: String, checked: Boolean, onCh
 }
 
 @Composable
-private fun RadioRow(title: String, description: String, selected: Boolean, onSelect: () -> Unit) {
+private fun RadioRow(title: String, description: String?, selected: Boolean, onSelect: () -> Unit) {
     Row(
         Modifier
             .fillMaxWidth()
@@ -367,7 +372,9 @@ private fun RadioRow(title: String, description: String, selected: Boolean, onSe
         RadioButton(selected = selected, onClick = null)
         Column(Modifier.padding(start = 12.dp)) {
             Text(title, style = MaterialTheme.typography.bodyLarge)
-            Text(description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (description != null) {
+                Text(description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
         }
     }
 }

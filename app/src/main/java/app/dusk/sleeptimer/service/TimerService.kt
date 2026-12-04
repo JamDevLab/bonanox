@@ -197,14 +197,23 @@ class TimerService : Service() {
                 if (!ScreenLocker.shortenTimeout(this)) return
                 acquireWakeLock(LOCK_WAIT_MS + 10_000)
                 // Wait until the screen has gone dark, then put the user's timeout back.
-                // If someone keeps using the phone, give up after LOCK_WAIT_MS.
-                withTimeoutOrNull(LOCK_WAIT_MS) {
-                    while (ScreenLocker.isScreenOn(this@TimerService)) delay(500)
-                }
+                var off = waitForScreenOff(ADMIN_FALLBACK_MS)
+                // Video apps (e.g. Jellyfin, YouTube) may keep the screen on even after pausing.
+                // If device admin is enabled anyway, use it as a fallback.
+                if (!off && ScreenLocker.lockNowWithAdmin(this)) off = true
+                // Otherwise someone is probably still using the phone: give up after LOCK_WAIT_MS.
+                if (!off) waitForScreenOff(LOCK_WAIT_MS - ADMIN_FALLBACK_MS)
                 ScreenLocker.restoreTimeout(this)
             }
         }
     }
+
+    /** Returns true once the screen is off, false if it is still on after [timeoutMs]. */
+    private suspend fun waitForScreenOff(timeoutMs: Long): Boolean =
+        withTimeoutOrNull(timeoutMs) {
+            while (ScreenLocker.isScreenOn(this@TimerService)) delay(500)
+            true
+        } ?: false
 
     /** Undo an ongoing fade (used when the timer is adjusted or cancelled). */
     private fun resetFade() {
@@ -290,6 +299,7 @@ class TimerService : Service() {
         private const val NOTIFICATION_ID = 1
         const val MINUTE = 60_000L
         private const val LOCK_WAIT_MS = 120_000L
+        private const val ADMIN_FALLBACK_MS = 45_000L
 
         /** Request-code ranges, so PendingIntents from different places don't overwrite each other. */
         const val REQ_NOTIFICATION = 100

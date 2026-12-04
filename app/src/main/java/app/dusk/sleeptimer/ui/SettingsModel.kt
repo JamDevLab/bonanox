@@ -20,7 +20,6 @@ class SettingsModel(private val s: AppSettings, context: Context) {
 
     var lastDurationMin by persisted(s.lastDurationMin) { s.lastDurationMin = it; Surfaces.refresh(app) }
     var presets by persisted(s.presets) { s.presets = it; Surfaces.refresh(app) }
-    var dialMaxMin by persisted(s.dialMaxMin) { s.dialMaxMin = it }
     var timerButtons by persisted(s.timerButtons) { s.timerButtons = it; Surfaces.refresh(app) }
 
     var fadeEnabled by persisted(s.fadeEnabled) { s.fadeEnabled = it }

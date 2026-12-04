@@ -31,8 +31,8 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.dp
+import app.dusk.sleeptimer.core.DialMath
 import kotlin.math.PI
-import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.roundToInt
 import kotlin.math.sin
@@ -40,17 +40,18 @@ import kotlin.math.sin
 private val RingStroke = 20.dp
 
 /**
- * Circular dial to pick a duration by dragging around the ring (one full turn = [maxMinutes]).
+ * Circular dial to pick a duration. One full turn = 60 minutes; keep turning for more hours.
  *
  * Compose note: the Canvas only draws; touch handling sits in `pointerInput`. Because that block is
  * started once, it reads the latest value through `rememberUpdatedState` instead of a stale copy.
+ * Dragging is relative (see [DialMath]): the finger can start anywhere on the dial and each movement
+ * adds its angle difference, which is what makes several turns possible.
  */
 @Composable
 fun DurationDial(
     minutes: Int,
     onMinutesChange: (Int) -> Unit,
     modifier: Modifier = Modifier,
-    maxMinutes: Int = 120,
     content: @Composable BoxScope.() -> Unit,
 ) {
     val haptics = LocalHapticFeedback.current
@@ -61,27 +62,27 @@ fun DurationDial(
     Box(
         modifier = modifier
             .aspectRatio(1f)
-            .pointerInput(maxMinutes) {
-                fun update(pos: Offset) {
-                    val dx = pos.x - size.width / 2f
-                    val dy = pos.y - size.height / 2f
-                    // 0° at 12 o'clock, growing clockwise.
-                    val deg = (Math.toDegrees(atan2(dx, -dy).toDouble()) + 360) % 360
-                    var m = (deg / 360 * maxMinutes).roundToInt()
-                    // Don't jump from the end of the ring to the start (or back) when crossing 12 o'clock.
-                    if (current > maxMinutes * 3 / 4 && m < maxMinutes / 4) m = maxMinutes
-                    if (current < maxMinutes / 4 && m > maxMinutes * 3 / 4) m = 1
-                    m = m.coerceIn(1, maxMinutes)
-                    if (m != current) {
-                        if (m % 5 == 0) haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        onChange(m)
-                    }
-                }
+            .pointerInput(Unit) {
                 awaitEachGesture {
                     val down = awaitFirstDown()
-                    update(down.position)
+                    val c = Offset(size.width / 2f, size.height / 2f)
+                    // Angles very close to the center jump around wildly, so ignore those samples.
+                    val deadZone = size.width * 0.12f
+                    var lastAngle = DialMath.angleOf(down.position.x - c.x, down.position.y - c.y)
+                    var exact = current.toFloat()
                     drag(down.id) { change ->
-                        update(change.position)
+                        val d = change.position - c
+                        if (d.getDistance() > deadZone) {
+                            val angle = DialMath.angleOf(d.x, d.y)
+                            exact = DialMath.applyDelta(exact, DialMath.wrapDelta(lastAngle, angle))
+                            lastAngle = angle
+                            val m = exact.roundToInt()
+                            if (m != current) {
+                                // A little tick every 5 minutes, like a physical dial.
+                                if (m / 5 != current / 5) haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                onChange(m)
+                            }
+                        }
                         change.consume()
                     }
                 }
@@ -91,9 +92,12 @@ fun DurationDial(
         Canvas(Modifier.fillMaxSize()) {
             val stroke = RingStroke.toPx()
             val radius = size.minDimension / 2 - stroke
-            drawTicks(radius - stroke * 1.1f, maxMinutes, colors.outline)
+            drawTicks(radius - stroke * 1.1f, DialMath.MINUTES_PER_TURN, colors.outline)
+            val (laps, part) = DialMath.laps(minutes)
+            // Completed hours: the whole ring glows softly, once more per extra hour.
             drawRing(radius, stroke, colors.surfaceContainerHighest)
-            val sweep = (minutes.toFloat() / maxMinutes).coerceAtMost(1f) * 360f
+            repeat(laps.coerceAtMost(3)) { drawRing(radius, stroke, colors.primary.copy(alpha = 0.22f)) }
+            val sweep = part.toFloat() / DialMath.MINUTES_PER_TURN * 360f
             drawProgressArc(radius, stroke, sweep, colors.tertiary, colors.primary)
             // Knob
             val angle = Math.toRadians(sweep - 90.0)

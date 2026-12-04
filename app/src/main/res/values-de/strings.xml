@@ -13,6 +13,7 @@
     <string name="mode_duration">Dauer</string>
     <string name="mode_clock">Uhrzeit</string>
     <string name="minutes_short">min</string>
+    <string name="hours_short">h</string>
     <string name="until_clock">bis %1$s</string>
     <string name="in_duration">in %1$s</string>
     <string name="hours_minutes">%1$d h %2$d min</string>
@@ -36,7 +37,7 @@
     <string name="lock_timeout">Bildschirm-Timeout (empfohlen)</string>
     <string name="lock_timeout_desc">Der Bildschirm geht wenige Sekunden später aus. Fingerabdruck und Gesichtsentsperrung funktionieren weiter.</string>
     <string name="lock_admin">Geräteadministrator</string>
-    <string name="lock_admin_desc">Android verlangt danach die PIN zum Entsperren.</string>
+    <string name="lock_admin_desc">Sperrt sofort, Android verlangt danach die PIN. Wenn aktiviert, springt er auch ein, falls eine Video-App den Bildschirm wach hält.</string>
     <string name="setting_dynamic">Material-You-Farben</string>
     <string name="setting_dynamic_desc">Farben aus deinem Hintergrundbild verwenden.</string>
     <string name="remove_admin">Geräteadministrator entfernen</string>
@@ -64,7 +65,6 @@
     <string name="section_timer">Timer</string>
     <string name="setting_presets">Schnellwahl</string>
     <string name="setting_presets_desc">Erscheint unter dem Regler, im Widget und als App-Shortcut. Antippen zum Entfernen.</string>
-    <string name="setting_dial_max">Eine Umdrehung des Reglers</string>
     <string name="section_buttons">Tasten</string>
     <string name="setting_buttons">Timer-Tasten</string>
     <string name="setting_buttons_desc">Für Benachrichtigung, Widget und die Timer-Ansicht. Auf 0 gestellt wird die Taste zur Stopp-Taste.</string>
@@ -82,4 +82,6 @@
     <string name="setting_window">Zeitfenster</string>
     <string name="setting_window_desc">Wie lange vor dem Ende Schütteln und Bildschirm-an zählen.</string>
     <string name="section_look">Darstellung</string>
+    <string name="section_language">Sprache</string>
+    <string name="language_system">Systemsprache</string>
 </resources>

@@ -57,6 +57,13 @@ class TimeCalcTest {
     }
 
     @Test
+    fun formatHoursMinutes() {
+        assertEquals("1:25", TimeCalc.formatHoursMinutes(85))
+        assertEquals("2:00", TimeCalc.formatHoursMinutes(120))
+        assertEquals("0:45", TimeCalc.formatHoursMinutes(45))
+    }
+
+    @Test
     fun formatClock() {
         assertEquals("07:05", TimeCalc.formatClock(at(2026, 6, 1, 7, 5), berlin))
     }

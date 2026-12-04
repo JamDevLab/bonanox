@@ -23,11 +23,6 @@ class AppSettings(context: Context) {
         get() = Presets.parse(prefs.getString(KEY_PRESETS, null))
         set(value) = prefs.edit { putString(KEY_PRESETS, Presets.format(value)) }
 
-    /** One full turn of the dial, in minutes. */
-    var dialMaxMin: Int
-        get() = prefs.getInt(KEY_DIAL_MAX, 120)
-        set(value) = prefs.edit { putInt(KEY_DIAL_MAX, value) }
-
     /** Buttons in notification, widget and running screen (minutes, 0 = stop). */
     var timerButtons: List<Int>
         get() = TimerButtons.parse(prefs.getString(KEY_BUTTONS, null))
@@ -39,7 +34,7 @@ class AppSettings(context: Context) {
         set(value) = prefs.edit { putBoolean(KEY_FADE, value) }
 
     var fadeSeconds: Int
-        get() = prefs.getInt(KEY_FADE_SECONDS, 60)
+        get() = prefs.getInt(KEY_FADE_SECONDS, 60).coerceIn(MIN_FADE_S, MAX_FADE_S)
         set(value) = prefs.edit { putInt(KEY_FADE_SECONDS, value) }
 
     var restoreVolume: Boolean
@@ -84,20 +79,22 @@ class AppSettings(context: Context) {
     /** The attentive window only matters if at least one of its features is on. */
     val attentiveMs: Long get() = if (shakeEnabled || awakeEnabled) attentiveMin * 60_000L else 0L
 
-    private companion object {
-        const val KEY_DURATION = "last_duration_min"
-        const val KEY_PRESETS = "presets"
-        const val KEY_DIAL_MAX = "dial_max_min"
-        const val KEY_BUTTONS = "timer_buttons"
-        const val KEY_FADE = "fade_enabled"
-        const val KEY_FADE_SECONDS = "fade_seconds"
-        const val KEY_RESTORE_VOLUME = "restore_volume"
-        const val KEY_LOCK = "lock_enabled"
-        const val KEY_LOCK_METHOD = "lock_method"
-        const val KEY_SHAKE = "shake_enabled"
-        const val KEY_AWAKE = "awake_enabled"
-        const val KEY_QUICK_EXTEND = "quick_extend_min"
-        const val KEY_ATTENTIVE = "attentive_min"
-        const val KEY_DYNAMIC_COLOR = "dynamic_color"
+    companion object {
+        const val MIN_FADE_S = 15
+        const val MAX_FADE_S = 120
+
+        private const val KEY_DURATION = "last_duration_min"
+        private const val KEY_PRESETS = "presets"
+        private const val KEY_BUTTONS = "timer_buttons"
+        private const val KEY_FADE = "fade_enabled"
+        private const val KEY_FADE_SECONDS = "fade_seconds"
+        private const val KEY_RESTORE_VOLUME = "restore_volume"
+        private const val KEY_LOCK = "lock_enabled"
+        private const val KEY_LOCK_METHOD = "lock_method"
+        private const val KEY_SHAKE = "shake_enabled"
+        private const val KEY_AWAKE = "awake_enabled"
+        private const val KEY_QUICK_EXTEND = "quick_extend_min"
+        private const val KEY_ATTENTIVE = "attentive_min"
+        private const val KEY_DYNAMIC_COLOR = "dynamic_color"
     }
 }

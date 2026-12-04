@@ -26,7 +26,7 @@ object TimerButtons {
     const val STOP = 0
     const val MAX_COUNT = 3
     const val LIMIT_MINUTES = 120
-    val DEFAULT = listOf(-10, 10, STOP)
+    val DEFAULT = listOf(10, -10, STOP)
 
     fun normalize(values: List<Int>): List<Int> =
         values.filter { it in -LIMIT_MINUTES..LIMIT_MINUTES }.take(MAX_COUNT).ifEmpty { DEFAULT }

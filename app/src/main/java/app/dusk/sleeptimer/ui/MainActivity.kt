@@ -83,6 +83,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.dusk.sleeptimer.AppSettings
 import app.dusk.sleeptimer.R
+import app.dusk.sleeptimer.core.DialMath
 import app.dusk.sleeptimer.core.TimeCalc
 import app.dusk.sleeptimer.core.TimerButtons
 import app.dusk.sleeptimer.core.TimerState
@@ -258,7 +259,7 @@ private fun HomeScreen(model: SettingsModel) {
 private fun SetupPanel(model: SettingsModel, now: Long, onStart: (Long) -> Unit) {
     val zone = ZoneId.systemDefault()
     var mode by rememberSaveable { mutableStateOf(Mode.DURATION) }
-    var minutes by rememberSaveable { mutableIntStateOf(model.lastDurationMin.coerceIn(1, 24 * 60)) }
+    var minutes by rememberSaveable { mutableIntStateOf(model.lastDurationMin.coerceIn(1, DialMath.MAX_MINUTES)) }
     // Clock mode default: 30 minutes from now, rounded up to the next 5 minutes. Stored as minute of day.
     var clockMinuteOfDay by rememberSaveable {
         val t = LocalTime.now().plusMinutes(30)
@@ -281,10 +282,15 @@ private fun SetupPanel(model: SettingsModel, now: Long, onStart: (Long) -> Unit)
 
         val dialModifier = Modifier.fillMaxWidth(0.88f)
         if (mode == Mode.DURATION) {
-            DurationDial(minutes = minutes, onMinutesChange = { minutes = it }, modifier = dialModifier, maxMinutes = model.dialMaxMin) {
+            DurationDial(minutes = minutes, onMinutesChange = { minutes = it }, modifier = dialModifier) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("$minutes", style = MaterialTheme.typography.displayLarge)
-                    Text(stringResource(R.string.minutes_short), style = MaterialTheme.typography.titleMedium,
+                    // Below an hour "45 min", above "1:25 h".
+                    Text(
+                        if (minutes < 60) "$minutes" else TimeCalc.formatHoursMinutes(minutes),
+                        style = MaterialTheme.typography.displayLarge,
+                    )
+                    Text(stringResource(if (minutes < 60) R.string.minutes_short else R.string.hours_short),
+                        style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Spacer(Modifier.height(8.dp))
                     Text(
