@@ -49,6 +49,13 @@ import de.jamdevlab.bonanox.core.DialMath
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.Animatable
 
 /** "23:05" for a minute of the day. */
 fun formatMinuteOfDay(minuteOfDay: Int): String = "%02d:%02d".format(minuteOfDay / 60, minuteOfDay % 60)
@@ -76,6 +83,14 @@ fun ClockDial(
     val textMeasurer = rememberTextMeasurer()
     val numberStyle = MaterialTheme.typography.labelMedium.copy(color = colors.onSurfaceVariant)
     val label = stringResource(R.string.dial_clock_label)
+    // Animate the distance from now instead of the time itself, so 23:30 -> 00:30 turns forward
+    // across midnight. Dragging snaps, presets glide (see DurationDial).
+    val distance = ClockMath.faceDistance(nowMinuteOfDay, minuteOfDay).toFloat()
+    var dragging by remember { mutableStateOf(false) }
+    val shown = remember { Animatable(distance) }
+    LaunchedEffect(distance) {
+        if (dragging) shown.snapTo(distance) else shown.animateTo(distance, DialSpring)
+    }
 
     Box(
         modifier = modifier
@@ -103,12 +118,14 @@ fun ClockDial(
                             change(m)
                         }
                     }
+                    dragging = true
                     pointAt(down.position)
                     down.consume()
                     drag(down.id) { ev ->
                         pointAt(ev.position)
                         ev.consume()
                     }
+                    dragging = false
                 }
             },
         contentAlignment = Alignment.Center,
@@ -143,7 +160,7 @@ fun ClockDial(
             drawRing(radius, stroke, colors.surfaceContainerHighest)
             val startAngle = ClockMath.angleOf(nowMinuteOfDay)
             // 720 minutes on the face = 360°, so half a degree per minute.
-            val sweep = ClockMath.faceDistance(nowMinuteOfDay, minuteOfDay) / 2f
+            val sweep = shown.value / 2f
             drawProgressArc(radius, stroke, sweep, colors.primary, colors.primary, startAngle)
 
             // "Now" marker at the start of the arc.
@@ -154,7 +171,7 @@ fun ClockDial(
             drawCircle(colors.onPrimary, radius = stroke * 0.22f, center = onRing(startAngle))
 
             // Knob at the end time.
-            val knob = onRing(ClockMath.angleOf(minuteOfDay))
+            val knob = onRing(startAngle + sweep)
             drawCircle(colors.primary.copy(alpha = 0.25f), radius = stroke * 1.15f, center = knob)
             drawCircle(colors.onPrimaryContainer, radius = stroke * 0.7f, center = knob)
         }

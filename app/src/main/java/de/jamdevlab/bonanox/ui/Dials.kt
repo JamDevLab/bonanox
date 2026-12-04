@@ -40,6 +40,13 @@ import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.roundToInt
 import kotlin.math.sin
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.Animatable
 
 internal val RingStroke = 20.dp
 
@@ -64,6 +71,13 @@ fun DurationDial(
     val colors = MaterialTheme.colorScheme
     val label = stringResource(R.string.dial_label)
     val state = pluralStringResource(R.plurals.dial_minutes, minutes, minutes)
+    // The ring follows the finger directly, but glides to a new value set from outside (presets).
+    var dragging by remember { mutableStateOf(false) }
+    val shown = remember { Animatable(minutes.toFloat()) }
+    LaunchedEffect(minutes) {
+        if (dragging) shown.snapTo(minutes.toFloat())
+        else shown.animateTo(minutes.toFloat(), DialSpring)
+    }
     Box(
         modifier = modifier
             .aspectRatio(1f)
@@ -89,6 +103,7 @@ fun DurationDial(
                     val deadZone = size.width * 0.12f
                     var lastAngle = DialMath.angleOf(down.position.x - c.x, down.position.y - c.y)
                     var exact = current.toFloat()
+                    dragging = true
                     drag(down.id) { change ->
                         val d = change.position - c
                         if (d.getDistance() > deadZone) {
@@ -104,6 +119,7 @@ fun DurationDial(
                         }
                         change.consume()
                     }
+                    dragging = false
                 }
             },
         contentAlignment = Alignment.Center,
@@ -112,11 +128,14 @@ fun DurationDial(
             val stroke = RingStroke.toPx()
             val radius = size.minDimension / 2 - stroke
             drawTicks(radius - stroke * 1.1f, DialMath.MINUTES_PER_TURN, colors.outline)
-            val (laps, part) = DialMath.laps(minutes)
+            // Float version of DialMath.laps, so the arc moves smoothly during the animation.
+            val value = shown.value.coerceAtLeast(0f)
+            val laps = (value / DialMath.MINUTES_PER_TURN).toInt()
+            val part = value - laps * DialMath.MINUTES_PER_TURN
             // Completed hours: the whole ring glows softly, once more per extra hour.
             drawRing(radius, stroke, colors.surfaceContainerHighest)
             repeat(laps.coerceAtMost(3)) { drawRing(radius, stroke, colors.primary.copy(alpha = 0.22f)) }
-            val sweep = part.toFloat() / DialMath.MINUTES_PER_TURN * 360f
+            val sweep = part / DialMath.MINUTES_PER_TURN * 360f
             drawProgressArc(radius, stroke, sweep, colors.primary, colors.primary)
             // Knob
             val angle = Math.toRadians(sweep - 90.0)
@@ -127,6 +146,9 @@ fun DurationDial(
         content()
     }
 }
+
+/** Slightly bouncy, like a real dial settling; used when a preset moves the knob. */
+internal val DialSpring = spring<Float>(dampingRatio = 0.8f, stiffness = Spring.StiffnessMediumLow)
 
 /** Ring showing how much of the running timer is left. */
 @Composable
