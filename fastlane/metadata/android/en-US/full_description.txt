@@ -13,4 +13,4 @@
 <li>English and German</li>
 </ul>
 
-<p><b>Privacy:</b> no internet permission, no tracking, no ads. Free software under the AGPL-3.0.</p>
+<p>Free software under the AGPL-3.0.</p>

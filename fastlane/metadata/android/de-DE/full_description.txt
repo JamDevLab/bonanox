@@ -13,4 +13,4 @@
 <li>Deutsch und Englisch</li>
 </ul>
 
-<p><b>Datenschutz:</b> keine Internet-Berechtigung, kein Tracking, keine Werbung. Freie Software unter der AGPL-3.0.</p>
+<p>Freie Software unter der AGPL-3.0.</p>
