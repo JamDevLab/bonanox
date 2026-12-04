@@ -56,9 +56,9 @@ h1{font-size:84px;margin-top:36px}
   <img class="icon" src="${icon}">
   <h1>Bona Nox</h1>
   <div class="tag">Sleep timer for Android</div>
-  <div class="sub">Fades out and pauses Jellyfin, YouTube &amp; co.,<br>then turns the screen off &ndash; fingerprint unlock keeps working.</div>
+  <div class="sub">Fades out and pauses your media,<br>then turns the screen off.</div>
 </div>
-<div class="foot"><b>Open source</b> &middot; AGPL-3.0 &middot; no tracking &middot; no internet permission</div>
+<div class="foot"><b>Open source</b> &middot; AGPL-3.0 &middot; English &amp; German</div>
 ${phone(2, 'p1')}${phone(4, 'p3')}${phone(1, 'p2')}
 </body></html>`;
 
