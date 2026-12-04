@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="channel_timer">Schlaftimer</string>
+    <string name="notif_running">Schlaftimer läuft</string>
+    <string name="notif_fading">Wird leiser…</string>
+    <string name="ends_at">Endet um %1$s</string>
+    <string name="plus_minutes">+%1$d min</string>
+    <string name="stop">Stopp</string>
+
+    <string name="accessibility_label">Dusk – Bildschirm sperren</string>
+    <string name="accessibility_description">Erlaubt Dusk, den Bildschirm am Ende des Schlaftimers zu sperren – wie ein Druck auf die Power-Taste. Entsperren per Fingerabdruck oder Gesicht funktioniert weiter. Dusk liest und verändert keine Bildschirminhalte.</string>
+    <string name="admin_explanation">Dusk nutzt das nur, um den Bildschirm am Ende des Schlaftimers zu sperren. Hinweis: Nach dieser Art der Sperre verlangt Android die PIN statt des Fingerabdrucks.</string>
+
+    <string name="mode_duration">Dauer</string>
+    <string name="mode_clock">Uhrzeit</string>
+    <string name="minutes_short">min</string>
+    <string name="until_clock">bis %1$s</string>
+    <string name="in_duration">in %1$s</string>
+    <string name="hours_minutes">%1$d h %2$d min</string>
+    <string name="minutes_only">%1$d min</string>
+    <string name="start_timer">Timer starten</string>
+    <string name="choose_time">Wiedergabe stoppen um</string>
+    <string name="tap_to_change">Tippen zum Ändern</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="fading_hint">Wird leiser…</string>
+    <string name="summary_fade">%1$d s ausblenden</string>
+    <string name="summary_pause">Medien pausieren</string>
+    <string name="summary_lock">Bildschirm sperren</string>
+
+    <string name="settings">Einstellungen</string>
+    <string name="setting_fade">Lautstärke ausblenden</string>
+    <string name="setting_fade_desc">Die Musik wird zum Ende hin langsam leiser.</string>
+    <string name="setting_fade_duration">Dauer des Ausblendens: %1$d s</string>
+    <string name="setting_lock">Bildschirm sperren</string>
+    <string name="setting_lock_desc">Sperrt das Handy, nachdem die Wiedergabe pausiert wurde.</string>
+    <string name="lock_accessibility">Bedienungshilfe (empfohlen)</string>
+    <string name="lock_accessibility_desc">Fingerabdruck und Gesichtsentsperrung funktionieren weiter.</string>
+    <string name="lock_admin">Geräteadministrator</string>
+    <string name="lock_admin_desc">Android verlangt danach die PIN zum Entsperren.</string>
+    <string name="setting_dynamic">Material-You-Farben</string>
+    <string name="setting_dynamic_desc">Farben aus deinem Hintergrundbild verwenden.</string>
+    <string name="remove_admin">Geräteadministrator entfernen</string>
+    <string name="remove_admin_desc">Nötig, bevor du Dusk deinstallierst.</string>
+
+    <string name="setup_notif_title">Benachrichtigungen erlauben</string>
+    <string name="setup_notif_desc">Zeigt den Countdown mit den Tasten +5 min und Stopp.</string>
+    <string name="setup_exact_title">Pünktlich auslösen</string>
+    <string name="setup_exact_desc">Erlaube „Wecker &amp; Erinnerungen“, sonst kann Android den Timer um einige Minuten verzögern.</string>
+    <string name="setup_a11y_title">Bildschirmsperre einrichten</string>
+    <string name="setup_a11y_desc">Aktiviere „Dusk – Bildschirm sperren“ unter Bedienungshilfen → Installierte Apps. Ist der Schalter ausgegraut, öffne zuerst App-Info → ⋮ → „Eingeschränkte Einstellungen zulassen“.</string>
+    <string name="setup_admin_title">Bildschirmsperre einrichten</string>
+    <string name="setup_admin_desc">Aktiviere Dusk als Geräteadministrator, damit es den Bildschirm sperren kann.</string>
+    <string name="allow">Erlauben</string>
+    <string name="open_settings">Einstellungen öffnen</string>
+    <string name="app_info">App-Info</string>
+</resources>

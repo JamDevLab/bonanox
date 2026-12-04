@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Dusk</string>
+
+    <!-- Notification -->
+    <string name="channel_timer">Sleep timer</string>
+    <string name="notif_running">Sleep timer running</string>
+    <string name="notif_fading">Fading out…</string>
+    <string name="ends_at">Ends at %1$s</string>
+    <string name="plus_minutes">+%1$d min</string>
+    <string name="stop">Stop</string>
+
+    <!-- Lock -->
+    <string name="accessibility_label">Dusk – lock screen</string>
+    <string name="accessibility_description">Lets Dusk lock the screen when the sleep timer ends, just like pressing the power button. Fingerprint and face unlock keep working. Dusk does not read or change any screen content.</string>
+    <string name="admin_explanation">Dusk uses this only to lock the screen when the sleep timer ends. Note: after this kind of lock, Android asks for your PIN instead of your fingerprint.</string>
+
+    <!-- Home -->
+    <string name="mode_duration">Duration</string>
+    <string name="mode_clock">Clock time</string>
+    <string name="minutes_short">min</string>
+    <string name="until_clock">until %1$s</string>
+    <string name="in_duration">in %1$s</string>
+    <string name="hours_minutes">%1$d h %2$d min</string>
+    <string name="minutes_only">%1$d min</string>
+    <string name="start_timer">Start timer</string>
+    <string name="choose_time">Stop playback at</string>
+    <string name="tap_to_change">Tap to change</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="fading_hint">Getting quieter…</string>
+    <string name="summary_fade">Fade out %1$d s</string>
+    <string name="summary_pause">Pause media</string>
+    <string name="summary_lock">Lock screen</string>
+
+    <!-- Settings -->
+    <string name="settings">Settings</string>
+    <string name="setting_fade">Fade out volume</string>
+    <string name="setting_fade_desc">Music gets quieter towards the end.</string>
+    <string name="setting_fade_duration">Fade duration: %1$d s</string>
+    <string name="setting_lock">Lock screen</string>
+    <string name="setting_lock_desc">Lock the phone after pausing playback.</string>
+    <string name="lock_accessibility">Accessibility service (recommended)</string>
+    <string name="lock_accessibility_desc">Fingerprint and face unlock keep working.</string>
+    <string name="lock_admin">Device admin</string>
+    <string name="lock_admin_desc">Android then requires your PIN to unlock.</string>
+    <string name="setting_dynamic">Material You colors</string>
+    <string name="setting_dynamic_desc">Use colors from your wallpaper.</string>
+    <string name="remove_admin">Remove device admin</string>
+    <string name="remove_admin_desc">Required before uninstalling Dusk.</string>
+
+    <!-- Setup -->
+    <string name="setup_notif_title">Allow notifications</string>
+    <string name="setup_notif_desc">Shows the countdown with +5 min and Stop buttons.</string>
+    <string name="setup_exact_title">Fire on time</string>
+    <string name="setup_exact_desc">Allow “Alarms &amp; reminders”, otherwise Android may delay the timer by a few minutes.</string>
+    <string name="setup_a11y_title">Set up screen lock</string>
+    <string name="setup_a11y_desc">Turn on “Dusk – lock screen” under Accessibility → Installed apps. If the switch is greyed out, open App info → ⋮ → “Allow restricted settings” first.</string>
+    <string name="setup_admin_title">Set up screen lock</string>
+    <string name="setup_admin_desc">Activate Dusk as device admin so it can lock the screen.</string>
+    <string name="allow">Allow</string>
+    <string name="open_settings">Open settings</string>
+    <string name="app_info">App info</string>
+</resources>
