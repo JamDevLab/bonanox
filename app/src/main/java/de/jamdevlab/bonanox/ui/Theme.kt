@@ -1,5 +1,6 @@
 package de.jamdevlab.bonanox.ui
 
+import android.content.Context
 import android.os.Build
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
@@ -67,9 +68,12 @@ enum class DesignStyle(private val scheme: ColorScheme?) {
 
     val isAvailable: Boolean get() = scheme != null || Build.VERSION.SDK_INT >= 31
 
-    @Composable
-    fun colorScheme(): ColorScheme =
-        scheme ?: if (Build.VERSION.SDK_INT >= 31) dynamicDarkColorScheme(LocalContext.current) else NIGHT.scheme!!
+    /**
+     * Plain function on purpose: a composable call inside only one branch changes Compose's internal
+     * structure when the branch flips, which used to reset UI state (settings closed on Material You).
+     */
+    fun colorScheme(context: Context): ColorScheme =
+        scheme ?: if (Build.VERSION.SDK_INT >= 31) dynamicDarkColorScheme(context) else NIGHT.scheme!!
 
     companion object {
         val default = NIGHT
@@ -137,5 +141,6 @@ val TabularStyle = TextStyle(fontFeatureSettings = "tnum")
 
 @Composable
 fun BonaNoxTheme(style: DesignStyle = DesignStyle.default, content: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = style.colorScheme(), typography = BonaNoxTypography, content = content)
+    val context = LocalContext.current
+    MaterialTheme(colorScheme = style.colorScheme(context), typography = BonaNoxTypography, content = content)
 }
