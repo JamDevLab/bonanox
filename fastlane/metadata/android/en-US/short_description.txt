@@ -1,0 +1,1 @@
+Sleep timer: fades out and pauses your media, then turns the screen off.

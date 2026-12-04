@@ -1,0 +1,1 @@
+Schlaftimer: blendet Medien aus, pausiert sie und schaltet den Bildschirm ab.

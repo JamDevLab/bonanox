@@ -30,6 +30,7 @@ All notable changes to Bona Nox are documented here. The format follows [Keep a 
 - **App**
   - Material 3 dark design with color styles: Night, Black (AMOLED), Amber, Mono, Material You
   - Remembers the last duration, clock time and mode
+  - TalkBack support for the dial (swipe up/down changes it in 5-minute steps)
   - English and German with in-app language choice
   - Setup cards, including battery optimization
   - About section with version, license and source link

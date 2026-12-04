@@ -1,0 +1,16 @@
+<p><b>Bona Nox</b> (lateinisch für „gute Nacht“) ist ein Schlaftimer zum Einschlafen mit Jellyfin, YouTube, Podcasts oder Musik. Ist die Zeit um, blendet die App die Lautstärke sanft aus, pausiert die Wiedergabe und schaltet den Bildschirm ab.</p>
+
+<p><b>Funktionen</b></p>
+<ul>
+<li>Dauer am Drehregler einstellen (eine Umdrehung = 60 Minuten, mehrere Umdrehungen möglich) oder eine Uhrzeit wählen</li>
+<li>Eigene Schnellwahl-Zeiten</li>
+<li>Lautstärke ausblenden (15 bis 120 Sekunden), danach wird die Lautstärke wiederhergestellt</li>
+<li>Schaltet den Bildschirm ohne Bedienungshilfen-Dienst ab, Entsperren per Fingerabdruck funktioniert weiter. Geräteadministrator als Option.</li>
+<li>Noch wach? Kurz vor Ende Handy schütteln oder Bildschirm einschalten verlängert den Timer</li>
+<li>Benachrichtigung mit einstellbaren Tasten (Standard +10 / −10 / Stopp)</li>
+<li>Schnelleinstellungs-Kachel, Homescreen-Widget und App-Shortcuts</li>
+<li>Dunkle Farbstile: Nacht, Schwarz (AMOLED), Bernstein, Mono und Material You</li>
+<li>Deutsch und Englisch</li>
+</ul>
+
+<p><b>Datenschutz:</b> keine Internet-Berechtigung, kein Tracking, keine Werbung. Freie Software unter der AGPL-3.0.</p>

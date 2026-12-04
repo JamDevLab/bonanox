@@ -1,0 +1,16 @@
+<p><b>Bona Nox</b> ("good night" in Latin) is a sleep timer for falling asleep to Jellyfin, YouTube, podcasts or music. When the time is up it gently fades out the volume, pauses whatever is playing and turns the screen off.</p>
+
+<p><b>Features</b></p>
+<ul>
+<li>Set a duration on a dial (one turn = 60 minutes, several turns possible) or pick a clock time</li>
+<li>Your own quick presets</li>
+<li>Volume fade-out (15 to 120 seconds), volume is restored afterwards</li>
+<li>Turns the screen off without an accessibility service, so fingerprint unlock keeps working. Device admin is available as an option.</li>
+<li>Still awake? Shake the phone or turn the screen on shortly before the end to extend the timer</li>
+<li>Notification with configurable buttons (default +10 / −10 / Stop)</li>
+<li>Quick settings tile, home screen widget and app shortcuts</li>
+<li>Dark color styles: Night, Black (AMOLED), Amber, Mono and Material You</li>
+<li>English and German</li>
+</ul>
+
+<p><b>Privacy:</b> no internet permission, no tracking, no ads. Free software under the AGPL-3.0.</p>

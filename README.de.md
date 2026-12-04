@@ -6,8 +6,9 @@ Bona Nox ist ein Sleep-Timer für Android. Nach einem Countdown oder zu einer ge
 
 ## Screenshots
 
-<!-- screenshots: docs/screenshots/ -->
-Screenshots folgen.
+<p>
+  <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/1.png" width="200" alt="Dauer"> <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/2.png" width="200" alt="Uhrzeit"> <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/3.png" width="200" alt="Läuft"> <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/4.png" width="200" alt="Einstellungen">
+</p>
 
 ## Funktionen
 
@@ -65,6 +66,17 @@ Voraussetzungen: JDK 17 oder neuer und das Android SDK (Plattform 36).
 Die APK liegt danach unter `app/build/outputs/apk/debug/app-debug.apk`. Installiere sie mit `adb install app/build/outputs/apk/debug/app-debug.apk` oder kopiere sie aufs Handy und öffne sie dort.
 
 Jeder Push und jeder Pull Request wird außerdem per CI (GitHub Actions) gebaut: Unit-Tests, Lint und eine Debug-APK, die als Workflow-Artefakte hochgeladen werden.
+
+### Screenshots und Store-Grafiken
+
+Die Screenshots werden mit [Roborazzi](https://github.com/takahirom/roborazzi) auf der JVM gerendert (kein Emulator nötig) und landen direkt in `fastlane/metadata/android/<locale>/images/`. Daraus erzeugt headless Chrome das Social Preview, das Store-Icon und die Feature-Grafik (Node.js, keine npm-Pakete):
+
+```sh
+./gradlew recordRoborazziDebug -Pscreenshots --tests '*DocScreenshotTest*'
+node tools/make-social.js
+```
+
+`DesignPreviewTest` rendert alle Farbstile nach `app/build/design-preview/`, um Designs zu vergleichen.
 
 ## Release erstellen
 

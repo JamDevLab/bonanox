@@ -30,6 +30,7 @@ Alle nennenswerten Änderungen an Bona Nox werden hier dokumentiert. Das Format 
 - **App**
   - Dunkles Material-3-Design mit Farbstilen: Nacht, Schwarz (AMOLED), Bernstein, Mono, Material You
   - Merkt sich zuletzt eingestellte Dauer, Uhrzeit und Modus
+  - TalkBack-Unterstützung für den Drehregler (Wischen nach oben/unten ändert in 5-Minuten-Schritten)
   - Englisch und Deutsch mit Sprachauswahl in der App
   - Einrichtungskarten, u. a. für die Akku-Optimierung
   - Info-Bereich mit Version, Lizenz und Link zum Quellcode

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="14 14 80 80">
+  <!-- Same shapes as res/drawable/ic_launcher_*.xml, cropped to the visible part of the adaptive icon. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2A2363"/>
+      <stop offset="1" stop-color="#0D0F1E"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="108" height="108" fill="url(#bg)"/>
+  <path fill="#C9BFFF" d="M49.74,30.20 A24,24 0 1,0 77.80,58.26 A20,20 0 0,1 49.74,30.20 Z"/>
+  <path fill="#FFE7A8" d="M66.60,35.00 L68.16,39.84 L73.00,41.40 L68.16,42.96 L66.60,47.80 L65.04,42.96 L60.20,41.40 L65.04,39.84 Z"/>
+</svg>
