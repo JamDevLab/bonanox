@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Tonal pill: presets and +/- buttons. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <solid android:color="#FF2A2E52" />
+    <solid android:color="@color/widget_pill" />
     <corners android:radius="999dp" />
 </shape>

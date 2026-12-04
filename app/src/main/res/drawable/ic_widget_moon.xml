@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App artwork in its real colors (lavender moon, warm star) for widgets. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:pivotX="54" android:pivotY="54" android:scaleX="2" android:scaleY="2">
+        <path android:fillColor="@color/widget_primary" android:pathData="M49.74,30.20 A24,24 0 1,0 77.80,58.26 A20,20 0 0,1 49.74,30.20 Z" />
+        <path android:fillColor="@color/widget_accent" android:pathData="M66.60,35.00 L68.16,39.84 L73.00,41.40 L68.16,42.96 L66.60,47.80 L65.04,42.96 L60.20,41.40 L65.04,39.84 Z" />
+    </group>
+</vector>

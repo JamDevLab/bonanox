@@ -18,7 +18,7 @@ Bona Nox is a sleep timer for Android. After a countdown, or at a chosen clock t
 - **Ongoing notification** with a live countdown and up to three configurable buttons (e.g. −10 min, +10 min, Stop).
 - **Still awake?** Near the end, shaking the phone or turning on the screen extends the timer (with a short vibration as confirmation).
 - **Quick settings tile**: start with the last duration, tap again to extend.
-- **Home screen widget** with presets, live countdown and the configured buttons.
+- **Home screen widgets** in three sizes: large (4×2) with last duration, presets, live countdown and the configured buttons; compact (2×1) with start, extend and stop; quick start (1×1) that starts the last duration with one tap.
 - **App shortcuts**: long-press the launcher icon to start one of your presets.
 - **Everything configurable**: presets, dial range, buttons, fade duration, extension amount and time window, volume restore.
 - **Two ways to lock the screen:**
@@ -115,7 +115,7 @@ app/src/main/java/de/jamdevlab/bonanox/
 ├── core/     Pure Kotlin timer logic, covered by unit tests
 ├── service/  Foreground service, alarms, media pause, shake / screen-on watcher
 ├── shortcuts/ Quick settings tile and launcher shortcuts
-├── widget/   Home screen widget
+├── widget/   Home screen widgets
 ├── lock/     Screen-timeout lock and Device Admin receiver
 └── ui/       Compose screens
 ```

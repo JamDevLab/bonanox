@@ -1,4 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="night">#FF0D0F1E</color>
+
+    <!-- Widgets: same palette as the app's default "Night" style. -->
+    <color name="widget_surface">#F5131528</color>
+    <color name="widget_pill">#FF282C4C</color>
+    <color name="widget_primary">#FFC9BFFF</color>
+    <color name="widget_on_primary">#FF2A1F66</color>
+    <color name="widget_text">#FFE5E3F5</color>
+    <color name="widget_muted">#FFA9A6C4</color>
+    <color name="widget_accent">#FFFFD98A</color>
+    <color name="widget_error">#FFFFB4AB</color>
 </resources>

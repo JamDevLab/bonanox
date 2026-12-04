@@ -8,7 +8,7 @@
 <li>Turns the screen off without an accessibility service, so fingerprint unlock keeps working. Device admin is available as an option.</li>
 <li>Still awake? Shake the phone or turn the screen on shortly before the end to extend the timer</li>
 <li>Notification with configurable buttons (default +10 / −10 / Stop)</li>
-<li>Quick settings tile, home screen widget and app shortcuts</li>
+<li>Quick settings tile, home screen widgets in three sizes and app shortcuts</li>
 <li>Dark color styles: Night, Black (AMOLED), Amber, Mono and Material You</li>
 <li>English and German</li>
 </ul>

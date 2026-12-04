@@ -25,7 +25,7 @@ Alle nennenswerten Änderungen an Bona Nox werden hier dokumentiert. Das Format 
 - **Bedienung**
   - Dauerhafte Benachrichtigung mit drei konfigurierbaren Buttons (Standard +10, −10, Stopp)
   - Schnelleinstellungs-Kachel
-  - Homescreen-Widget
+  - Homescreen-Widgets in drei Größen: groß (4×2), kompakt (2×1) und Schnellstart (1×1)
   - Launcher-Verknüpfungen
 - **App**
   - Dunkles Material-3-Design mit Farbstilen: Nacht, Schwarz (AMOLED), Bernstein, Mono, Material You

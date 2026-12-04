@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="widget_description">Start and control the sleep timer from your home screen</string>
+    <string name="widget_large_label">Timer</string>
+    <string name="widget_compact_label">Compact</string>
+    <string name="widget_compact_description">Start the last duration, extend or stop</string>
+    <string name="widget_small_label">Quick start</string>
+    <string name="widget_small_description">One tap starts the timer with the last duration</string>
+    <string name="widget_last">Last duration</string>
+    <string name="widget_start">Start</string>
 </resources>

@@ -8,7 +8,7 @@
 <li>Schaltet den Bildschirm ohne Bedienungshilfen-Dienst ab, Entsperren per Fingerabdruck funktioniert weiter. Geräteadministrator als Option.</li>
 <li>Noch wach? Kurz vor Ende Handy schütteln oder Bildschirm einschalten verlängert den Timer</li>
 <li>Benachrichtigung mit einstellbaren Tasten (Standard +10 / −10 / Stopp)</li>
-<li>Schnelleinstellungs-Kachel, Homescreen-Widget und App-Shortcuts</li>
+<li>Schnelleinstellungs-Kachel, Homescreen-Widgets in drei Größen und App-Shortcuts</li>
 <li>Dunkle Farbstile: Nacht, Schwarz (AMOLED), Bernstein, Mono und Material You</li>
 <li>Deutsch und Englisch</li>
 </ul>

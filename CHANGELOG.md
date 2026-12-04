@@ -25,7 +25,7 @@ All notable changes to Bona Nox are documented here. The format follows [Keep a 
 - **Controls**
   - Ongoing notification with three configurable buttons (default +10, −10, Stop)
   - Quick settings tile
-  - Home screen widget
+  - Home screen widgets in three sizes: large (4×2), compact (2×1) and quick start (1×1)
   - Launcher shortcuts
 - **App**
   - Material 3 dark design with color styles: Night, Black (AMOLED), Amber, Mono, Material You

@@ -18,7 +18,7 @@ Bona Nox ist ein Sleep-Timer für Android. Nach einem Countdown oder zu einer ge
 - **Dauerhafte Benachrichtigung** mit laufendem Countdown und bis zu drei konfigurierbaren Buttons (z. B. −10 Min, +10 Min, Stopp).
 - **Noch wach?** Kurz vor Ende verlängert Schütteln des Handys oder Einschalten des Displays den Timer (mit kurzer Vibration als Bestätigung).
 - **Schnelleinstellungs-Kachel**: Start mit der letzten Dauer, erneutes Tippen verlängert.
-- **Homescreen-Widget** mit Schnellauswahlen, laufendem Countdown und den konfigurierten Buttons.
+- **Homescreen-Widgets** in drei Größen: groß (4×2) mit letzter Dauer, Schnellauswahlen, laufendem Countdown und den konfigurierten Buttons; kompakt (2×1) mit Starten, Verlängern und Stopp; Schnellstart (1×1), der die letzte Dauer mit einem Tippen startet.
 - **App-Verknüpfungen**: Halte das Launcher-Symbol gedrückt, um eine deiner Schnellauswahlen zu starten.
 - **Alles konfigurierbar**: Schnellauswahlen, Bereich des Drehreglers, Buttons, Dauer des Ausblendens, Länge und Zeitfenster der Verlängerung, Lautstärke wiederherstellen.
 - **Zwei Arten, den Bildschirm zu sperren:**
@@ -115,7 +115,7 @@ app/src/main/java/de/jamdevlab/bonanox/
 ├── core/     Reine Kotlin-Timerlogik, durch Unit-Tests abgedeckt
 ├── service/  Vordergrunddienst, Alarme, Medien pausieren, Schüttel-/Display-an-Erkennung
 ├── shortcuts/ Schnelleinstellungs-Kachel und Launcher-Verknüpfungen
-├── widget/   Homescreen-Widget
+├── widget/   Homescreen-Widgets
 ├── lock/     Bildschirm-Timeout-Sperre und Geräteadministrator-Receiver
 └── ui/       Compose-Bildschirme
 ```

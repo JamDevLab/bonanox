@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="widget_description">Schlaftimer vom Startbildschirm aus starten und steuern</string>
+    <string name="widget_large_label">Timer</string>
+    <string name="widget_compact_label">Kompakt</string>
+    <string name="widget_compact_description">Letzte Dauer starten, verlängern oder stoppen</string>
+    <string name="widget_small_label">Schnellstart</string>
+    <string name="widget_small_description">Ein Tippen startet den Timer mit der letzten Dauer</string>
+    <string name="widget_last">Letzte Dauer</string>
+    <string name="widget_start">Starten</string>
 </resources>
