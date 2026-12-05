@@ -2,9 +2,9 @@
 
 <p><b>Funktionen</b></p>
 <ul>
-<li>Dauer am Drehregler einstellen (eine Umdrehung = 60 Minuten, mehrere Umdrehungen möglich) oder die Endzeit am Ziffernblatt wählen, mit eigener Schnellwahl</li>
-<li>Eigene Schnellwahl-Zeiten</li>
-<li>Lautstärke ausblenden (15 bis 120 Sekunden), danach wird die Lautstärke wiederhergestellt</li>
+<li>Dauer am Drehregler einstellen (eine Umdrehung = 60 Minuten, mehrere Umdrehungen möglich) oder die Endzeit am Ziffernblatt wählen</li>
+<li>Eigene Schnellwahl für beide Modi</li>
+<li>Lautstärke über 15 bis 120 Sekunden ausblenden, danach wird sie wiederhergestellt</li>
 <li>Schaltet den Bildschirm ohne Bedienungshilfen-Dienst ab, Entsperren per Fingerabdruck funktioniert weiter. Geräteadministrator als Option.</li>
 <li>Noch wach? Kurz vor Ende Handy schütteln oder Bildschirm einschalten verlängert den Timer</li>
 <li>Benachrichtigung mit einstellbaren Tasten (Standard +10 / −10 / Stopp)</li>

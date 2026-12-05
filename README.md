@@ -14,7 +14,7 @@
 
 </div>
 
-Bona Nox is a sleep timer for Android, for everyone who falls asleep to music, podcasts or videos. After a countdown, or at a chosen clock time, it fades out and pauses whatever is playing and then turns the screen off, in a way that keeps fingerprint and face unlock working.
+Bona Nox is a sleep timer for Android for people who fall asleep to music, podcasts or videos. After a countdown or at a set clock time, it fades out and pauses whatever is playing, then turns the screen off. Fingerprint and face unlock keep working afterwards.
 
 <p>
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="200" alt="Duration"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="200" alt="Clock time"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="200" alt="Running"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="200" alt="Settings">
@@ -22,8 +22,9 @@ Bona Nox is a sleep timer for Android, for everyone who falls asleep to music, p
 
 ## Features
 
-- **Countdown dial** with quick presets that glide the dial to their value. One turn of the dial is 60 minutes; turn it several times for longer timers (up to 12 h).
+- **Countdown dial**: one turn is 60 minutes, turn it several times for up to 12 h. Tapping a preset turns the dial there with a short animation.
 - **At clock time** mode as an alternative to the countdown: drag the end time on a clock face, tap for an exact time, or use your own clock quick picks.
+- **At a glance:** a card on the home screen shows the presets and what happens when the timer ends. Tap it to open those settings.
 - **Gradual volume fade-out** before pausing, optional. If playback has stopped, the original volume is restored afterwards.
 - **Ongoing notification** with a live countdown and up to three configurable buttons (e.g. −10 min, +10 min, Stop).
 - **Still awake?** Near the end, shaking the phone or turning on the screen extends the timer (with a short vibration as confirmation).
@@ -32,7 +33,7 @@ Bona Nox is a sleep timer for Android, for everyone who falls asleep to music, p
 - **App shortcuts**: long-press the launcher icon to start one of your presets.
 - **Everything configurable**: presets, buttons, fade duration, extension amount and time window, volume restore.
 - **Two ways to lock the screen:**
-  - **Screen timeout** (default). Bona Nox briefly sets the system screen timeout to the minimum, so the screen turns off on its own a few seconds later (usually 10–15 s, device dependent) and the original timeout is restored right after. Because this is a normal screen-off, fingerprint and face unlock keep working.
+  - **Screen timeout** (default). Bona Nox briefly sets the system screen timeout to the minimum, so the screen turns off on its own a few seconds later (usually 10 to 15 s, depending on the device) and the original timeout is restored right after. Because this is a normal screen-off, fingerprint and face unlock keep working.
   - **Device Admin** (optional). Locks immediately, but Android then requires PIN or pattern on the next unlock.
 
   If a video app keeps the screen on and the screen timeout has no effect, Bona Nox falls back to Device Admin (if enabled).
@@ -40,7 +41,6 @@ Bona Nox is a sleep timer for Android, for everyone who falls asleep to music, p
   Bona Nox deliberately does not use an accessibility service: Play Protect and many vendors block sideloaded apps that request one.
 - **Material 3 / Jetpack Compose UI**, with dark color styles: Night (default), Black (AMOLED), Amber, Mono and Material You (wallpaper colors, Android 12+).
 - **Languages:** English and German, switchable per app (in-app language choice).
-- **At a glance:** a card on the home screen shows the presets and what happens when the timer ends; tap it to jump to those settings.
 - **Battery-optimization hint** in the setup cards, so timers keep running reliably.
 - **About section** with version, license and a link to the source code.
 

@@ -14,7 +14,7 @@
 
 </div>
 
-Bona Nox ist ein Sleep-Timer für Android, für alle, die mit Musik, Podcasts oder Videos einschlafen. Nach einem Countdown oder zu einer gewählten Uhrzeit blendet die App die Wiedergabe aus, pausiert sie und schaltet danach den Bildschirm aus, und zwar so, dass Fingerabdruck- und Gesichtsentsperrung weiter funktionieren.
+Bona Nox ist ein Sleep-Timer für Android für alle, die mit Musik, Podcasts oder Videos einschlafen. Nach einem Countdown oder zu einer festen Uhrzeit blendet die App die Wiedergabe aus, pausiert sie und schaltet den Bildschirm aus. Fingerabdruck- und Gesichtsentsperrung funktionieren danach weiter.
 
 <p>
   <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/1.png" width="200" alt="Dauer"> <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/2.png" width="200" alt="Uhrzeit"> <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/3.png" width="200" alt="Läuft"> <img src="fastlane/metadata/android/de-DE/images/phoneScreenshots/4.png" width="200" alt="Einstellungen">
@@ -22,8 +22,9 @@ Bona Nox ist ein Sleep-Timer für Android, für alle, die mit Musik, Podcasts od
 
 ## Funktionen
 
-- **Countdown-Drehregler** mit Schnellwahl, bei der der Regler sanft zum gewählten Wert gleitet. Eine Umdrehung entspricht 60 Minuten; für längere Timer drehst du mehrmals (bis zu 12 h).
+- **Countdown-Drehregler**: Eine Umdrehung sind 60 Minuten, mehrere Umdrehungen ergeben bis zu 12 h. Ein Tipp auf die Schnellwahl dreht den Regler mit einer kurzen Animation dorthin.
 - **Uhrzeit-Modus** als Alternative zum Countdown: Endzeit am Ziffernblatt ziehen, für eine genaue Uhrzeit antippen oder eigene Uhrzeit-Schnellwahl nutzen.
+- **Auf einen Blick:** Eine Karte auf dem Startbildschirm zeigt die Schnellwahl und was am Timer-Ende passiert. Ein Tipp darauf öffnet diese Einstellungen.
 - **Optionales Ausblenden der Lautstärke** vor dem Pausieren. Wurde die Wiedergabe gestoppt, wird danach die ursprüngliche Lautstärke wiederhergestellt.
 - **Dauerhafte Benachrichtigung** mit laufendem Countdown und bis zu drei konfigurierbaren Buttons (z. B. −10 Min, +10 Min, Stopp).
 - **Noch wach?** Kurz vor Ende verlängert Schütteln des Handys oder Einschalten des Displays den Timer (mit kurzer Vibration als Bestätigung).
@@ -32,7 +33,7 @@ Bona Nox ist ein Sleep-Timer für Android, für alle, die mit Musik, Podcasts od
 - **App-Verknüpfungen**: Halte das Launcher-Symbol gedrückt, um eine deiner Schnellauswahlen zu starten.
 - **Alles konfigurierbar**: Schnellauswahlen, Buttons, Dauer des Ausblendens, Länge und Zeitfenster der Verlängerung, Lautstärke wiederherstellen.
 - **Zwei Arten, den Bildschirm zu sperren:**
-  - **Bildschirm-Timeout** (Standard). Bona Nox setzt kurz das System-Timeout auf das Minimum, sodass sich der Bildschirm wenige Sekunden später von selbst ausschaltet (meist 10–15 s, geräteabhängig). Danach wird das ursprüngliche Timeout sofort wiederhergestellt. Da es ein normales Ausschalten ist, funktionieren Fingerabdruck- und Gesichtsentsperrung weiterhin.
+  - **Bildschirm-Timeout** (Standard). Bona Nox setzt kurz das System-Timeout auf das Minimum, sodass sich der Bildschirm wenige Sekunden später von selbst ausschaltet (meist 10 bis 15 s, je nach Gerät). Danach wird das ursprüngliche Timeout sofort wiederhergestellt. Da es ein normales Ausschalten ist, funktionieren Fingerabdruck- und Gesichtsentsperrung weiterhin.
   - **Geräteadministrator** (optional). Sperrt sofort, Android verlangt danach aber beim nächsten Entsperren PIN oder Muster.
 
   Hält eine Video-App den Bildschirm an und das Bildschirm-Timeout greift nicht, weicht Bona Nox auf den Geräteadministrator aus (sofern aktiviert).
@@ -40,7 +41,6 @@ Bona Nox ist ein Sleep-Timer für Android, für alle, die mit Musik, Podcasts od
   Bona Nox verwendet bewusst keinen Bedienungshilfen-Dienst: Play Protect und viele Hersteller blockieren Apps aus anderen Quellen, die einen solchen anfordern.
 - **Material-3-/Jetpack-Compose-Oberfläche**, mit dunklen Farbstilen: Nacht (Standard), Schwarz (AMOLED), Bernstein, Mono und Material You (Hintergrundbildfarben, ab Android 12).
 - **Sprachen:** Englisch und Deutsch, pro App umschaltbar (Sprachauswahl in der App).
-- **Auf einen Blick:** Eine Karte auf dem Startbildschirm zeigt die Schnellwahl und was am Timer-Ende passiert; ein Tipp darauf springt zu diesen Einstellungen.
 - **Hinweis zur Akku-Optimierung** in den Einrichtungskarten, damit Timer zuverlässig laufen.
 - **Info-Bereich** mit Version, Lizenz und Link zum Quellcode.
 
