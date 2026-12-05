@@ -2,9 +2,11 @@
 
 **English** · [Deutsch](CHANGELOG.de.md)
 
-All notable changes to Bona Nox are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+All notable changes are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [Semantic Versioning](https://semver.org/).
 
-## [0.1.0] – unreleased
+## [Unreleased]
+
+## [0.1.0] - 2026-12-05
 
 ### Added
 
@@ -39,3 +41,6 @@ All notable changes to Bona Nox are documented here. The format follows [Keep a 
 - **Privacy**
   - No internet permission
   - No ads, no tracking
+
+[Unreleased]: https://github.com/JamDevLab/bonanox/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/JamDevLab/bonanox/releases/tag/v0.1.0

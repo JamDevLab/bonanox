@@ -13,7 +13,7 @@
 | [Kotlin Standard Library](https://github.com/JetBrains/kotlin) | Apache-2.0 | JetBrains s.r.o. and Kotlin Programming Language contributors |
 | [kotlinx.coroutines](https://github.com/Kotlin/kotlinx.coroutines) | Apache-2.0 | JetBrains s.r.o. and contributors |
 
-The icons from material-icons-core are [Material Symbols/Icons](https://github.com/google/material-design-icons) by Google (Apache-2.0). The app icon is part of Bona Nox (AGPL-3.0). / Die Icons aus material-icons-core sind Material Icons von Google (Apache-2.0). Das App-Icon gehört zu Bona Nox (AGPL-3.0).
+The icons from material-icons-core and the pause and volume icons in `ui/BonaNoxIcons.kt` are [Material Symbols/Icons](https://github.com/google/material-design-icons) by Google (Apache-2.0). The app icon is part of Bona Nox (AGPL-3.0-or-later). / Die Icons aus material-icons-core sowie die Pause- und Lautstärke-Icons in `ui/BonaNoxIcons.kt` sind Material Icons von Google (Apache-2.0). Das App-Icon gehört zu Bona Nox (AGPL-3.0-or-later).
 
 ## Build and test only / Nur zum Bauen und Testen
 

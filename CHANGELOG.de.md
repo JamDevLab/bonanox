@@ -2,11 +2,13 @@
 
 [English](CHANGELOG.md) · **Deutsch**
 
-Alle nennenswerten Änderungen an Bona Nox werden hier dokumentiert. Das Format orientiert sich an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
+Alle nennenswerten Änderungen werden hier dokumentiert. Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die Versionen folgen [Semantic Versioning](https://semver.org/lang/de/).
 
-## [0.1.0] – unveröffentlicht
+## [Unreleased]
 
-### Hinzugefügt
+## [0.1.0] - 2026-12-05
+
+### Neu
 
 - **Timer**
   - Countdown-Drehregler mit mehreren Umdrehungen (eine Umdrehung = 60 Minuten, bis zu 12 h)
@@ -39,3 +41,6 @@ Alle nennenswerten Änderungen an Bona Nox werden hier dokumentiert. Das Format 
 - **Datenschutz**
   - Keine Internet-Berechtigung
   - Keine Werbung, kein Tracking
+
+[Unreleased]: https://github.com/JamDevLab/bonanox/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/JamDevLab/bonanox/releases/tag/v0.1.0

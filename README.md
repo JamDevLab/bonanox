@@ -1,10 +1,20 @@
+<div align="center">
+
+<img src="docs/icon.svg" width="96" alt="">
+
 # Bona Nox
+
+### Sleep timer for Android
 
 **English** · [Deutsch](README.de.md)
 
-Bona Nox is a sleep timer for Android. After a countdown, or at a chosen clock time, it pauses whatever media is playing and then locks the screen.
+[![Release](https://img.shields.io/github/v/release/JamDevLab/bonanox)](https://github.com/JamDevLab/bonanox/releases/latest)
+[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue)](LICENSE)
+[![CI](https://github.com/JamDevLab/bonanox/actions/workflows/ci.yml/badge.svg)](https://github.com/JamDevLab/bonanox/actions/workflows/ci.yml)
 
-## Screenshots
+</div>
+
+Bona Nox is a sleep timer for Android, for everyone who falls asleep to music, podcasts or videos. After a countdown, or at a chosen clock time, it fades out and pauses whatever is playing and then turns the screen off, in a way that keeps fingerprint and face unlock working.
 
 <p>
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="200" alt="Duration"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="200" alt="Clock time"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="200" alt="Running"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="200" alt="Settings">
@@ -12,7 +22,7 @@ Bona Nox is a sleep timer for Android. After a countdown, or at a chosen clock t
 
 ## Features
 
-- **Countdown dial** with configurable quick presets. One turn of the dial is 60 minutes; turn it several times for longer timers (up to 12 h).
+- **Countdown dial** with quick presets that glide the dial to their value. One turn of the dial is 60 minutes; turn it several times for longer timers (up to 12 h).
 - **At clock time** mode as an alternative to the countdown: drag the end time on a clock face, tap for an exact time, or use your own clock quick picks.
 - **Gradual volume fade-out** before pausing, optional. If playback has stopped, the original volume is restored afterwards.
 - **Ongoing notification** with a live countdown and up to three configurable buttons (e.g. −10 min, +10 min, Stop).
@@ -30,6 +40,7 @@ Bona Nox is a sleep timer for Android. After a countdown, or at a chosen clock t
   Bona Nox deliberately does not use an accessibility service: Play Protect and many vendors block sideloaded apps that request one.
 - **Material 3 / Jetpack Compose UI**, with dark color styles: Night (default), Black (AMOLED), Amber, Mono and Material You (wallpaper colors, Android 12+).
 - **Languages:** English and German, switchable per app (in-app language choice).
+- **At a glance:** a card on the home screen shows the presets and what happens when the timer ends; tap it to jump to those settings.
 - **Battery-optimization hint** in the setup cards, so timers keep running reliably.
 - **About section** with version, license and a link to the source code.
 
@@ -39,19 +50,20 @@ Bona Nox is a sleep timer for Android. After a countdown, or at a chosen clock t
 - No ads, no tracking, no analytics.
 - The only system setting Bona Nox changes is the screen timeout, and only for a moment at the end of the timer.
 
-## Requirements
+## Quick start
 
-- Android 9 (API 28) or newer.
+Requires Android 9 (API 28) or newer.
+
+1. Download `BonaNox-X.Y.Z.apk` from the [latest release](https://github.com/JamDevLab/bonanox/releases/latest) and open it on the phone.
+2. Allow the permissions the setup cards ask for, pick a duration and tap **Start timer**.
 
 ## Installation
 
-1. Download `BonaNox-X.Y.Z.apk` from the [latest release](https://github.com/JamDevLab/bonanox/releases/latest).
-2. Optional: compare its SHA-256 checksum with the `.sha256` file next to it (`sha256sum BonaNox-X.Y.Z.apk`).
-3. Open the APK on the phone and allow installing from this source when Android asks.
+- **Checksum (optional):** download `SHA256SUMS.txt` from the same release and run `sha256sum -c SHA256SUMS.txt --ignore-missing`.
+- **Unknown sources:** Android asks once to allow installing from your browser or file manager.
+- **Updates** are installed the same way, over the existing app. Your settings are kept.
 
-Updates are installed the same way, over the existing app. Your settings are kept.
-
-## Setup notes
+### Setup notes
 
 - **Screen lock:** allow "Modify system settings" for Bona Nox (the app links to the right page).
 - **Notifications:** grant the notification permission so the countdown is visible.
@@ -59,21 +71,16 @@ Updates are installed the same way, over the existing app. Your settings are kep
 - **Battery optimization:** some vendors (Xiaomi, Samsung, Huawei) kill background apps aggressively. See [dontkillmyapp.com](https://dontkillmyapp.com) for vendor-specific steps.
 - **Device Admin:** if you use it, deactivate it in the app settings (or in the system security settings) before uninstalling Bona Nox.
 
-## Building
+## Development
 
 Requirements: JDK 17 or newer and the Android SDK (platform 36).
 
 ```sh
-# Unit tests
 ./gradlew testDebugUnitTest
-
-# Debug APK
 ./gradlew assembleDebug
 ```
 
-The APK is written to `app/build/outputs/apk/debug/app-debug.apk`. Install it with `adb install app/build/outputs/apk/debug/app-debug.apk`, or copy it to the phone and open it there.
-
-Every push and pull request is also built by CI (GitHub Actions): unit tests, lint and a debug APK, uploaded as workflow artifacts.
+The APK is written to `app/build/outputs/apk/debug/app-debug.apk`. Install it with `adb install app/build/outputs/apk/debug/app-debug.apk`, or copy it to the phone and open it there. CI (GitHub Actions) runs unit tests and lint and builds a debug APK on every push and pull request.
 
 ### Screenshots and store graphics
 
@@ -81,12 +88,12 @@ Screenshots are rendered on the JVM with [Roborazzi](https://github.com/takahiro
 
 ```sh
 ./gradlew recordRoborazziDebug -Pscreenshots --tests '*DocScreenshotTest*'
-node tools/make-social.js
+node tools/make-social.mjs
 ```
 
 `DesignPreviewTest` renders every color style to `app/build/design-preview/` for comparing designs.
 
-## Releasing
+### Releasing
 
 Releases are signed APKs built by GitHub Actions when a version tag is pushed.
 
@@ -114,9 +121,9 @@ Releases are signed APKs built by GitHub Actions when a version tag is pushed.
    git push origin vX.Y.Z
    ```
 
-The release workflow runs the tests, builds the signed APK (`BonaNox-X.Y.Z.apk`) and publishes it with a SHA-256 checksum as a GitHub release. The release notes are taken from the matching CHANGELOG.md section.
+The release workflow runs the tests, builds the signed APK (`BonaNox-X.Y.Z.apk`) and publishes it with `SHA256SUMS.txt` as a GitHub release. The release notes are taken from the matching CHANGELOG.md section.
 
-## Project structure
+### Project structure
 
 ```
 app/src/main/java/de/jamdevlab/bonanox/
@@ -132,10 +139,10 @@ app/src/main/java/de/jamdevlab/bonanox/
 
 Issues and pull requests are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Please report security issues privately as described in [SECURITY.md](SECURITY.md).
 
-## License
-
-Bona Nox is licensed under the GNU Affero General Public License v3.0 (AGPL-3.0). See [LICENSE](LICENSE). Third-party components are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
-
 ## AI assistance
 
-AI tools were used during the development of this project.
+This project was developed with the help of AI tools (Claude by Anthropic). The maintainer set the requirements, made the design decisions and reviewed and tested the results.
+
+## License
+
+Bona Nox is licensed under the [GNU Affero General Public License v3.0](LICENSE) or later (AGPL-3.0-or-later). Copyright (C) 2026 JamDevLab. Third-party components: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
