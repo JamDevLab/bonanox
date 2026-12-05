@@ -101,7 +101,7 @@ Releases sind signierte APKs, die GitHub Actions baut, sobald ein Versions-Tag g
 
    ```sh
    keytool -genkeypair -v -keystore release.jks -alias bonanox \
-     -keyalg RSA -keysize 4096 -validity 10000
+     -keyalg EC -groupname secp256r1 -validity 10000
    ```
 
 2. Lokale Release-Builds (`./gradlew assembleRelease`) lesen die Signierkonfiguration entweder aus
