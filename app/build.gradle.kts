@@ -2,7 +2,6 @@ import java.util.Properties
 
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
     // Renders Compose screens to PNG on the JVM (Robolectric), no phone or emulator needed.
     id("io.github.takahirom.roborazzi")
