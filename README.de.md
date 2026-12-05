@@ -111,8 +111,8 @@ Releases sind signierte APKs, die GitHub Actions baut, sobald ein Versions-Tag g
 3. Lege für GitHub diese Repository-Secrets an (Settings > Secrets and variables > Actions):
    - `SIGNING_KEYSTORE_BASE64`: Ausgabe von `base64 -w0 release.jks`
    - `SIGNING_STORE_PASSWORD`
-   - `SIGNING_KEY_ALIAS`
-   - `SIGNING_KEY_PASSWORD`
+   - `SIGNING_KEY_ALIAS` (optional, Standard `bonanox`)
+   - `SIGNING_KEY_PASSWORD` (optional, Standard: das Keystore-Passwort)
 
 4. Aktualisiere [CHANGELOG.md](CHANGELOG.md) und [CHANGELOG.de.md](CHANGELOG.de.md), setze dann den Tag und pushe ihn:
 

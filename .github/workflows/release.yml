@@ -1,5 +1,6 @@
 # Builds the signed release APK for a version tag (vX.Y.Z) and publishes it with SHA256SUMS.txt.
-# Needs the secrets SIGNING_KEYSTORE_BASE64, SIGNING_STORE_PASSWORD, SIGNING_KEY_ALIAS, SIGNING_KEY_PASSWORD.
+# Needs the secrets SIGNING_KEYSTORE_BASE64 and SIGNING_STORE_PASSWORD (SIGNING_KEY_ALIAS and
+# SIGNING_KEY_PASSWORD only if they differ from 'bonanox' and the store password).
 name: Release
 
 on:
@@ -45,8 +46,10 @@ jobs:
         env:
           SIGNING_KEYSTORE: ${{ runner.temp }}/release.jks
           SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
-          SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
-          SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+          # PKCS12 keystores (keytool default) use one password for store and key, and the alias
+          # is not secret, so these two secrets are optional.
+          SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS || 'bonanox' }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD || secrets.SIGNING_STORE_PASSWORD }}
         run: ./gradlew testDebugUnitTest assembleRelease
       - name: Remove keystore
         if: always()
