@@ -6,6 +6,13 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-05
+
+### Changed
+
+- Build tools updated to Kotlin 2.5, Android Gradle Plugin 9.5 and Gradle 9.9. The app works the same as before.
+- Clearer README and store description
+
 ## [0.1.0] - 2026-12-05
 
 ### Added
@@ -42,5 +49,6 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
   - No internet permission
   - No ads, no tracking
 
-[Unreleased]: https://github.com/JamDevLab/bonanox/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/JamDevLab/bonanox/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/JamDevLab/bonanox/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/JamDevLab/bonanox/releases/tag/v0.1.0

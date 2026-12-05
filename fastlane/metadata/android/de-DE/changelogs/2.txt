@@ -1,0 +1,1 @@
+Build-Werkzeuge aktualisiert (Kotlin 2.5, Android Gradle Plugin 9.5). Die App funktioniert wie bisher.
