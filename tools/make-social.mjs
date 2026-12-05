@@ -1,15 +1,16 @@
 // Renders the GitHub social preview (docs/social-preview.png, 1280x640) plus the store graphics
 // for fastlane/F-Droid: icon.png (512x512) and featureGraphic.png (1024x500).
-// Usage: node tools/make-social.js   (looks for Chrome; otherwise set CHROME=<path>)
+// Usage: node tools/make-social.mjs   (looks for Chrome; otherwise set CHROME=<path>)
 // Needs no server and no npm packages: the page is set directly in headless Chrome via the
 // DevTools protocol (CDP) and all images are embedded as data: URIs.
 // Run the screenshot test first: ./gradlew recordRoborazziDebug -Pscreenshots --tests '*DocScreenshotTest*'
 'use strict';
-const fs = require('node:fs');
-const path = require('node:path');
-const { spawn } = require('node:child_process');
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawn } from 'node:child_process';
 
-const ROOT = path.join(__dirname, '..');
+// ES modules have no __dirname; import.meta.dirname is the folder of this file (Node 20.11+).
+const ROOT = path.join(import.meta.dirname, '..');
 const IMAGES = path.join(ROOT, 'fastlane', 'metadata', 'android', 'en-US', 'images');
 const BROWSERS = [process.env.CHROME, '/usr/bin/google-chrome', '/usr/bin/chromium',
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -93,7 +94,7 @@ const jobs = [
 
 (async () => {
   // Browser profile lives in build/ (ignored by git), not in the system temp folder.
-  const dir = path.join(ROOT, 'build', 'social-chrome');
+  const dir = path.join(ROOT, '.tools', 'chrome-social');
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
   const port = 9300 + Math.floor(Math.random() * 500);
