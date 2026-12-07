@@ -10,6 +10,7 @@ import android.os.PowerManager
 import android.provider.Settings
 import androidx.core.content.edit
 import de.jamdevlab.bonanox.LockMethod
+import de.jamdevlab.bonanox.core.ScreenTimeout
 
 /** Device admin fallback. Only requests the "force-lock" policy (see res/xml/device_admin.xml). */
 class LockAdminReceiver : DeviceAdminReceiver()
@@ -20,7 +21,7 @@ object ScreenLocker {
      * Shortest screen timeout we ask for. Android clamps it to the device minimum
      * (usually 10–15 s), so the screen goes dark a few seconds after the timer ends.
      */
-    private const val SHORT_TIMEOUT_MS = 1_000
+    private const val SHORT_TIMEOUT_MS = ScreenTimeout.SHORT_MS
 
     fun adminComponent(context: Context) = ComponentName(context, LockAdminReceiver::class.java)
 
@@ -58,21 +59,35 @@ object ScreenLocker {
         val resolver = context.contentResolver
         val prefs = prefs(context)
         if (!prefs.contains(KEY_ORIGINAL_TIMEOUT)) {
-            val original = Settings.System.getInt(resolver, Settings.System.SCREEN_OFF_TIMEOUT, 30_000)
-            prefs.edit(commit = true) { putInt(KEY_ORIGINAL_TIMEOUT, original) }
+            val current = Settings.System.getInt(resolver, Settings.System.SCREEN_OFF_TIMEOUT, ScreenTimeout.DEFAULT_MS)
+            prefs.edit(commit = true) { putInt(KEY_ORIGINAL_TIMEOUT, ScreenTimeout.originalToSave(current)) }
         }
         return Settings.System.putInt(resolver, Settings.System.SCREEN_OFF_TIMEOUT, SHORT_TIMEOUT_MS)
     }
 
-    /** Puts the user's screen timeout back. Safe to call any time; does nothing if nothing is pending. */
+    /**
+     * Puts the user's screen timeout back. Safe to call any time. With nothing pending it only repairs
+     * a short timeout left behind when the app was killed mid-lock (older versions, reinstall).
+     */
     fun restoreTimeout(context: Context) {
         val prefs = prefs(context)
-        if (!prefs.contains(KEY_ORIGINAL_TIMEOUT)) return
-        val original = prefs.getInt(KEY_ORIGINAL_TIMEOUT, 30_000)
-        if (canWriteSettings(context)) {
-            Settings.System.putInt(context.contentResolver, Settings.System.SCREEN_OFF_TIMEOUT, original)
+        if (!prefs.contains(KEY_ORIGINAL_TIMEOUT)) {
+            repairLeftover(context)
+            return
         }
+        val original = prefs.getInt(KEY_ORIGINAL_TIMEOUT, ScreenTimeout.DEFAULT_MS)
+        // Without the permission keep the saved value, so a later call can still put it back.
+        if (!canWriteSettings(context)) return
+        Settings.System.putInt(context.contentResolver, Settings.System.SCREEN_OFF_TIMEOUT, original)
         prefs.edit { remove(KEY_ORIGINAL_TIMEOUT) }
+    }
+
+    private fun repairLeftover(context: Context) {
+        if (!canWriteSettings(context)) return
+        val resolver = context.contentResolver
+        val current = Settings.System.getInt(resolver, Settings.System.SCREEN_OFF_TIMEOUT, ScreenTimeout.DEFAULT_MS)
+        val fixed = ScreenTimeout.originalToSave(current)
+        if (fixed != current) Settings.System.putInt(resolver, Settings.System.SCREEN_OFF_TIMEOUT, fixed)
     }
 
     fun writeSettingsIntent(context: Context) =
