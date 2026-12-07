@@ -1,6 +1,6 @@
 # Bona Nox
 
-Android sleep timer: after a countdown or at a clock time it fades out and pauses media, then turns the screen off so that fingerprint unlock keeps working. Profile: android-app (JamDevLab playbook, `~/workspace/01-opensource-playbook`).
+Android sleep timer: after a countdown or at a clock time it fades out and pauses media, then turns the screen off so that fingerprint unlock keeps working.
 
 ## Commands
 
@@ -31,6 +31,6 @@ WSL has about 6 GB RAM: Gradle, Kotlin and the test JVM are capped in `gradle.pr
 - The screen timeout must always be restored (`ScreenLocker.restoreTimeout` in a `finally`), otherwise the user's display timeout stays at the minimum.
 - SetupPanel and RunningPanel share the same layout below the dial (card + 64 dp button), so the ring stays in place on start. Change both together.
 
-## Exceptions to the playbook
+## Project notes
 
 - Material 3 skill lives as a copy in `.claude/skills/material-3/` (gitignored), source in `SOURCE.txt` there.
