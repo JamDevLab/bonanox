@@ -6,6 +6,7 @@
 <li>Your own quick presets for both modes</li>
 <li>Volume fade-out over 15 to 120 seconds, with the volume restored afterwards</li>
 <li>Turns the screen off without an accessibility service, so fingerprint unlock keeps working. Device admin is available as an option.</li>
+<li>Optional: dims the screen during the fade</li>
 <li>Still awake? Shake the phone or turn the screen on shortly before the end to extend the timer</li>
 <li>Notification with configurable buttons (default +10 / −10 / Stop)</li>
 <li>Quick settings tile, home screen widgets in three sizes and app shortcuts</li>

@@ -6,6 +6,7 @@
 <li>Eigene Schnellwahl für beide Modi</li>
 <li>Lautstärke über 15 bis 120 Sekunden ausblenden, danach wird sie wiederhergestellt</li>
 <li>Schaltet den Bildschirm ohne Bedienungshilfen-Dienst ab, Entsperren per Fingerabdruck funktioniert weiter. Geräteadministrator als Option.</li>
+<li>Optional: dunkelt den Bildschirm beim Ausblenden ab</li>
 <li>Noch wach? Kurz vor Ende Handy schütteln oder Bildschirm einschalten verlängert den Timer</li>
 <li>Benachrichtigung mit einstellbaren Tasten (Standard +10 / −10 / Stopp)</li>
 <li>Schnelleinstellungs-Kachel, Homescreen-Widgets in drei Größen und App-Shortcuts</li>

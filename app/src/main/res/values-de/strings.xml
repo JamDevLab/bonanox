@@ -35,7 +35,12 @@
     <string name="lock_timeout_desc">Der Bildschirm geht wenige Sekunden später aus. Fingerabdruck und Gesichtsentsperrung funktionieren weiter.</string>
     <string name="lock_admin">Geräteadministrator</string>
     <string name="lock_admin_desc">Sperrt sofort, Android verlangt danach die PIN. Wenn aktiviert, springt er auch ein, falls eine Video-App den Bildschirm wach hält.</string>
+    <string name="setting_admin_fallback">Notfalls mit PIN sperren</string>
+    <string name="setting_admin_fallback_desc">Hält eine App den Bildschirm an, etwa ein Video-Player, sperrt Bona Nox nach 45 s über den Geräteadministrator. Danach ist einmal die PIN nötig.</string>
     <string name="remove_admin">Geräteadministrator entfernen</string>
+    <string name="setting_dim">Bildschirm abdunkeln</string>
+    <string name="setting_dim_desc">Dunkelt den Bildschirm ab, während die Lautstärke sinkt.</string>
+    <string name="overlay_needed">Braucht „Über anderen Apps einblenden“. Einschalten, um es zu erlauben.</string>
     <string name="remove_admin_desc">Nötig, bevor du Bona Nox deinstallierst.</string>
 
     <string name="setup_notif_title">Benachrichtigungen erlauben</string>

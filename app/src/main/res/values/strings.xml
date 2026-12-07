@@ -39,7 +39,12 @@
     <string name="lock_timeout_desc">The screen turns off a few seconds later. Fingerprint and face unlock keep working.</string>
     <string name="lock_admin">Device admin</string>
     <string name="lock_admin_desc">Locks immediately, Android then requires your PIN to unlock. If active, it is also used as a fallback when a video app keeps the screen on.</string>
+    <string name="setting_admin_fallback">Lock with PIN as fallback</string>
+    <string name="setting_admin_fallback_desc">If an app keeps the screen on, such as a video player, Bona Nox locks it through device admin after 45 s. The next unlock then needs your PIN.</string>
     <string name="remove_admin">Remove device admin</string>
+    <string name="setting_dim">Dim screen</string>
+    <string name="setting_dim_desc">Darkens the screen while the volume fades out.</string>
+    <string name="overlay_needed">Needs "Display over other apps". Turn on to allow it.</string>
     <string name="remove_admin_desc">Required before uninstalling Bona Nox.</string>
 
     <!-- Setup -->

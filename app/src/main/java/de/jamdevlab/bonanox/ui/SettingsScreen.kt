@@ -95,6 +95,9 @@ fun SettingsScreen(
     model: SettingsModel,
     adminActive: Boolean,
     onRemoveAdmin: () -> Unit,
+    onRequestAdmin: () -> Unit,
+    overlayAllowed: Boolean,
+    onRequestOverlay: () -> Unit,
     onBack: () -> Unit,
     scrollToEndSection: Boolean = false,
 ) {
@@ -235,6 +238,10 @@ fun SettingsScreen(
                         stringResource(R.string.setting_restore_volume), stringResource(R.string.setting_restore_volume_desc),
                         model.restoreVolume,
                     ) { model.restoreVolume = it }
+                    OverlaySwitchRow(
+                        stringResource(R.string.setting_dim), stringResource(R.string.setting_dim_desc),
+                        model.dimScreen, overlayAllowed, onRequestOverlay,
+                    ) { model.dimScreen = it }
                     SwitchRow(stringResource(R.string.setting_lock), stringResource(R.string.setting_lock_desc), model.lockEnabled) {
                         model.lockEnabled = it
                     }
@@ -248,6 +255,12 @@ fun SettingsScreen(
                                 stringResource(R.string.lock_admin), stringResource(R.string.lock_admin_desc),
                                 model.lockMethod == LockMethod.DEVICE_ADMIN,
                             ) { model.lockMethod = LockMethod.DEVICE_ADMIN }
+                            AnimatedVisibility(model.lockMethod == LockMethod.SCREEN_TIMEOUT) {
+                                SwitchRow(
+                                    stringResource(R.string.setting_admin_fallback), stringResource(R.string.setting_admin_fallback_desc),
+                                    adminActive,
+                                ) { on -> if (on) onRequestAdmin() else onRemoveAdmin() }
+                            }
                         }
                     }
                 }
@@ -458,6 +471,26 @@ private fun StepperRow(
 }
 
 /** The whole row is clickable (`toggleable`), not just the small switch – bigger touch target. */
+/** Switch for a feature that needs "display over other apps": shows as off until the permission is granted. */
+@Composable
+private fun OverlaySwitchRow(
+    title: String,
+    description: String,
+    enabled: Boolean,
+    overlayAllowed: Boolean,
+    onRequestOverlay: () -> Unit,
+    onChange: (Boolean) -> Unit,
+) {
+    SwitchRow(
+        title,
+        if (overlayAllowed) description else description + " " + stringResource(R.string.overlay_needed),
+        enabled && overlayAllowed,
+    ) { on ->
+        onChange(on)
+        if (on && !overlayAllowed) onRequestOverlay()
+    }
+}
+
 @Composable
 private fun SwitchRow(title: String, description: String, checked: Boolean, onChange: (Boolean) -> Unit) {
     Row(

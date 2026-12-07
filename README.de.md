@@ -26,6 +26,7 @@ Bona Nox ist ein Sleep-Timer für Android für alle, die mit Musik, Podcasts ode
 - **Uhrzeit-Modus** als Alternative zum Countdown: Endzeit am Ziffernblatt ziehen, für eine genaue Uhrzeit antippen oder eigene Uhrzeit-Schnellwahl nutzen.
 - **Auf einen Blick:** Eine Karte auf dem Startbildschirm zeigt die Schnellwahl und was am Timer-Ende passiert. Ein Tipp darauf öffnet diese Einstellungen.
 - **Optionales Ausblenden der Lautstärke** vor dem Pausieren. Wurde die Wiedergabe gestoppt, wird danach die ursprüngliche Lautstärke wiederhergestellt.
+- **Bildschirm abdunkeln** (optional): Der Bildschirm wird dunkler, während die Lautstärke sinkt.
 - **Dauerhafte Benachrichtigung** mit laufendem Countdown und bis zu drei konfigurierbaren Buttons (z. B. −10 Min, +10 Min, Stopp).
 - **Noch wach?** Kurz vor Ende verlängert Schütteln des Handys oder Einschalten des Displays den Timer (mit kurzer Vibration als Bestätigung).
 - **Schnelleinstellungs-Kachel**: Start mit der letzten Dauer, erneutes Tippen verlängert.
@@ -36,7 +37,7 @@ Bona Nox ist ein Sleep-Timer für Android für alle, die mit Musik, Podcasts ode
   - **Bildschirm-Timeout** (Standard). Bona Nox setzt kurz das System-Timeout auf das Minimum, sodass sich der Bildschirm wenige Sekunden später von selbst ausschaltet (meist 10 bis 15 s, je nach Gerät). Danach wird das ursprüngliche Timeout sofort wiederhergestellt. Da es ein normales Ausschalten ist, funktionieren Fingerabdruck- und Gesichtsentsperrung weiterhin.
   - **Geräteadministrator** (optional). Sperrt sofort, Android verlangt danach aber beim nächsten Entsperren PIN oder Muster.
 
-  Hält eine Video-App den Bildschirm an und das Bildschirm-Timeout greift nicht, weicht Bona Nox auf den Geräteadministrator aus (sofern aktiviert).
+  Manche Apps halten den Bildschirm an, zum Beispiel Video-Player oder Apps mit Kurzvideos. Dann greift das Bildschirm-Timeout nicht. Ist der Geräteadministrator aktiviert, sperrt Bona Nox nach 45 s darüber (danach ist einmal die PIN nötig). Einschalten lässt sich das in den Einstellungen unter „Notfalls mit PIN sperren“.
 
   Bona Nox verwendet bewusst keinen Bedienungshilfen-Dienst: Play Protect und viele Hersteller blockieren Apps aus anderen Quellen, die einen solchen anfordern.
 - **Material-3-/Jetpack-Compose-Oberfläche**, mit dunklen Farbstilen: Nacht (Standard), Schwarz (AMOLED), Bernstein, Mono und Material You (Hintergrundbildfarben, ab Android 12).
@@ -69,6 +70,7 @@ Benötigt Android 9 (API 28) oder neuer.
 - **Benachrichtigungen:** Erteile die Benachrichtigungsberechtigung, damit der Countdown sichtbar ist.
 - **Alarme und Erinnerungen:** Erlaube „Alarme & Erinnerungen“ (exakte Alarme), damit Timer pünktlich auslösen.
 - **Akku-Optimierung:** Manche Hersteller (Xiaomi, Samsung, Huawei) beenden Hintergrund-Apps aggressiv. Herstellerspezifische Schritte findest du auf [dontkillmyapp.com](https://dontkillmyapp.com).
+- **Über anderen Apps einblenden** (optional): Nötig für das Abdunkeln. Die Einstellungen fragen danach, wenn du es einschaltest.
 - **Geräteadministrator:** Wenn du ihn nutzt, deaktiviere ihn vor dem Deinstallieren von Bona Nox in den App-Einstellungen (oder in den System-Sicherheitseinstellungen).
 
 ## Entwicklung

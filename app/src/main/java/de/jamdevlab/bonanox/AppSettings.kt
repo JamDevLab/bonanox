@@ -66,6 +66,11 @@ class AppSettings(context: Context) {
             .getOrDefault(LockMethod.SCREEN_TIMEOUT)
         set(value) = prefs.edit { putString(KEY_LOCK_METHOD, value.name) }
 
+    /** Darken the screen during the fade (needs "display over other apps"). */
+    var dimScreen: Boolean
+        get() = prefs.getBoolean(KEY_DIM, true)
+        set(value) = prefs.edit { putBoolean(KEY_DIM, value) }
+
     // --- Still awake? ---
     var shakeEnabled: Boolean
         get() = prefs.getBoolean(KEY_SHAKE, true)
@@ -114,6 +119,7 @@ class AppSettings(context: Context) {
         private const val KEY_RESTORE_VOLUME = "restore_volume"
         private const val KEY_LOCK = "lock_enabled"
         private const val KEY_LOCK_METHOD = "lock_method"
+        private const val KEY_DIM = "dim_screen"
         private const val KEY_SHAKE = "shake_enabled"
         private const val KEY_AWAKE = "awake_enabled"
         private const val KEY_QUICK_EXTEND = "quick_extend_min"

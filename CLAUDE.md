@@ -17,7 +17,7 @@ WSL has about 6 GB RAM: Gradle, Kotlin and the test JVM are capped in `gradle.pr
 
 - `core/`: pure Kotlin logic (timer, dial and clock math), no Android imports, every function tested in `app/src/test/.../core/`.
 - `service/`: foreground `TimerService`, alarms, media pause, fade, shake/screen-on watcher. `TimerStore` holds the state for UI, widgets and tile.
-- `lock/`: `ScreenLocker` (screen-timeout trick, Device Admin fallback).
+- `lock/`: `ScreenLocker` (screen-timeout trick, Device Admin fallback), `ScreenOverlay` (dimming, leaving apps that keep the screen on).
 - `ui/`: Compose screens. `MainActivity.kt` holds the home screen (`SetupPanel`, `RunningPanel`), `Dials.kt`/`ClockDial.kt` the dials.
 - `ui/Theme.kt`: color styles (`DesignStyle`) and type tokens; the only place for design values.
 - `widget/`, `shortcuts/`: RemoteViews widgets, quick settings tile, launcher shortcuts.

@@ -60,7 +60,7 @@ class DocScreenshotTest {
                 if (screen == Screen.SETTINGS) {
                     // In the app the settings sit inside the home screen's dark box; mirror that here.
                     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-                        SettingsScreen(model, adminActive = false, onRemoveAdmin = {}, onBack = {})
+                        SettingsScreen(model, adminActive = false, onRemoveAdmin = {}, onRequestAdmin = {}, overlayAllowed = true, onRequestOverlay = {}, onBack = {})
                     }
                 } else {
                     HomeScreen(model, previewIssues = emptyList())

@@ -31,6 +31,15 @@ class FadeTest {
     }
 
     @Test
+    fun dimAlpha() {
+        assertEquals(0f, Fade.dimAlpha(1f), 0f)
+        assertEquals(Fade.MAX_DIM, Fade.dimAlpha(0f), 0f)
+        assertEquals(Fade.MAX_DIM / 2, Fade.dimAlpha(0.5f), 1e-6f)
+        // Never above the limit, so touches still pass through on Android 12+.
+        assertTrue(Fade.dimAlpha(-1f) <= 0.8f)
+    }
+
+    @Test
     fun volumeIndex() {
         assertEquals(10, Fade.volumeIndex(original = 10, factor = 1f))
         assertEquals(5, Fade.volumeIndex(original = 10, factor = 0.5f))

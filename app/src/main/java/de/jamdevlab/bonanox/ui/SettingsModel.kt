@@ -31,6 +31,7 @@ class SettingsModel(private val s: AppSettings, context: Context) {
     var restoreVolume by persisted(s.restoreVolume) { s.restoreVolume = it }
     var lockEnabled by persisted(s.lockEnabled) { s.lockEnabled = it }
     var lockMethod by persisted(s.lockMethod) { s.lockMethod = it }
+    var dimScreen by persisted(s.dimScreen) { s.dimScreen = it }
 
     var shakeEnabled by persisted(s.shakeEnabled) { s.shakeEnabled = it }
     var awakeEnabled by persisted(s.awakeEnabled) { s.awakeEnabled = it }

@@ -27,6 +27,7 @@ import de.jamdevlab.bonanox.core.TimerButtons
 import de.jamdevlab.bonanox.core.TimerLogic
 import de.jamdevlab.bonanox.core.TimerState
 import de.jamdevlab.bonanox.lock.ScreenLocker
+import de.jamdevlab.bonanox.lock.ScreenOverlay
 import de.jamdevlab.bonanox.ui.MainActivity
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -56,6 +57,7 @@ class TimerService : Service() {
     private lateinit var settings: AppSettings
     private lateinit var media: MediaController
     private lateinit var watcher: AwakeWatcher
+    private lateinit var overlay: ScreenOverlay
 
     private var backupJob: Job? = null
     private var fadeJob: Job? = null
@@ -69,6 +71,7 @@ class TimerService : Service() {
         super.onCreate()
         settings = AppSettings(this)
         media = MediaController(this)
+        overlay = ScreenOverlay(this)
         watcher = AwakeWatcher(this) {
             // Shake or screen turned on near the end: the user is still awake.
             buzz()
@@ -112,6 +115,7 @@ class TimerService : Service() {
     override fun onDestroy() {
         watcher.stop()
         scope.cancel()
+        overlay.hide()
         ScreenLocker.restoreTimeout(this)
         releaseWakeLock()
         super.onDestroy()
@@ -178,6 +182,7 @@ class TimerService : Service() {
                 val target = Fade.volumeIndex(originalVolume, Fade.factor(remaining, fadeMs))
                 // Only ever lower the volume; never fight the user upwards.
                 if (media.musicVolume > target) media.setMusicVolume(target)
+                if (settings.dimScreen) overlay.show(Fade.dimAlpha(Fade.factor(remaining, fadeMs)))
                 delay(250)
             }
             finish()
@@ -194,6 +199,8 @@ class TimerService : Service() {
             // Each step on its own: a failing step (e.g. device admin revoked in the meantime) must
             // neither crash the app at night nor skip the remaining steps.
             try {
+                // Full dim at the end, also when the fade is switched off.
+                if (settings.dimScreen) safely { overlay.show(Fade.MAX_DIM) }
                 safely { media.pausePlayback() }
                 // Restore the volume for next time, but only if playback really stopped,
                 // otherwise the sleeping user would get the music back at full volume.
@@ -216,14 +223,14 @@ class TimerService : Service() {
                 // Screen already dark (the usual case at night): nothing to do.
                 if (!ScreenLocker.isScreenOn(this)) return
                 if (!ScreenLocker.shortenTimeout(this)) return
-                acquireWakeLock(LOCK_WAIT_MS + 10_000)
+                acquireWakeLock(ADMIN_FALLBACK_MS + 10_000)
                 // Wait until the screen has gone dark, then put the user's timeout back.
-                var off = waitForScreenOff(ADMIN_FALLBACK_MS)
-                // Video apps (e.g. Jellyfin, YouTube) may keep the screen on even after pausing.
+                val off = waitForScreenOff(ADMIN_FALLBACK_MS)
+                // Some apps keep the screen on (video players, short-video feeds), so the timeout has no effect.
                 // If device admin is enabled anyway, use it as a fallback.
-                if (!off && ScreenLocker.lockNowWithAdmin(this)) off = true
-                // Otherwise someone is probably still using the phone: give up after LOCK_WAIT_MS.
-                if (!off) waitForScreenOff(LOCK_WAIT_MS - ADMIN_FALLBACK_MS)
+                if (!off) ScreenLocker.lockNowWithAdmin(this)
+                // Otherwise someone is probably still using the phone: give the timeout back right away,
+                // so other apps don't go dark after a few seconds (stopTimer() then removes the dim layer).
                 ScreenLocker.restoreTimeout(this)
             }
         }
@@ -258,6 +265,7 @@ class TimerService : Service() {
     private fun resetFade() {
         fadeJob?.cancel()
         fadeJob = null
+        overlay.hide()
         if (originalVolume >= 0) media.setMusicVolume(originalVolume)
         originalVolume = -1
         savedVolume = -1
@@ -271,6 +279,7 @@ class TimerService : Service() {
 
     private fun stopTimer() {
         if (finishJob?.isActive != true) resetFade() else TimerStore.fading.value = false
+        overlay.hide()
         finishJob = null
         watcher.stop()
         backupJob?.cancel()
@@ -343,8 +352,8 @@ class TimerService : Service() {
         const val CHANNEL_ID = "timer"
         private const val NOTIFICATION_ID = 1
         const val MINUTE = 60_000L
-        private const val LOCK_WAIT_MS = 120_000L
         private const val ADMIN_FALLBACK_MS = 45_000L
+        /** Device minimum screen timeouts are 10-15 s; after this the screen is clearly being kept on. */
         private const val MAX_DURATION_MS = 24 * 60 * MINUTE
         private const val KEY_SAVED_VOLUME = "saved_volume"
         private const val TAG = "BonaNox"

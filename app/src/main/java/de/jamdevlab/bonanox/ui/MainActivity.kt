@@ -92,6 +92,7 @@ import de.jamdevlab.bonanox.core.TimeCalc
 import de.jamdevlab.bonanox.core.TimerButtons
 import de.jamdevlab.bonanox.core.TimerState
 import de.jamdevlab.bonanox.lock.ScreenLocker
+import de.jamdevlab.bonanox.lock.ScreenOverlay
 import de.jamdevlab.bonanox.service.TimerService
 import de.jamdevlab.bonanox.service.TimerStore
 import kotlinx.coroutines.delay
@@ -157,6 +158,7 @@ internal fun HomeScreen(model: SettingsModel, previewIssues: List<SetupIssue>? =
         previewIssues ?: findSetupIssues(context, model.lockEnabled, model.lockMethod, model.batteryHintDismissed)
     }
     val adminActive = remember(resumeCount, showSettings) { ScreenLocker.isAdminActive(context) }
+    val overlayAllowed = remember(resumeCount, showSettings) { ScreenOverlay.canDraw(context) }
 
     val notificationPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         resumeCount++
@@ -182,6 +184,11 @@ internal fun HomeScreen(model: SettingsModel, previewIssues: List<SetupIssue>? =
                     ScreenLocker.removeAdmin(context)
                     resumeCount++
                 },
+                onRequestAdmin = {
+                    adminRequest.launch(ScreenLocker.requestAdminIntent(context, context.getString(R.string.admin_explanation)))
+                },
+                overlayAllowed = overlayAllowed,
+                onRequestOverlay = { context.safeStart(ScreenOverlay.permissionIntent(context)) },
                 onBack = { showSettings = false },
                 scrollToEndSection = settingsAtEnd,
             )

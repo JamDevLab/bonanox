@@ -10,6 +10,15 @@ import kotlin.math.roundToInt
  */
 object Fade {
 
+    /**
+     * Strongest dimming. Android 12+ blocks touches through overlays of other apps that are more
+     * opaque than 0.8, so staying at 0.8 keeps the phone usable for someone still awake.
+     */
+    const val MAX_DIM = 0.8f
+
+    /** Opacity of the dim overlay for a volume [factor]: clear at the start, [MAX_DIM] at the end. */
+    fun dimAlpha(factor: Float): Float = (1f - factor.coerceIn(0f, 1f)) * MAX_DIM
+
     /** Volume factor in [0, 1]: 1 before the fade window, 0 when the timer is due. */
     fun factor(remainingMs: Long, fadeMs: Long): Float {
         if (fadeMs <= 0) return if (remainingMs > 0) 1f else 0f
