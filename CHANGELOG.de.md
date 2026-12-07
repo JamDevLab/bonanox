@@ -6,6 +6,19 @@ Alle nennenswerten Änderungen werden hier dokumentiert. Das Format folgt [Keep 
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-07
+
+### Neu
+
+- Bildschirm abdunkeln: Der Bildschirm wird dunkler, während die Lautstärke sinkt (optional)
+- Schalter „Notfalls mit PIN sperren“: Den Geräteadministrator als Fallback für Apps, die den Bildschirm anhalten, kann man jetzt direkt einschalten
+- Das Abdunkeln braucht die Berechtigung „Über anderen Apps einblenden“, die Einstellungen fragen danach
+
+### Behoben
+
+- Geht der Bildschirm am Timer-Ende nicht aus (etwa weil eine Video-App ihn anhält), wird das Bildschirm-Timeout sofort zurückgesetzt statt erst nach 2 Minuten
+- Ein Bildschirm-Timeout, das nach dem Beenden oder Neuinstallieren der App auf dem Minimum hängen geblieben ist, wird auf 30 s zurückgesetzt
+
 ## [0.1.1] - 2026-12-05
 
 ### Geändert
@@ -49,6 +62,7 @@ Alle nennenswerten Änderungen werden hier dokumentiert. Das Format folgt [Keep 
   - Keine Internet-Berechtigung
   - Keine Werbung, kein Tracking
 
-[Unreleased]: https://github.com/JamDevLab/bonanox/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/JamDevLab/bonanox/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/JamDevLab/bonanox/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/JamDevLab/bonanox/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/JamDevLab/bonanox/releases/tag/v0.1.0

@@ -6,6 +6,19 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-07
+
+### Added
+
+- Dim screen: the screen gets darker while the volume fades out (optional)
+- "Lock with PIN as fallback" switch: device admin can now be turned on directly as a fallback for apps that keep the screen on
+- Dimming needs the "Display over other apps" permission, which the settings ask for
+
+### Fixed
+
+- If the screen does not turn off at the end of the timer (for example because a video app keeps it on), the screen timeout is restored right away instead of after 2 minutes
+- A screen timeout left at the minimum after the app was killed or reinstalled is reset to 30 s
+
 ## [0.1.1] - 2026-12-05
 
 ### Changed
@@ -49,6 +62,7 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
   - No internet permission
   - No ads, no tracking
 
-[Unreleased]: https://github.com/JamDevLab/bonanox/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/JamDevLab/bonanox/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/JamDevLab/bonanox/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/JamDevLab/bonanox/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/JamDevLab/bonanox/releases/tag/v0.1.0

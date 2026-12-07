@@ -1,0 +1,4 @@
+Neu: Der Bildschirm kann beim Ausblenden dunkler werden (optional, braucht „Über anderen Apps einblenden“).
+Neu: „Notfalls mit PIN sperren“ für Apps, die den Bildschirm anhalten.
+Behoben: Bleibt der Bildschirm am Ende an, wird das Bildschirm-Timeout sofort zurückgesetzt.
+Behoben: Ein auf dem Minimum hängendes Bildschirm-Timeout wird auf 30 s zurückgesetzt.

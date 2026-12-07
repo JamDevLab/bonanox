@@ -1,0 +1,4 @@
+New: the screen can get darker while the volume fades out (optional, needs "Display over other apps").
+New: "Lock with PIN as fallback" for apps that keep the screen on.
+Fixed: if the screen stays on at the end, the screen timeout is restored right away.
+Fixed: a screen timeout stuck at the minimum is reset to 30 s.
