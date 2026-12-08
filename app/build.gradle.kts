@@ -15,8 +15,8 @@ android {
         applicationId = "de.jamdevlab.bonanox"
         minSdk = 28
         targetSdk = 36
-        versionCode = 3
-        versionName = "0.2.0"
+        versionCode = 4
+        versionName = "0.2.1"
     }
 
     // Release signing: keystore.properties in the project root (local) or env vars (CI).

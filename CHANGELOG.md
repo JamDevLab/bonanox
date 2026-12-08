@@ -6,6 +6,13 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-08
+
+### Changed
+
+- **Relicense**: Switched from AGPL-3.0-or-later to Apache-2.0 (permissive, no copyleft, no CLA needed)
+- **Contributor agreement removed**: Apache-2.0 inbound=outbound model replaces the explicit CLA
+
 ## [0.2.0] - 2026-12-07
 
 ### Added

@@ -1,8 +1,8 @@
 # Third-party notices / Fremde Komponenten
 
-**English:** Bona Nox itself is licensed under the [AGPL-3.0](LICENSE). The Android app (APK) includes the following third-party libraries. All of them are licensed under the Apache License 2.0, which is compatible with the AGPL-3.0. R8 removes unused code at build time, so the APK only contains the parts that are actually used.
+**English:** Bona Nox itself is licensed under the [Apache-2.0](LICENSE). The Android app (APK) includes the following third-party libraries. All of them are licensed under the Apache License 2.0. R8 removes unused code at build time, so the APK only contains the parts that are actually used.
 
-**Deutsch:** Bona Nox selbst steht unter der [AGPL-3.0](LICENSE). Die Android-App (APK) enthält die folgenden fremden Bibliotheken. Alle stehen unter der Apache License 2.0, die mit der AGPL-3.0 vereinbar ist. R8 entfernt beim Bauen ungenutzten Code, die APK enthält also nur die tatsächlich genutzten Teile.
+**Deutsch:** Bona Nox selbst steht unter der [Apache-2.0](LICENSE). Die Android-App (APK) enthält die folgenden fremden Bibliotheken. Alle stehen unter der Apache License 2.0. R8 entfernt beim Bauen ungenutzten Code, die APK enthält also nur die tatsächlich genutzten Teile.
 
 ## Android app (APK)
 
@@ -13,7 +13,7 @@
 | [Kotlin Standard Library](https://github.com/JetBrains/kotlin) | Apache-2.0 | JetBrains s.r.o. and Kotlin Programming Language contributors |
 | [kotlinx.coroutines](https://github.com/Kotlin/kotlinx.coroutines) | Apache-2.0 | JetBrains s.r.o. and contributors |
 
-The icons from material-icons-core and the pause and volume icons in `ui/BonaNoxIcons.kt` are [Material Symbols/Icons](https://github.com/google/material-design-icons) by Google (Apache-2.0). The app icon is part of Bona Nox (AGPL-3.0-or-later). / Die Icons aus material-icons-core sowie die Pause- und Lautstärke-Icons in `ui/BonaNoxIcons.kt` sind Material Icons von Google (Apache-2.0). Das App-Icon gehört zu Bona Nox (AGPL-3.0-or-later).
+The icons from material-icons-core and the pause and volume icons in `ui/BonaNoxIcons.kt` are [Material Symbols/Icons](https://github.com/google/material-design-icons) by Google (Apache-2.0). The app icon is part of Bona Nox (Apache-2.0). / Die Icons aus material-icons-core sowie die Pause- und Lautstärke-Icons in `ui/BonaNoxIcons.kt` sind Material Icons von Google (Apache-2.0). Das App-Icon gehört zu Bona Nox (Apache-2.0).
 
 ## Build and test only / Nur zum Bauen und Testen
 
