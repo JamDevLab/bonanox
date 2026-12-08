@@ -89,7 +89,7 @@
     <string name="not_now">Später</string>
     <string name="section_about">Über</string>
     <string name="about_version">%1$s %2$s</string>
-    <string name="about_text">Frei und quelloffen unter der AGPL-3.0-or-later, © 2026 JamDevLab. Keine Internet-Berechtigung, keine Werbung, kein Tracking. Nichts verlässt dein Handy.</string>
+    <string name="about_text">Frei und quelloffen unter Apache-2.0, © 2026 JamDevLab. Keine Internet-Berechtigung, keine Werbung, kein Tracking. Nichts verlässt dein Handy.</string>
     <string name="about_source">Quellcode</string>
     <string name="about_license">Lizenz</string>
     <string name="setting_design">Stil</string>

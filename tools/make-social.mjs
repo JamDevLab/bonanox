@@ -59,7 +59,7 @@ h1{font-size:84px;margin-top:36px}
   <div class="tag">Sleep timer for Android</div>
   <div class="sub">Fades out and pauses your media,<br>then turns the screen off.</div>
 </div>
-<div class="foot"><b>Open source</b> &middot; AGPL-3.0 &middot; English &amp; German</div>
+<div class="foot"><b>Open source</b> &middot; Apache-2.0 &middot; English &amp; German</div>
 ${phone(2, 'p1')}${phone(4, 'p3')}${phone(1, 'p2')}
 </body></html>`;
 

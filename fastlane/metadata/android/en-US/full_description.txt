@@ -14,4 +14,4 @@
 <li>English and German</li>
 </ul>
 
-<p>Free software under the AGPL-3.0-or-later.</p>
+<p>Free software under Apache-2.0.</p>

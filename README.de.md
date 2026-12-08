@@ -9,7 +9,7 @@
 [English](README.md) · **Deutsch**
 
 [![Release](https://img.shields.io/github/v/release/JamDevLab/bonanox)](https://github.com/JamDevLab/bonanox/releases/latest)
-[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue)](LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue)](LICENSE)
 [![CI](https://github.com/JamDevLab/bonanox/actions/workflows/ci.yml/badge.svg)](https://github.com/JamDevLab/bonanox/actions/workflows/ci.yml)
 
 </div>
@@ -147,4 +147,4 @@ Dieses Projekt wurde mit Hilfe von KI-Werkzeugen (Claude von Anthropic) entwicke
 
 ## Lizenz
 
-Bona Nox steht unter der [GNU Affero General Public License v3.0](LICENSE) oder neuer (AGPL-3.0-or-later). Copyright (C) 2026 JamDevLab. Komponenten von Dritten: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+Bona Nox steht unter der [Apache License 2.0](LICENSE) (Apache-2.0). Copyright (C) 2026 JamDevLab. Komponenten von Dritten: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

@@ -82,7 +82,7 @@ private fun DesignStyle.label() = when (this) {
     DesignStyle.MATERIAL_YOU -> R.string.design_material_you
 }
 
-/** Public source code (AGPL requires that users can get it). */
+/** Public source code. */
 const val SOURCE_URL = "https://github.com/JamDevLab/bonanox"
 
 private fun Context.openUrl(url: String) {
