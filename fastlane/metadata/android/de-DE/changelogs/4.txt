@@ -1,0 +1,2 @@
+Neu: „Benachrichtigung zurückholen“. Wischst du die Benachrichtigung bei laufendem Timer weg (geht seit Android 14), erscheint sie sofort wieder. Standardmäßig an.
+Lizenz: Bona Nox steht jetzt unter Apache-2.0 (vorher AGPL-3.0-or-later).

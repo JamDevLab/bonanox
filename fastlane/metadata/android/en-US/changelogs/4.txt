@@ -1,0 +1,2 @@
+New: "Bring notification back". If you swipe the notification away while a timer runs (possible since Android 14), it comes back right away. On by default.
+License: Bona Nox is now under Apache-2.0 (previously AGPL-3.0-or-later).
