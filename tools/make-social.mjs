@@ -24,14 +24,13 @@ const dataUri = (file, type = 'image/png') =>
 const icon = dataUri('docs/icon.svg', 'image/svg+xml');
 const shot = (n) => dataUri(`fastlane/metadata/android/en-US/images/phoneScreenshots/${n}.png`);
 
-const COLORS = { bg: '#0D0F1E', glow: '#2A2363', text: '#E5E3F5', accent: '#C9BFFF', muted: '#A9A6C4', star: '#FFD98A' };
+const COLORS = { bg: '#0D0F1E', text: '#E5E3F5', accent: '#C9BFFF', muted: '#A9A6C4', star: '#FFD98A' };
 
 // A phone: rounded frame with a screenshot inside (screenshots are 400x860 dp, ratio 0.465).
 const phone = (n, cls) => `<div class="phone ${cls}"><img src="${shot(n)}"></div>`;
 
 const base = `*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Noto Sans","DejaVu Sans",sans-serif;color:${COLORS.text};position:relative;overflow:hidden;
-  background:radial-gradient(900px 600px at 80% 35%,${COLORS.glow} 0%,${COLORS.bg} 70%)}
+body{font-family:"Noto Sans","DejaVu Sans",sans-serif;color:${COLORS.text};position:relative;overflow:hidden;background:${COLORS.bg}}
 .phone{position:absolute;border-radius:26px;border:3px solid #34365a;background:${COLORS.bg};overflow:hidden;
   box-shadow:0 20px 50px rgba(0,0,0,.6)}
 .phone img{width:100%;height:100%;display:block}
