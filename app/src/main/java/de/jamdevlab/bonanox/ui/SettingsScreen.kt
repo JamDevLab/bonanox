@@ -210,6 +210,10 @@ fun SettingsScreen(
                             onPlus = { model.stepButton(i, up = true) },
                         )
                     }
+                    SwitchRow(
+                        stringResource(R.string.setting_keep_notification), stringResource(R.string.setting_keep_notification_desc),
+                        model.keepNotification,
+                    ) { model.keepNotification = it }
                 }
 
                 Section(

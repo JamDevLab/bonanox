@@ -103,6 +103,11 @@ class TimerService : Service() {
                 abortFinish()
                 stopTimer()
             }
+            ACTION_REPOST -> {
+                // The user swiped the notification away; promoting again posts it anew.
+                goForeground()
+                if (finishJob == null) stopIfIdle()
+            }
             else -> {
                 // ACTION_WAKE from the alarm, or a resume from the UI after the process was restarted.
                 goForeground()
@@ -318,6 +323,14 @@ class TimerService : Service() {
                     PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
                 )
             )
+        if (settings.keepNotification) {
+            builder.setDeleteIntent(
+                PendingIntent.getForegroundService(
+                    this, REQ_REPOST, intent(this, ACTION_REPOST),
+                    PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+                )
+            )
+        }
         if (state is TimerState.Running) {
             val title = if (TimerStore.fading.value) R.string.notif_fading else R.string.notif_running
             builder.setContentTitle(getString(title))
@@ -362,11 +375,13 @@ class TimerService : Service() {
         const val REQ_NOTIFICATION = 100
         const val REQ_WIDGET_BUTTON = 200
         const val REQ_WIDGET_PRESET = 300
+        private const val REQ_REPOST = 400
 
         private const val ACTION_START = "de.jamdevlab.bonanox.START"
         private const val ACTION_ADJUST = "de.jamdevlab.bonanox.ADJUST"
         private const val ACTION_CANCEL = "de.jamdevlab.bonanox.CANCEL"
         private const val ACTION_WAKE = "de.jamdevlab.bonanox.WAKE"
+        private const val ACTION_REPOST = "de.jamdevlab.bonanox.REPOST"
         private const val EXTRA_MS = "ms"
 
         private fun intent(context: Context, action: String, ms: Long = 0) =

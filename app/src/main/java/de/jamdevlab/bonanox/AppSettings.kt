@@ -44,6 +44,11 @@ class AppSettings(context: Context) {
         get() = TimerButtons.parse(prefs.getString(KEY_BUTTONS, null))
         set(value) = prefs.edit { putString(KEY_BUTTONS, TimerButtons.format(value)) }
 
+    /** Re-post the notification when the user swipes it away (possible since Android 14). */
+    var keepNotification: Boolean
+        get() = prefs.getBoolean(KEY_KEEP_NOTIFICATION, true)
+        set(value) = prefs.edit { putBoolean(KEY_KEEP_NOTIFICATION, value) }
+
     // --- End of timer ---
     var fadeEnabled: Boolean
         get() = prefs.getBoolean(KEY_FADE, true)
@@ -114,6 +119,7 @@ class AppSettings(context: Context) {
         private const val KEY_PRESETS = "presets"
         private const val KEY_CLOCK_PRESETS = "clock_presets"
         private const val KEY_BUTTONS = "timer_buttons"
+        private const val KEY_KEEP_NOTIFICATION = "keep_notification"
         private const val KEY_FADE = "fade_enabled"
         private const val KEY_FADE_SECONDS = "fade_seconds"
         private const val KEY_RESTORE_VOLUME = "restore_volume"

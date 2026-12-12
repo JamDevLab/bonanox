@@ -6,6 +6,10 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+### Added
+
+- "Bring notification back" switch: if you swipe the notification away while a timer runs (possible since Android 14), it comes back right away. On by default.
+
 ### Changed
 
 - The license is now Apache-2.0 (previously AGPL-3.0-or-later). The contributor license agreement (CLA) is dropped. Earlier releases stay under their license.

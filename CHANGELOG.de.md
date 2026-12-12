@@ -6,6 +6,10 @@ Alle nennenswerten Änderungen werden hier dokumentiert. Das Format folgt [Keep 
 
 ## [Unreleased]
 
+### Neu
+
+- Schalter „Benachrichtigung zurückholen“: Wischst du die Benachrichtigung bei laufendem Timer weg (geht seit Android 14), erscheint sie sofort wieder. Standardmäßig an.
+
 ### Geändert
 
 - Die Lizenz ist jetzt Apache-2.0 (vorher AGPL-3.0-or-later). Die Beitragsvereinbarung (CLA) entfällt. Frühere Releases bleiben unter ihrer Lizenz.

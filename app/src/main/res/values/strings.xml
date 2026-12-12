@@ -73,6 +73,8 @@
     <string name="section_buttons">Buttons</string>
     <string name="setting_buttons">Timer buttons</string>
     <string name="setting_buttons_desc">Used in the notification, the widget and the running screen. Set a button to 0 to make it a stop button.</string>
+    <string name="setting_keep_notification">Bring notification back</string>
+    <string name="setting_keep_notification_desc">If you swipe the notification away while a timer runs, it comes back right away.</string>
     <string name="setting_button_n">Button %1$d</string>
     <string name="section_end">When the timer ends</string>
     <string name="setting_restore_volume">Restore volume</string>

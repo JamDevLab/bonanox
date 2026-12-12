@@ -68,6 +68,8 @@
     <string name="section_buttons">Tasten</string>
     <string name="setting_buttons">Timer-Tasten</string>
     <string name="setting_buttons_desc">Für Benachrichtigung, Widget und die Timer-Ansicht. Auf 0 gestellt wird die Taste zur Stopp-Taste.</string>
+    <string name="setting_keep_notification">Benachrichtigung zurückholen</string>
+    <string name="setting_keep_notification_desc">Wischst du die Benachrichtigung bei laufendem Timer weg, erscheint sie sofort wieder.</string>
     <string name="setting_button_n">Taste %1$d</string>
     <string name="section_end">Wenn der Timer abläuft</string>
     <string name="setting_restore_volume">Lautstärke wiederherstellen</string>
