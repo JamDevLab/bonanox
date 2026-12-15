@@ -62,6 +62,7 @@ class TimerService : Service() {
     private var backupJob: Job? = null
     private var fadeJob: Job? = null
     private var finishJob: Job? = null
+    private var minuteJob: Job? = null
     private var originalVolume = -1
     private var wakeLock: PowerManager.WakeLock? = null
 
@@ -153,6 +154,7 @@ class TimerService : Service() {
                     onStateChanged()
                 }
                 if (TimerLogic.phase(state, now, fadeMs) == Phase.FADING) startFade(state)
+                startMinuteTicker(state)
             }
             Phase.DUE -> finish()
         }
@@ -167,6 +169,21 @@ class TimerService : Service() {
             if (!watcher.isActive) watcher.start(shake = settings.shakeEnabled, screen = settings.awakeEnabled)
         } else if (watcher.isActive) {
             watcher.stop()
+        }
+    }
+
+    /** Refreshes the "min left" text whenever the minute changes; the chronometer counts by itself. */
+    private fun startMinuteTicker(state: TimerState.Running) {
+        minuteJob?.cancel()
+        if (!settings.notificationMinutes) return
+        // shortcut: coroutine delays can run late in Doze, so the text may lag; the chronometer stays exact.
+        minuteJob = scope.launch {
+            while (true) {
+                val left = state.endAt - System.currentTimeMillis()
+                if (left <= 0) break
+                delay(TimeCalc.msToNextMinute(left))
+                updateNotification()
+            }
         }
     }
 
@@ -288,6 +305,7 @@ class TimerService : Service() {
         finishJob = null
         watcher.stop()
         backupJob?.cancel()
+        minuteJob?.cancel()
         cancelAlarm(this)
         TimerStore.set(this, TimerState.Idle)
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
@@ -334,7 +352,13 @@ class TimerService : Service() {
         if (state is TimerState.Running) {
             val title = if (TimerStore.fading.value) R.string.notif_fading else R.string.notif_running
             builder.setContentTitle(getString(title))
-                .setContentText(getString(R.string.ends_at, TimeCalc.formatClock(state.endAt, ZoneId.systemDefault())))
+                .setContentText(
+                    if (settings.notificationMinutes) {
+                        getString(R.string.minutes_left, TimeCalc.minutesLeft(state.endAt - System.currentTimeMillis()))
+                    } else {
+                        getString(R.string.ends_at, TimeCalc.formatClock(state.endAt, ZoneId.systemDefault()))
+                    }
+                )
                 // The system renders the countdown itself, so we don't have to update every second.
                 .setWhen(state.endAt)
                 .setShowWhen(true)

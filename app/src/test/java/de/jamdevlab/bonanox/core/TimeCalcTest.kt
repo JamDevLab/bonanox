@@ -57,6 +57,22 @@ class TimeCalcTest {
     }
 
     @Test
+    fun minutesLeft() {
+        assertEquals(0, TimeCalc.minutesLeft(0))
+        assertEquals(1, TimeCalc.minutesLeft(1))
+        assertEquals(1, TimeCalc.minutesLeft(min))
+        assertEquals(2, TimeCalc.minutesLeft(min + 1))
+        assertEquals(0, TimeCalc.minutesLeft(-5))
+    }
+
+    @Test
+    fun msToNextMinute() {
+        assertEquals(1L, TimeCalc.msToNextMinute(min + 1))
+        assertEquals(min, TimeCalc.msToNextMinute(2 * min))
+        assertEquals(30_000L, TimeCalc.msToNextMinute(90_000))
+    }
+
+    @Test
     fun formatHoursMinutes() {
         assertEquals("1:25", TimeCalc.formatHoursMinutes(85))
         assertEquals("2:00", TimeCalc.formatHoursMinutes(120))

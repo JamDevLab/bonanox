@@ -214,6 +214,10 @@ fun SettingsScreen(
                         stringResource(R.string.setting_keep_notification), stringResource(R.string.setting_keep_notification_desc),
                         model.keepNotification,
                     ) { model.keepNotification = it }
+                    SwitchRow(
+                        stringResource(R.string.setting_notification_minutes), stringResource(R.string.setting_notification_minutes_desc),
+                        model.notificationMinutes,
+                    ) { model.notificationMinutes = it }
                 }
 
                 Section(

@@ -49,6 +49,11 @@ class AppSettings(context: Context) {
         get() = prefs.getBoolean(KEY_KEEP_NOTIFICATION, true)
         set(value) = prefs.edit { putBoolean(KEY_KEEP_NOTIFICATION, value) }
 
+    /** Notification text shows the minutes left instead of the end time. */
+    var notificationMinutes: Boolean
+        get() = prefs.getBoolean(KEY_NOTIFICATION_MINUTES, false)
+        set(value) = prefs.edit { putBoolean(KEY_NOTIFICATION_MINUTES, value) }
+
     // --- End of timer ---
     var fadeEnabled: Boolean
         get() = prefs.getBoolean(KEY_FADE, true)
@@ -120,6 +125,7 @@ class AppSettings(context: Context) {
         private const val KEY_CLOCK_PRESETS = "clock_presets"
         private const val KEY_BUTTONS = "timer_buttons"
         private const val KEY_KEEP_NOTIFICATION = "keep_notification"
+        private const val KEY_NOTIFICATION_MINUTES = "notification_minutes"
         private const val KEY_FADE = "fade_enabled"
         private const val KEY_FADE_SECONDS = "fade_seconds"
         private const val KEY_RESTORE_VOLUME = "restore_volume"

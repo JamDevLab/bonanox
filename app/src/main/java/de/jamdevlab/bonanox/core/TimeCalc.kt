@@ -30,6 +30,12 @@ object TimeCalc {
         return if (h > 0) "%d:%02d:%02d".format(h, m, s) else "%d:%02d".format(m, s)
     }
 
+    /** Whole minutes left, rounded up, so "1" shows until the very end. */
+    fun minutesLeft(ms: Long): Int = ceil(ms.coerceAtLeast(0) / 60_000.0).toInt()
+
+    /** Milliseconds until [minutesLeft] next changes. */
+    fun msToNextMinute(ms: Long): Long = (ms % 60_000).let { if (it <= 0) 60_000 else it }
+
     /** Formats a duration in whole minutes as "h:mm", e.g. 85 -> "1:25". */
     fun formatHoursMinutes(minutes: Int): String = "%d:%02d".format(minutes / 60, minutes % 60)
 

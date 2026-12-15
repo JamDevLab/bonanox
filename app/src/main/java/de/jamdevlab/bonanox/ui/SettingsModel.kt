@@ -26,6 +26,7 @@ class SettingsModel(private val s: AppSettings, context: Context) {
     var clockPresets by persisted(s.clockPresets) { s.clockPresets = it }
     var timerButtons by persisted(s.timerButtons) { s.timerButtons = it; Surfaces.refresh(app) }
     var keepNotification by persisted(s.keepNotification) { s.keepNotification = it }
+    var notificationMinutes by persisted(s.notificationMinutes) { s.notificationMinutes = it }
 
     var fadeEnabled by persisted(s.fadeEnabled) { s.fadeEnabled = it }
     var fadeSeconds by persisted(s.fadeSeconds) { s.fadeSeconds = it }
