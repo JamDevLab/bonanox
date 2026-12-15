@@ -6,6 +6,12 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-15
+
+### Added
+
+- "Minutes left in notification" switch: the notification text shows "25 min left" instead of the end time. The countdown at the top stays. Off by default.
+
 ## [0.3.0] - 2026-12-12
 
 ### Added
@@ -72,7 +78,8 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
   - No internet permission
   - No ads, no tracking
 
-[Unreleased]: https://github.com/JamDevLab/bonanox/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/JamDevLab/bonanox/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/JamDevLab/bonanox/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/JamDevLab/bonanox/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/JamDevLab/bonanox/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/JamDevLab/bonanox/compare/v0.1.0...v0.1.1

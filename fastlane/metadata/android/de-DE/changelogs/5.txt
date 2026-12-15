@@ -1,0 +1,1 @@
+Neu: „Restminuten in der Benachrichtigung“. Der Text zeigt „Noch 25 Min.“ statt der Endzeit. Der Countdown oben bleibt. Standardmäßig aus.

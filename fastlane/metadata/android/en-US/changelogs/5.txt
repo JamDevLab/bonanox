@@ -1,0 +1,1 @@
+New: "Minutes left in notification". The notification text shows "25 min left" instead of the end time. The countdown at the top stays. Off by default.

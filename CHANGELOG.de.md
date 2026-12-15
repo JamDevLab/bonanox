@@ -6,6 +6,12 @@ Alle nennenswerten Änderungen werden hier dokumentiert. Das Format folgt [Keep 
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-15
+
+### Neu
+
+- Schalter „Restminuten in der Benachrichtigung“: Der Text zeigt „Noch 25 Min.“ statt der Endzeit. Der Countdown oben bleibt. Standardmäßig aus.
+
 ## [0.3.0] - 2026-12-12
 
 ### Neu
@@ -72,7 +78,8 @@ Alle nennenswerten Änderungen werden hier dokumentiert. Das Format folgt [Keep 
   - Keine Internet-Berechtigung
   - Keine Werbung, kein Tracking
 
-[Unreleased]: https://github.com/JamDevLab/bonanox/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/JamDevLab/bonanox/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/JamDevLab/bonanox/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/JamDevLab/bonanox/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/JamDevLab/bonanox/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/JamDevLab/bonanox/compare/v0.1.0...v0.1.1
