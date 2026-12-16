@@ -6,6 +6,8 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-16
+
 ### Added
 
 - "Landscape mode" switch: turn the phone sideways and the dial moves to the left, the controls to the right. Off by default.
@@ -86,7 +88,8 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
   - No internet permission
   - No ads, no tracking
 
-[Unreleased]: https://github.com/JamDevLab/bonanox/compare/v0.3.1...HEAD
+[Unreleased]: https://github.com/JamDevLab/bonanox/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/JamDevLab/bonanox/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/JamDevLab/bonanox/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/JamDevLab/bonanox/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/JamDevLab/bonanox/compare/v0.1.1...v0.2.0

@@ -6,6 +6,8 @@ Alle nennenswerten Änderungen werden hier dokumentiert. Das Format folgt [Keep 
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-16
+
 ### Neu
 
 - Schalter „Querformat“: Drehst du das Handy quer, steht der Kreis links und die Bedienung rechts. Standardmäßig aus.
@@ -86,7 +88,8 @@ Alle nennenswerten Änderungen werden hier dokumentiert. Das Format folgt [Keep 
   - Keine Internet-Berechtigung
   - Keine Werbung, kein Tracking
 
-[Unreleased]: https://github.com/JamDevLab/bonanox/compare/v0.3.1...HEAD
+[Unreleased]: https://github.com/JamDevLab/bonanox/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/JamDevLab/bonanox/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/JamDevLab/bonanox/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/JamDevLab/bonanox/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/JamDevLab/bonanox/compare/v0.1.1...v0.2.0

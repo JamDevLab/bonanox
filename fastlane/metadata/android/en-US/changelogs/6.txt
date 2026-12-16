@@ -1,0 +1,2 @@
+New: "Landscape mode" (off by default). Turn the phone sideways and the dial moves to the left, the controls to the right.
+Changed: the notification text for the remaining time now reads "25 minutes left".
