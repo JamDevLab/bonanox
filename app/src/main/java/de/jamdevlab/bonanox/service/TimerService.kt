@@ -354,7 +354,8 @@ class TimerService : Service() {
             builder.setContentTitle(getString(title))
                 .setContentText(
                     if (settings.notificationMinutes) {
-                        getString(R.string.minutes_left, TimeCalc.minutesLeft(state.endAt - System.currentTimeMillis()))
+                        TimeCalc.minutesLeft(state.endAt - System.currentTimeMillis())
+                            .let { resources.getQuantityString(R.plurals.minutes_left, it, it) }
                     } else {
                         getString(R.string.ends_at, TimeCalc.formatClock(state.endAt, ZoneId.systemDefault()))
                     }

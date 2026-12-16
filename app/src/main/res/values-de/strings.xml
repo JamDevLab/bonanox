@@ -5,7 +5,10 @@
     <string name="notif_running">Schlaftimer läuft</string>
     <string name="notif_fading">Wird leiser…</string>
     <string name="ends_at">Endet um %1$s</string>
-    <string name="minutes_left">Noch %1$d Min.</string>
+    <plurals name="minutes_left">
+        <item quantity="one">%d Minute verbleibend</item>
+        <item quantity="other">%d Minuten verbleibend</item>
+    </plurals>
     <string name="plus_minutes">+%1$d min</string>
     <string name="stop">Stopp</string>
 
@@ -72,7 +75,7 @@
     <string name="setting_keep_notification">Benachrichtigung zurückholen</string>
     <string name="setting_keep_notification_desc">Wischst du die Benachrichtigung bei laufendem Timer weg, erscheint sie sofort wieder.</string>
     <string name="setting_notification_minutes">Restminuten in der Benachrichtigung</string>
-    <string name="setting_notification_minutes_desc">Zeigt „Noch 25 Min.“ statt der Endzeit.</string>
+    <string name="setting_notification_minutes_desc">Zeigt „25 Minuten verbleibend“ statt der Endzeit.</string>
     <string name="setting_button_n">Taste %1$d</string>
     <string name="section_end">Wenn der Timer abläuft</string>
     <string name="setting_restore_volume">Lautstärke wiederherstellen</string>
