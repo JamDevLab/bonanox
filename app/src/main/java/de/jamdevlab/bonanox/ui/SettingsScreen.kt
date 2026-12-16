@@ -315,6 +315,10 @@ fun SettingsScreen(
                             )
                         }
                     }
+                    SwitchRow(
+                        stringResource(R.string.setting_landscape), stringResource(R.string.setting_landscape_desc),
+                        model.landscape,
+                    ) { model.landscape = it }
                 }
 
                 if (Build.VERSION.SDK_INT >= 33) {

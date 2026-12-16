@@ -6,6 +6,14 @@ Alle nennenswerten Änderungen werden hier dokumentiert. Das Format folgt [Keep 
 
 ## [Unreleased]
 
+### Neu
+
+- Schalter „Querformat“: Drehst du das Handy quer, steht der Kreis links und die Bedienung rechts. Standardmäßig aus.
+
+### Geändert
+
+- Der Restminuten-Text in der Benachrichtigung lautet jetzt „25 Minuten verbleibend“.
+
 ## [0.3.1] - 2026-12-15
 
 ### Neu

@@ -79,6 +79,8 @@
     <string name="setting_buttons_desc">Used in the notification, the widget and the running screen. Set a button to 0 to make it a stop button.</string>
     <string name="setting_keep_notification">Bring notification back</string>
     <string name="setting_keep_notification_desc">If you swipe the notification away while a timer runs, it comes back right away.</string>
+    <string name="setting_landscape">Landscape mode</string>
+    <string name="setting_landscape_desc">When you turn the phone sideways, the dial moves to the left and the controls to the right.</string>
     <string name="setting_notification_minutes">Minutes left in notification</string>
     <string name="setting_notification_minutes_desc">Shows “25 minutes left” instead of the end time.</string>
     <string name="setting_button_n">Button %1$d</string>

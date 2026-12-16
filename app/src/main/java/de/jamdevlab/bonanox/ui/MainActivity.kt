@@ -3,6 +3,12 @@ package de.jamdevlab.bonanox.ui
 import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.content.pm.ActivityInfo
+import android.content.res.Configuration
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.material3.ScaffoldDefaults
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
@@ -119,6 +125,10 @@ class MainActivity : ComponentActivity() {
         // If the process was restarted while a timer runs, make sure the service is attached again.
         if (TimerStore.state.value is TimerState.Running) TimerService.resume(this)
         setContent {
+            LaunchedEffect(model.landscape) {
+                requestedOrientation = if (model.landscape) ActivityInfo.SCREEN_ORIENTATION_USER
+                    else ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+            }
             BonaNoxTheme(style = model.designStyle) {
                 HomeScreen(model)
             }
@@ -194,15 +204,19 @@ internal fun HomeScreen(model: SettingsModel, previewIssues: List<SetupIssue>? =
             )
             return@Box
         }
+        val wide = model.landscape && LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
+        val openSettings = { settingsAtEnd = false; showSettings = true }
         Scaffold(
+            contentWindowInsets = if (wide) WindowInsets.safeDrawing else ScaffoldDefaults.contentWindowInsets,
             containerColor = androidx.compose.ui.graphics.Color.Transparent,
             // A transparent container has no matching content color, so text would fall back to black.
             contentColor = MaterialTheme.colorScheme.onBackground,
             topBar = {
-                TopAppBar(
+                // In landscape the height is needed for the controls; settings move next to the mode switch.
+                if (!wide) TopAppBar(
                     title = { Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleLarge) },
                     actions = {
-                        IconButton(onClick = { settingsAtEnd = false; showSettings = true }) {
+                        IconButton(onClick = openSettings) {
                             Icon(Icons.Filled.Settings, contentDescription = stringResource(R.string.settings))
                         }
                     },
@@ -222,7 +236,9 @@ internal fun HomeScreen(model: SettingsModel, previewIssues: List<SetupIssue>? =
             var bottomHeight by remember { mutableStateOf(0.dp) }
             // The dial is as large as the width allows, but shrinks on shorter screens so nothing
             // needs scrolling. Below 200 dp (e.g. landscape) the page scrolls instead.
-            val dialSize = minOf(
+            val dialSize = if (wide) {
+                minOf((maxWidth.coerceAtMost(960.dp) - 56.dp) / 2, panelMinHeight - 16.dp).coerceAtLeast(160.dp)
+            } else minOf(
                 (maxWidth - 32.dp).coerceAtMost(480.dp) * 0.9f,
                 panelMinHeight - ModeSwitchHeight - 24.dp - bottomHeight - 32.dp,
             ).coerceAtLeast(200.dp)
@@ -284,10 +300,10 @@ internal fun HomeScreen(model: SettingsModel, previewIssues: List<SetupIssue>? =
                     label = "panel",
                 ) { shown ->
                     if (shown is TimerState.Running) {
-                        RunningPanel(shown, fading, now, model, dialSize, onBottomMeasured, Modifier.heightIn(min = panelMinHeight))
+                        RunningPanel(shown, fading, now, model, wide, openSettings, dialSize, onBottomMeasured, Modifier.heightIn(min = panelMinHeight))
                     } else {
                         SetupPanel(
-                            model, now, Modifier.heightIn(min = panelMinHeight),
+                            model, now, wide, openSettings, Modifier.heightIn(min = panelMinHeight),
                             dialSize = dialSize,
                             onBottomMeasured = onBottomMeasured,
                             onOpenSettings = { settingsAtEnd = true; showSettings = true },
@@ -311,6 +327,8 @@ internal fun HomeScreen(model: SettingsModel, previewIssues: List<SetupIssue>? =
 private fun SetupPanel(
     model: SettingsModel,
     now: Long,
+    wide: Boolean,
+    onSettings: () -> Unit,
     modifier: Modifier = Modifier,
     dialSize: Dp,
     onBottomMeasured: (Int) -> Unit,
@@ -341,8 +359,9 @@ private fun SetupPanel(
     val haptics = LocalHapticFeedback.current
     val clockTime = LocalTime.of(clockMinuteOfDay / 60, clockMinuteOfDay % 60)
 
-    Column(modifier.widthIn(max = 480.dp).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+    PanelLayout(wide, modifier, top = {
+      Row(verticalAlignment = Alignment.CenterVertically) {
+        SingleChoiceSegmentedButtonRow(Modifier.weight(1f)) {
             Mode.entries.forEachIndexed { i, m ->
                 SegmentedButton(
                     selected = mode == m,
@@ -351,10 +370,9 @@ private fun SetupPanel(
                 ) { Text(stringResource(if (m == Mode.DURATION) R.string.mode_duration else R.string.mode_clock)) }
             }
         }
-        Spacer(Modifier.height(24.dp))
-        // The dial sits centered in the free space between mode switch and card.
-        Spacer(Modifier.weight(1f))
-
+        if (wide) SettingsButton(onSettings)
+      }
+    }, dial = {
         val dialModifier = Modifier.size(dialSize)
         if (mode == Mode.DURATION) {
             DurationDial(minutes = minutes, onMinutesChange = { minutes = it }, modifier = dialModifier) {
@@ -405,8 +423,7 @@ private fun SetupPanel(
             }
         }
 
-        Spacer(Modifier.weight(1f))
-        Spacer(Modifier.height(16.dp)) // minimum gap when the screen is too short
+    }) {
         // RunningPanel builds the same card (label, 48dp row, divider, end actions) and a 64dp button,
         // so the free space splits the same way and the ring appears exactly where the dial was.
         Column(Modifier.onSizeChanged { onBottomMeasured(it.height) }) {
@@ -463,6 +480,8 @@ private fun RunningPanel(
     fading: Boolean,
     now: Long,
     model: SettingsModel,
+    wide: Boolean,
+    onSettings: () -> Unit,
     dialSize: Dp,
     onBottomMeasured: (Int) -> Unit,
     modifier: Modifier = Modifier,
@@ -482,10 +501,12 @@ private fun RunningPanel(
     val textT = introSlice(intro.value, 0.35f, 0.75f)
     val buttonsT = introSlice(intro.value, 0.5f, 1f)
 
-    Column(modifier.widthIn(max = 480.dp).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        // Same top offset, ring size and bottom layout as SetupPanel, so the ring stays in place on start.
-        Spacer(Modifier.height(ModeSwitchHeight + 24.dp))
-        Spacer(Modifier.weight(1f))
+    // Same top height, ring size and bottom layout as SetupPanel, so the ring stays in place on start.
+    PanelLayout(wide, modifier, top = {
+        Box(Modifier.fillMaxWidth().height(ModeSwitchHeight), contentAlignment = Alignment.CenterEnd) {
+            if (wide) SettingsButton(onSettings)
+        }
+    }, dial = {
         ProgressRing(progress * ringT, Modifier.size(dialSize)) {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -508,8 +529,7 @@ private fun RunningPanel(
                 }
             }
         }
-        Spacer(Modifier.weight(1f))
-        Spacer(Modifier.height(16.dp))
+    }) {
         Column(
             Modifier
                 .onSizeChanged { onBottomMeasured(it.height) }
@@ -542,6 +562,13 @@ private fun RunningPanel(
                 colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
             ) { Text(stringResource(R.string.stop), style = MaterialTheme.typography.titleMedium) }
         }
+    }
+}
+
+@Composable
+private fun SettingsButton(onClick: () -> Unit) {
+    IconButton(onClick = onClick) {
+        Icon(Icons.Filled.Settings, contentDescription = stringResource(R.string.settings))
     }
 }
 

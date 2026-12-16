@@ -74,6 +74,8 @@
     <string name="setting_buttons_desc">Für Benachrichtigung, Widget und die Timer-Ansicht. Auf 0 gestellt wird die Taste zur Stopp-Taste.</string>
     <string name="setting_keep_notification">Benachrichtigung zurückholen</string>
     <string name="setting_keep_notification_desc">Wischst du die Benachrichtigung bei laufendem Timer weg, erscheint sie sofort wieder.</string>
+    <string name="setting_landscape">Querformat</string>
+    <string name="setting_landscape_desc">Drehst du das Handy quer, steht der Kreis links und die Bedienung rechts.</string>
     <string name="setting_notification_minutes">Restminuten in der Benachrichtigung</string>
     <string name="setting_notification_minutes_desc">Zeigt „25 Minuten verbleibend“ statt der Endzeit.</string>
     <string name="setting_button_n">Taste %1$d</string>

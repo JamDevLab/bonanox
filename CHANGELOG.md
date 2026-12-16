@@ -6,6 +6,14 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+### Added
+
+- "Landscape mode" switch: turn the phone sideways and the dial moves to the left, the controls to the right. Off by default.
+
+### Changed
+
+- The minutes-left notification text now reads "25 minutes left".
+
 ## [0.3.1] - 2026-12-15
 
 ### Added

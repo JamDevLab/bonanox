@@ -105,6 +105,10 @@ class AppSettings(context: Context) {
         get() = prefs.getString(KEY_DESIGN, null) ?: ""
         set(value) = prefs.edit { putString(KEY_DESIGN, value) }
 
+    var landscape: Boolean
+        get() = prefs.getBoolean(KEY_LANDSCAPE, false)
+        set(value) = prefs.edit { putBoolean(KEY_LANDSCAPE, value) }
+
     var batteryHintDismissed: Boolean
         get() = prefs.getBoolean(KEY_BATTERY_HINT, false)
         set(value) = prefs.edit { putBoolean(KEY_BATTERY_HINT, value) }
@@ -137,6 +141,7 @@ class AppSettings(context: Context) {
         private const val KEY_QUICK_EXTEND = "quick_extend_min"
         private const val KEY_ATTENTIVE = "attentive_min"
         private const val KEY_BATTERY_HINT = "battery_hint_dismissed"
+        private const val KEY_LANDSCAPE = "landscape"
         private const val KEY_DESIGN = "design_style"
     }
 }
