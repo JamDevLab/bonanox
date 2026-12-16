@@ -29,7 +29,7 @@ internal fun PanelLayout(
             Spacer(Modifier.width(24.dp))
             Column(Modifier.weight(1f)) {
                 top()
-                Spacer(Modifier.height(12.dp))
+                Spacer(Modifier.height(8.dp))
                 bottom()
             }
         }

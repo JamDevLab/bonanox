@@ -230,14 +230,16 @@ internal fun HomeScreen(model: SettingsModel, previewIssues: List<SetupIssue>? =
           BoxWithConstraints(Modifier.padding(padding).fillMaxSize()) {
             val density = LocalDensity.current
             var cardsHeight by remember { mutableStateOf(0.dp) }
-            val panelMinHeight = (maxHeight - cardsHeight - (if (issues.isEmpty()) 8.dp else 24.dp) - 24.dp).coerceAtLeast(0.dp)
+            val edgeTop = if (wide) 4.dp else 8.dp
+            val edgeBottom = if (wide) 4.dp else 24.dp
+            val panelMinHeight = (maxHeight - cardsHeight - (if (issues.isEmpty()) edgeTop else 24.dp) - edgeBottom).coerceAtLeast(0.dp)
             // Height of card + button below the dial. Both panels report it (same layout), so it is
             // known after the first frame no matter which one is shown.
             var bottomHeight by remember { mutableStateOf(0.dp) }
             // The dial is as large as the width allows, but shrinks on shorter screens so nothing
             // needs scrolling. Below 200 dp (e.g. landscape) the page scrolls instead.
             val dialSize = if (wide) {
-                minOf((maxWidth.coerceAtMost(960.dp) - 56.dp) / 2, panelMinHeight - 16.dp).coerceAtLeast(160.dp)
+                minOf((maxWidth.coerceAtMost(960.dp) - 56.dp) / 2, panelMinHeight - 8.dp).coerceAtLeast(160.dp)
             } else minOf(
                 (maxWidth - 32.dp).coerceAtMost(480.dp) * 0.9f,
                 panelMinHeight - ModeSwitchHeight - 24.dp - bottomHeight - 32.dp,
@@ -248,7 +250,7 @@ internal fun HomeScreen(model: SettingsModel, previewIssues: List<SetupIssue>? =
                     .fillMaxSize()
                     .verticalScroll(rememberScrollState())
                     .padding(horizontal = 16.dp)
-                    .padding(bottom = 24.dp),
+                    .padding(bottom = edgeBottom),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Column(
@@ -280,7 +282,7 @@ internal fun HomeScreen(model: SettingsModel, previewIssues: List<SetupIssue>? =
                         )
                     }
                 }
-                Spacer(Modifier.height(if (issues.isEmpty()) 8.dp else 24.dp))
+                Spacer(Modifier.height(if (issues.isEmpty()) edgeTop else 24.dp))
 
                 // AnimatedContent cross-fades between the two layouts when the timer starts or stops.
                 // contentKey: only animate when switching between idle and running, not on every extension.
@@ -430,18 +432,18 @@ private fun SetupPanel(
           // Presets and "when the timer ends" share one tonal card: Material 3 groups related
           // controls with a surface color instead of empty space.
           Surface(color = MaterialTheme.colorScheme.surfaceContainer, shape = MaterialTheme.shapes.extraLarge) {
-            Column(Modifier.fillMaxWidth().padding(16.dp)) {
+            Column(Modifier.fillMaxWidth().padding(if (wide) 12.dp else 16.dp)) {
                 CardLabel(stringResource(R.string.setting_presets))
                 if (mode == Mode.DURATION) {
                     PresetRow(model.presets, selected = minutes, label = { "$it" }) { minutes = it }
                 } else {
                     PresetRow(model.clockPresets, selected = clockMinuteOfDay, label = ::formatMinuteOfDay) { clockMinuteOfDay = it }
                 }
-                HorizontalDivider(Modifier.padding(vertical = 16.dp), color = MaterialTheme.colorScheme.outlineVariant)
-                EndActions(model, onClick = onOpenSettings)
+                HorizontalDivider(Modifier.padding(vertical = if (wide) 8.dp else 16.dp), color = MaterialTheme.colorScheme.outlineVariant)
+                EndActions(model, wide, onClick = onOpenSettings)
             }
           }
-          Spacer(Modifier.height(16.dp))
+          Spacer(Modifier.height(if (wide) 8.dp else 16.dp))
         Button(
             onClick = {
                 val ms = if (mode == Mode.DURATION) {
@@ -453,7 +455,7 @@ private fun SetupPanel(
                 haptics.performHapticFeedback(HapticFeedbackType.Confirm)
                 onStart(ms)
             },
-            modifier = Modifier.fillMaxWidth().height(64.dp),
+            modifier = Modifier.fillMaxWidth().height(if (wide) 48.dp else 64.dp),
             shape = CircleShape,
             contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
         ) {
@@ -536,7 +538,7 @@ private fun RunningPanel(
                 .graphicsLayer { alpha = buttonsT; translationY = (1f - buttonsT) * 24.dp.toPx() },
         ) {
             Surface(color = MaterialTheme.colorScheme.surfaceContainer, shape = MaterialTheme.shapes.extraLarge) {
-                Column(Modifier.fillMaxWidth().padding(16.dp)) {
+                Column(Modifier.fillMaxWidth().padding(if (wide) 12.dp else 16.dp)) {
                     CardLabel(stringResource(R.string.adjust_timer))
                     // Same 48dp height as the preset chips row in SetupPanel.
                     Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -549,15 +551,15 @@ private fun RunningPanel(
                             ) { Text(TimerService.buttonLabel(context, m), style = MaterialTheme.typography.titleSmall) }
                         }
                     }
-                    HorizontalDivider(Modifier.padding(vertical = 16.dp), color = MaterialTheme.colorScheme.outlineVariant)
-                    EndActions(model, onClick = null)
+                    HorizontalDivider(Modifier.padding(vertical = if (wide) 8.dp else 16.dp), color = MaterialTheme.colorScheme.outlineVariant)
+                    EndActions(model, wide, onClick = null)
                 }
             }
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(if (wide) 8.dp else 16.dp))
             // Same size and place as the start button.
             OutlinedButton(
                 onClick = { TimerService.cancel(context) },
-                modifier = Modifier.fillMaxWidth().height(64.dp),
+                modifier = Modifier.fillMaxWidth().height(if (wide) 48.dp else 64.dp),
                 shape = CircleShape,
                 colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
             ) { Text(stringResource(R.string.stop), style = MaterialTheme.typography.titleMedium) }
@@ -630,7 +632,7 @@ private fun CardLabel(text: String) {
  * where these steps are switched on and off. Without onClick it is only shown.
  */
 @Composable
-private fun EndActions(model: SettingsModel, onClick: (() -> Unit)?) {
+private fun EndActions(model: SettingsModel, compact: Boolean, onClick: (() -> Unit)?) {
     val actions = listOfNotNull(
         if (model.fadeEnabled) BonaNoxIcons.VolumeDown to stringResource(R.string.end_fade, model.fadeSeconds) else null,
         BonaNoxIcons.Pause to stringResource(R.string.end_pause),
@@ -642,7 +644,8 @@ private fun EndActions(model: SettingsModel, onClick: (() -> Unit)?) {
             .fillMaxWidth()
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier.semantics(mergeDescendants = true) {})
     ) {
-        CardLabel(stringResource(R.string.section_end))
+        // Landscape on a phone has about 300 dp of height; the icon labels explain themselves.
+        if (!compact) CardLabel(stringResource(R.string.section_end))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceAround) {
             actions.forEach { (icon, label) ->
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
