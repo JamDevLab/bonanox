@@ -6,6 +6,14 @@ Alle nennenswerten Änderungen werden hier dokumentiert. Das Format folgt [Keep 
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-19
+
+### Behoben
+
+- Hat Android die App während des Ausblendens beendet, wird die ursprüngliche Lautstärke beim Ende oder Abbrechen des Timers wieder hergestellt.
+- Die Kachel in den Schnelleinstellungen stürzt nicht mehr ab, wenn sie einen laufenden Timer nicht direkt verlängern kann; sie nutzt dann die unsichtbare Hilfs-Activity.
+- Der Einrichtungs-Hinweis zur Benachrichtigung nennt keine feste „+5 min“-Taste mehr, da die Tasten einstellbar sind.
+
 ## [0.4.0] - 2026-12-16
 
 ### Neu

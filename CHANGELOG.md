@@ -6,6 +6,14 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-19
+
+### Fixed
+
+- If Android ended the app during the volume fade, the original volume is now restored when the timer finishes or is cancelled.
+- The quick settings tile no longer crashes when it cannot extend a running timer directly; it falls back to the invisible helper activity.
+- The notification setup hint no longer names a fixed "+5 min" button, since the buttons are configurable.
+
 ## [0.4.0] - 2026-12-16
 
 ### Added

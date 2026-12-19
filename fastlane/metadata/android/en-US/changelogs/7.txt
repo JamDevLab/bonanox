@@ -1,0 +1,1 @@
+Fixed: the original volume is restored after the app was ended during the fade, and the quick settings tile no longer crashes when extending a running timer.

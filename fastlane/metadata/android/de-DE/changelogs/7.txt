@@ -1,0 +1,1 @@
+Behoben: Die ursprüngliche Lautstärke wird auch nach einem App-Ende während des Ausblendens wiederhergestellt, und die Kachel stürzt beim Verlängern eines laufenden Timers nicht mehr ab.
