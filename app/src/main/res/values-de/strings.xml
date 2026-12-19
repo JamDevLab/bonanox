@@ -48,7 +48,7 @@
     <string name="remove_admin_desc">Nötig, bevor du Bona Nox deinstallierst.</string>
 
     <string name="setup_notif_title">Benachrichtigungen erlauben</string>
-    <string name="setup_notif_desc">Zeigt den Countdown mit den Tasten +5 min und Stopp.</string>
+    <string name="setup_notif_desc">Zeigt den Countdown mit den Tasten zum Verlängern und Stopp.</string>
     <string name="setup_exact_title">Pünktlich auslösen</string>
     <string name="setup_exact_desc">Erlaube „Wecker &amp; Erinnerungen“, sonst kann Android den Timer um einige Minuten verzögern.</string>
     <string name="setup_timeout_title">Bildschirmsperre einrichten</string>

@@ -53,25 +53,33 @@ class TimerTileService : TileService() {
         super.onClick()
         val settings = AppSettings(this)
         if (TimerStore.state.value is TimerState.Running) {
-            TimerService.adjust(this, settings.quickExtendMin * TimerService.MINUTE)
+            val minutes = settings.quickExtendMin
+            try {
+                TimerService.adjust(this, minutes * TimerService.MINUTE)
+            } catch (_: IllegalStateException) {
+                launchViaActivity(ActionActivity.adjustIntent(this, minutes))
+            }
         } else {
             val minutes = settings.lastDurationMin
             try {
                 TimerService.start(this, minutes * TimerService.MINUTE)
             } catch (_: IllegalStateException) {
-                // Some Android versions don't let a tile start a foreground service directly:
-                // go through the invisible trampoline activity instead.
-                val intent = ActionActivity.startIntent(this, minutes)
-                if (Build.VERSION.SDK_INT >= 34) {
-                    startActivityAndCollapse(
-                        PendingIntent.getActivity(this, 0, intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
-                    )
-                } else {
-                    startLegacy(intent)
-                }
+                launchViaActivity(ActionActivity.startIntent(this, minutes))
             }
         }
         render()
+    }
+
+    // Some Android versions don't let a tile start a foreground service directly (e.g. after the
+    // process was killed): go through the invisible trampoline activity instead.
+    private fun launchViaActivity(intent: android.content.Intent) {
+        if (Build.VERSION.SDK_INT >= 34) {
+            startActivityAndCollapse(
+                PendingIntent.getActivity(this, 0, intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+            )
+        } else {
+            startLegacy(intent)
+        }
     }
 
     // Only used below Android 14, where the PendingIntent variant does not exist yet.

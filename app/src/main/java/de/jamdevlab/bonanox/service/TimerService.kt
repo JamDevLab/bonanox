@@ -226,7 +226,10 @@ class TimerService : Service() {
                 safely { media.pausePlayback() }
                 // Restore the volume for next time, but only if playback really stopped,
                 // otherwise the sleeping user would get the music back at full volume.
-                safely { if (settings.restoreVolume && originalVolume >= 0 && !media.isPlaying) media.setMusicVolume(originalVolume) }
+                safely {
+                    val volume = originalVolume.takeIf { it >= 0 } ?: savedVolume
+                    if (settings.restoreVolume && volume >= 0 && !media.isPlaying) media.setMusicVolume(volume)
+                }
                 originalVolume = -1
                 savedVolume = -1
                 if (settings.lockEnabled) safely { lockScreen() }
@@ -288,7 +291,9 @@ class TimerService : Service() {
         fadeJob?.cancel()
         fadeJob = null
         overlay.hide()
-        if (originalVolume >= 0) media.setMusicVolume(originalVolume)
+        // After a process kill only the persisted value is left.
+        val volume = originalVolume.takeIf { it >= 0 } ?: savedVolume
+        if (volume >= 0) media.setMusicVolume(volume)
         originalVolume = -1
         savedVolume = -1
         TimerStore.fading.value = false

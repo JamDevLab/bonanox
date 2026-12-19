@@ -53,7 +53,7 @@
 
     <!-- Setup -->
     <string name="setup_notif_title">Allow notifications</string>
-    <string name="setup_notif_desc">Shows the countdown with +5 min and Stop buttons.</string>
+    <string name="setup_notif_desc">Shows the countdown with extend and Stop buttons.</string>
     <string name="setup_exact_title">Fire on time</string>
     <string name="setup_exact_desc">Allow “Alarms &amp; reminders”, otherwise Android may delay the timer by a few minutes.</string>
     <string name="setup_timeout_title">Set up screen lock</string>

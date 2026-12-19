@@ -22,13 +22,21 @@ class ActionActivity : Activity() {
                 val minutes = intent.getIntExtra(EXTRA_MINUTES, 0)
                 if (minutes in 1..24 * 60) TimerService.start(this, minutes * TimerService.MINUTE)
             }
+            ACTION_ADJUST -> {
+                val minutes = intent.getIntExtra(EXTRA_MINUTES, 0)
+                if (minutes in -24 * 60..24 * 60) TimerService.adjust(this, minutes * TimerService.MINUTE)
+            }
         }
         finish()
     }
 
     companion object {
         const val ACTION_START = "de.jamdevlab.bonanox.action.START_TIMER"
+        const val ACTION_ADJUST = "de.jamdevlab.bonanox.action.ADJUST_TIMER"
         const val EXTRA_MINUTES = "minutes"
+
+        fun adjustIntent(context: Context, minutes: Int) =
+            startIntent(context, minutes).setAction(ACTION_ADJUST)
 
         fun startIntent(context: Context, minutes: Int) =
             Intent(context, ActionActivity::class.java)
