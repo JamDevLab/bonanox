@@ -26,6 +26,7 @@ import de.jamdevlab.bonanox.core.TimeCalc
 import de.jamdevlab.bonanox.core.TimerButtons
 import de.jamdevlab.bonanox.core.TimerLogic
 import de.jamdevlab.bonanox.core.TimerState
+import de.jamdevlab.bonanox.formatClock
 import de.jamdevlab.bonanox.lock.ScreenLocker
 import de.jamdevlab.bonanox.lock.ScreenOverlay
 import de.jamdevlab.bonanox.ui.MainActivity
@@ -39,7 +40,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
-import java.time.ZoneId
 
 /**
  * Foreground service that owns a running timer.
@@ -88,6 +88,7 @@ class TimerService : Service() {
                 // A new timer while the old one is still finishing (pausing / waiting for the screen
                 // to go dark): stop that first, otherwise its final stopTimer() would end the new timer.
                 abortFinish()
+                dropStaleVolume()
                 resetFade()
                 val ms = intent.getLongExtra(EXTRA_MS, 0).coerceIn(TimerLogic.MIN_DURATION_MS, MAX_DURATION_MS)
                 TimerStore.set(this, TimerLogic.start(System.currentTimeMillis(), ms))
@@ -96,6 +97,7 @@ class TimerService : Service() {
             ACTION_ADJUST -> {
                 // Can arrive via startForegroundService (tile, widget), so always promote first.
                 goForeground()
+                dropStaleVolume()
                 adjust(intent.getLongExtra(EXTRA_MS, 0))
                 stopIfIdle()
             }
@@ -130,7 +132,12 @@ class TimerService : Service() {
 
     private fun adjust(deltaMs: Long) {
         val state = TimerStore.state.value
-        if (state !is TimerState.Running || finishJob != null || deltaMs == 0L) return
+        if (state !is TimerState.Running || deltaMs == 0L) return
+        if (finishJob != null) {
+            // Still awake while the screen is about to turn off: more time stops the ending, less changes nothing.
+            if (deltaMs < 0) return
+            abortFinish()
+        }
         resetFade()
         TimerStore.set(this, TimerLogic.adjust(state, System.currentTimeMillis(), deltaMs))
         onStateChanged()
@@ -138,6 +145,7 @@ class TimerService : Service() {
 
     /** Re-evaluates what to do after any change: count, watch, fade or finish. */
     private fun onStateChanged() {
+        if (finishJob != null) return
         val state = TimerStore.state.value as? TimerState.Running ?: return stopTimer()
         val now = System.currentTimeMillis()
         val fadeMs = settings.fadeMs
@@ -155,6 +163,7 @@ class TimerService : Service() {
                     onStateChanged()
                 }
                 if (TimerLogic.phase(state, now, fadeMs) == Phase.FADING) startFade(state)
+                else if (fadeJob != null) resetFade() // the fade was switched off or shortened meanwhile
                 startMinuteTicker(state)
             }
             Phase.DUE -> finish()
@@ -167,7 +176,7 @@ class TimerService : Service() {
             // Keep the CPU awake so sensor events and the countdown keep running with the screen off.
             // Renewed on every change, because an extension moves the end further away.
             acquireWakeLock(state.remainingMs(now) + 30_000)
-            if (!watcher.isActive) watcher.start(shake = settings.shakeEnabled, screen = settings.awakeEnabled)
+            watcher.start(shake = settings.shakeEnabled, screen = settings.awakeEnabled)
         } else if (watcher.isActive) {
             watcher.stop()
         }
@@ -305,6 +314,11 @@ class TimerService : Service() {
         get() = getSharedPreferences("timer", MODE_PRIVATE).getInt(KEY_SAVED_VOLUME, -1)
         set(value) = getSharedPreferences("timer", MODE_PRIVATE).edit { putInt(KEY_SAVED_VOLUME, value) }
 
+    /** Without a timer the saved volume is left over from an old one; the user has chosen another since. */
+    private fun dropStaleVolume() {
+        if (TimerStore.state.value == TimerState.Idle) savedVolume = -1
+    }
+
     private fun stopTimer() {
         if (finishJob?.isActive != true) resetFade() else TimerStore.fading.value = false
         overlay.hide()
@@ -363,7 +377,7 @@ class TimerService : Service() {
                         TimeCalc.minutesLeft(state.endAt - System.currentTimeMillis())
                             .let { resources.getQuantityString(R.plurals.minutes_left, it, it) }
                     } else {
-                        getString(R.string.ends_at, TimeCalc.formatClock(state.endAt, ZoneId.systemDefault()))
+                        getString(R.string.ends_at, formatClock(state.endAt))
                     }
                 )
                 // The system renders the countdown itself, so we don't have to update every second.
@@ -433,6 +447,24 @@ class TimerService : Service() {
 
         /** Re-attach to a timer that survived a process restart. */
         fun resume(context: Context) = ContextCompat.startForegroundService(context, intent(context, ACTION_WAKE))
+
+        /** The running timer has new settings (fade, watcher, notification). */
+        fun settingsChanged(context: Context) {
+            if (TimerStore.state.value is TimerState.Running) resume(context)
+        }
+
+        /** After a reboot or an app update: go on with the timer, or undo a fade that was cut off. */
+        fun afterRestart(context: Context) {
+            TimerStore.load(context)
+            if (TimerStore.state.value is TimerState.Running) {
+                resume(context)
+                return
+            }
+            val prefs = context.getSharedPreferences("timer", MODE_PRIVATE)
+            val volume = prefs.getInt(KEY_SAVED_VOLUME, -1)
+            if (volume >= 0) MediaController(context).setMusicVolume(volume)
+            prefs.edit { remove(KEY_SAVED_VOLUME) }
+        }
 
         /** PendingIntent that starts a timer, e.g. for widget preset buttons. */
         fun startPendingIntent(context: Context, minutes: Int, requestCode: Int): PendingIntent =

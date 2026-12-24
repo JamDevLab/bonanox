@@ -11,6 +11,15 @@ Alle nennenswerten Änderungen werden hier dokumentiert. Das Format folgt [Keep 
 - Die Musik stoppt auch dann noch, wenn Android den Alarm des Timers mehr als zwei Minuten zu spät zustellt.
 - Beim Start eines Timers öffnen sich nicht mehr die Benachrichtigungseinstellungen, wenn Benachrichtigungen nicht erlaubt sind.
 - Ein neuer Timer, der während des Endes des alten startet, blockiert den Ton anderer Apps nicht mehr.
+- Ein laufender Timer läuft nach einem Neustart des Handys oder einem App-Update weiter.
+- „+10 min“ wirkt auch dann noch, wenn der Timer gerade endet und der Bildschirm gleich ausgeht.
+- Geänderte Einstellungen (Ausblenden, Schütteln, Benachrichtigung) gelten auch für einen Timer, der schon läuft.
+- Uhrzeiten richten sich nach dem 12- oder 24-Stunden-Format des Handys.
+- Eine Lautstärke, die von einem abgebrochenen Ausblenden übrig ist, wird beim Start eines späteren Timers nicht mehr gesetzt. Nach einem Neustart wird sie sofort wiederhergestellt.
+
+### Sicherheit
+
+- Andere Apps können über die unsichtbare Hilfs-Activity keinen Timer mehr starten oder ändern.
 
 ## [0.4.1] - 2026-12-19
 

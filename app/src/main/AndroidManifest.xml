@@ -8,6 +8,8 @@
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Continues a running timer after a reboot. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
     <!-- Special permission granted by the user in system settings; used to shorten the screen timeout. -->
     <uses-permission android:name="android.permission.WRITE_SETTINGS" />
@@ -43,11 +45,12 @@
             </intent-filter>
         </activity>
 
-        <!-- Invisible trampoline for launcher shortcuts and the tile fallback. -->
+        <!-- Invisible trampoline for launcher shortcuts and the tile fallback. Not exported, so other apps
+             cannot start timers; the system opens shortcuts in the name of this app. -->
         <activity
             android:name=".shortcuts.ActionActivity"
             android:excludeFromRecents="true"
-            android:exported="true"
+            android:exported="false"
             android:noHistory="true"
             android:taskAffinity=""
             android:theme="@style/Theme.BonaNox.Translucent" />
@@ -105,6 +108,15 @@
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="Sleep timer: counts down while the screen is off, then pauses media playback and locks the screen." />
         </service>
+
+        <receiver
+            android:name=".service.RestartReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
 
         <receiver
             android:name=".lock.LockAdminReceiver"

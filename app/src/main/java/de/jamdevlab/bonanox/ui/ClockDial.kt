@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.dp
 import de.jamdevlab.bonanox.R
 import de.jamdevlab.bonanox.core.ClockMath
 import de.jamdevlab.bonanox.core.DialMath
+import de.jamdevlab.bonanox.formatMinuteOfDay
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
@@ -56,9 +57,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.Animatable
-
-/** "23:05" for a minute of the day. */
-fun formatMinuteOfDay(minuteOfDay: Int): String = "%02d:%02d".format(minuteOfDay / 60, minuteOfDay % 60)
 
 /**
  * 12-hour clock face to pick an end time. The knob points at the end time; the arc runs from
@@ -75,6 +73,7 @@ fun ClockDial(
     modifier: Modifier = Modifier,
     content: @Composable BoxScope.() -> Unit,
 ) {
+    val context = LocalContext.current
     val haptics = LocalHapticFeedback.current
     val current by rememberUpdatedState(minuteOfDay)
     val now by rememberUpdatedState(nowMinuteOfDay)
@@ -98,7 +97,7 @@ fun ClockDial(
             // TalkBack: reads the end time; swipe up/down moves it in 5-minute steps.
             .semantics {
                 contentDescription = label
-                stateDescription = formatMinuteOfDay(current)
+                stateDescription = context.formatMinuteOfDay(current)
                 progressBarRangeInfo = ProgressBarRangeInfo(current.toFloat(), 0f..(ClockMath.MINUTES_PER_DAY - 1).toFloat())
                 setProgress { requested ->
                     if (requested != current.toFloat()) change(ClockMath.step(current, up = requested > current))

@@ -11,13 +11,12 @@ import android.view.View
 import android.widget.RemoteViews
 import de.jamdevlab.bonanox.AppSettings
 import de.jamdevlab.bonanox.R
-import de.jamdevlab.bonanox.core.TimeCalc
 import de.jamdevlab.bonanox.core.TimerButtons
 import de.jamdevlab.bonanox.core.TimerState
+import de.jamdevlab.bonanox.formatClock
 import de.jamdevlab.bonanox.service.TimerService
 import de.jamdevlab.bonanox.service.TimerStore
 import de.jamdevlab.bonanox.ui.MainActivity
-import java.time.ZoneId
 
 /**
  * Base for all home screen widgets. Android tells widget types apart by their receiver class,
@@ -93,7 +92,7 @@ class TimerWidget : BaseTimerWidget() {
             views.countdown(R.id.widget_countdown, state)
             views.setTextViewText(
                 R.id.widget_ends_at,
-                context.getString(R.string.ends_at, TimeCalc.formatClock(state.endAt, ZoneId.systemDefault())),
+                context.getString(R.string.ends_at, context.formatClock(state.endAt)),
             )
             val buttons = settings.timerButtons
             BUTTON_IDS.forEachIndexed { i, id ->

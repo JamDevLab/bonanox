@@ -2,7 +2,7 @@
 
 <p><b>Funktionen</b></p>
 <ul>
-<li>Dauer am Drehregler einstellen (eine Umdrehung = 60 Minuten, mehrere Umdrehungen möglich) oder die Endzeit am Ziffernblatt wählen</li>
+<li>Dauer am Drehregler einstellen (eine Umdrehung = 60 Minuten, mehrere Umdrehungen möglich) oder die Endzeit am Zifferblatt wählen</li>
 <li>Eigene Schnellwahl für beide Modi</li>
 <li>Lautstärke über 15 bis 120 Sekunden ausblenden, danach wird sie wiederhergestellt</li>
 <li>Schaltet den Bildschirm ohne Bedienungshilfen-Dienst ab, Entsperren per Fingerabdruck funktioniert weiter. Geräteadministrator als Option.</li>

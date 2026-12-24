@@ -67,6 +67,7 @@ import de.jamdevlab.bonanox.LockMethod
 import de.jamdevlab.bonanox.R
 import de.jamdevlab.bonanox.core.ClockPresets
 import de.jamdevlab.bonanox.core.Presets
+import de.jamdevlab.bonanox.formatMinuteOfDay
 import de.jamdevlab.bonanox.service.TimerService
 import kotlin.math.roundToInt
 import androidx.compose.runtime.mutableIntStateOf
@@ -182,7 +183,7 @@ fun SettingsScreen(
                             InputChip(
                                 selected = false,
                                 onClick = { model.removeClockPreset(minuteOfDay) },
-                                label = { Text(formatMinuteOfDay(minuteOfDay), style = TabularStyle) },
+                                label = { Text(context.formatMinuteOfDay(minuteOfDay), style = TabularStyle) },
                                 trailingIcon = if (model.clockPresets.size > 1) {
                                     { Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.remove), Modifier.size(18.dp)) }
                                 } else null,

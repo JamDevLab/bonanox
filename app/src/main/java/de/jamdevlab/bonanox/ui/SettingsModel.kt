@@ -7,6 +7,7 @@ import de.jamdevlab.bonanox.Surfaces
 import de.jamdevlab.bonanox.core.ClockPresets
 import de.jamdevlab.bonanox.core.Presets
 import de.jamdevlab.bonanox.core.TimerButtons
+import de.jamdevlab.bonanox.service.TimerService
 import kotlin.properties.ReadWriteProperty
 import kotlin.reflect.KProperty
 
@@ -24,22 +25,22 @@ class SettingsModel(private val s: AppSettings, context: Context) {
     var clockMode by persisted(s.clockMode) { s.clockMode = it }
     var presets by persisted(s.presets) { s.presets = it; Surfaces.refresh(app) }
     var clockPresets by persisted(s.clockPresets) { s.clockPresets = it }
-    var timerButtons by persisted(s.timerButtons) { s.timerButtons = it; Surfaces.refresh(app) }
-    var keepNotification by persisted(s.keepNotification) { s.keepNotification = it }
+    var timerButtons by persisted(s.timerButtons) { s.timerButtons = it; Surfaces.refresh(app); TimerService.settingsChanged(app) }
+    var keepNotification by persisted(s.keepNotification) { s.keepNotification = it; TimerService.settingsChanged(app) }
     var landscape by persisted(s.landscape) { s.landscape = it }
-    var notificationMinutes by persisted(s.notificationMinutes) { s.notificationMinutes = it }
+    var notificationMinutes by persisted(s.notificationMinutes) { s.notificationMinutes = it; TimerService.settingsChanged(app) }
 
-    var fadeEnabled by persisted(s.fadeEnabled) { s.fadeEnabled = it }
-    var fadeSeconds by persisted(s.fadeSeconds) { s.fadeSeconds = it }
+    var fadeEnabled by persisted(s.fadeEnabled) { s.fadeEnabled = it; TimerService.settingsChanged(app) }
+    var fadeSeconds by persisted(s.fadeSeconds) { s.fadeSeconds = it; TimerService.settingsChanged(app) }
     var restoreVolume by persisted(s.restoreVolume) { s.restoreVolume = it }
     var lockEnabled by persisted(s.lockEnabled) { s.lockEnabled = it }
     var lockMethod by persisted(s.lockMethod) { s.lockMethod = it }
     var dimScreen by persisted(s.dimScreen) { s.dimScreen = it }
 
-    var shakeEnabled by persisted(s.shakeEnabled) { s.shakeEnabled = it }
-    var awakeEnabled by persisted(s.awakeEnabled) { s.awakeEnabled = it }
+    var shakeEnabled by persisted(s.shakeEnabled) { s.shakeEnabled = it; TimerService.settingsChanged(app) }
+    var awakeEnabled by persisted(s.awakeEnabled) { s.awakeEnabled = it; TimerService.settingsChanged(app) }
     var quickExtendMin by persisted(s.quickExtendMin) { s.quickExtendMin = it }
-    var attentiveMin by persisted(s.attentiveMin) { s.attentiveMin = it }
+    var attentiveMin by persisted(s.attentiveMin) { s.attentiveMin = it; TimerService.settingsChanged(app) }
 
     var designStyle by persisted(DesignStyle.fromName(s.designStyle)) { s.designStyle = it.name }
     var batteryHintDismissed by persisted(s.batteryHintDismissed) { s.batteryHintDismissed = it }

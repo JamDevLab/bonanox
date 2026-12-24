@@ -45,7 +45,9 @@ class AwakeWatcher(private val context: Context, private val onAwake: () -> Unit
 
     val isActive: Boolean get() = shakeOn || screenOn
 
+    /** Can be called again with other settings while it runs. */
     fun start(shake: Boolean, screen: Boolean) {
+        if ((shakeOn && !shake) || (screenOn && !screen)) stop()
         if (shake && !shakeOn) {
             val accel = sensors.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
             if (accel != null) {

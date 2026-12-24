@@ -11,6 +11,15 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 - The music still stops when Android delivers the timer's alarm more than two minutes late.
 - Starting a timer no longer opens the notification settings when notifications are not allowed.
 - Starting a new timer while the old one is ending no longer keeps other apps' audio blocked.
+- A running timer continues after a reboot or an app update.
+- "+10 min" also works while the timer is ending and the screen is about to turn off.
+- Changed settings (fade, shaking, notification) apply to a timer that is already running.
+- Times follow the 12-hour or 24-hour format of the phone.
+- A volume left over from an interrupted fade is no longer set when a later timer starts. After a reboot it is restored right away.
+
+### Security
+
+- Other apps can no longer start or change a timer through the invisible helper activity.
 
 ## [0.4.1] - 2026-12-19
 

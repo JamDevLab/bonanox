@@ -38,10 +38,4 @@ object TimeCalc {
 
     /** Formats a duration in whole minutes as "h:mm", e.g. 85 -> "1:25". */
     fun formatHoursMinutes(minutes: Int): String = "%d:%02d".format(minutes / 60, minutes % 60)
-
-    /** Formats an epoch time as "HH:mm" in [zone]. */
-    fun formatClock(epochMillis: Long, zone: ZoneId): String {
-        val t = Instant.ofEpochMilli(epochMillis).atZone(zone).toLocalTime()
-        return "%02d:%02d".format(t.hour, t.minute)
-    }
 }

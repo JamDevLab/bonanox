@@ -23,7 +23,7 @@ Bona Nox ist ein Sleep-Timer für Android für alle, die mit Musik, Podcasts ode
 ## Funktionen
 
 - **Countdown-Drehregler**: Eine Umdrehung sind 60 Minuten, mehrere Umdrehungen ergeben bis zu 12 h. Ein Tipp auf die Schnellwahl dreht den Regler mit einer kurzen Animation dorthin.
-- **Uhrzeit-Modus** als Alternative zum Countdown: Endzeit am Ziffernblatt ziehen, für eine genaue Uhrzeit antippen oder eigene Uhrzeit-Schnellwahl nutzen.
+- **Uhrzeit-Modus** als Alternative zum Countdown: Endzeit am Zifferblatt ziehen, für eine genaue Uhrzeit antippen oder eigene Uhrzeit-Schnellwahl nutzen.
 - **Auf einen Blick:** Eine Karte auf dem Startbildschirm zeigt die Schnellwahl und was am Timer-Ende passiert. Ein Tipp darauf öffnet diese Einstellungen.
 - **Optionales Ausblenden der Lautstärke** vor dem Pausieren. Wurde die Wiedergabe gestoppt, wird danach die ursprüngliche Lautstärke wiederhergestellt.
 - **Bildschirm abdunkeln** (optional): Der Bildschirm wird dunkler, während die Lautstärke sinkt.

@@ -13,6 +13,7 @@ import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import android.text.format.DateFormat
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -97,6 +98,8 @@ import de.jamdevlab.bonanox.core.DialMath
 import de.jamdevlab.bonanox.core.TimeCalc
 import de.jamdevlab.bonanox.core.TimerButtons
 import de.jamdevlab.bonanox.core.TimerState
+import de.jamdevlab.bonanox.formatClock
+import de.jamdevlab.bonanox.formatMinuteOfDay
 import de.jamdevlab.bonanox.lock.ScreenLocker
 import de.jamdevlab.bonanox.lock.ScreenOverlay
 import de.jamdevlab.bonanox.service.TimerService
@@ -343,6 +346,7 @@ private fun SetupPanel(
     onOpenSettings: () -> Unit,
     onStart: (Long) -> Unit,
 ) {
+    val context = LocalContext.current
     val zone = ZoneId.systemDefault()
     // Mode, duration and clock time are remembered as soon as they change, not only on start.
     var mode by rememberSaveable { mutableStateOf(if (model.clockMode) Mode.CLOCK else Mode.DURATION) }
@@ -395,7 +399,7 @@ private fun SetupPanel(
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Spacer(Modifier.height(8.dp))
                     Text(
-                        stringResource(R.string.until_clock, TimeCalc.formatClock(now + minutes * 60_000L, zone)),
+                        stringResource(R.string.until_clock, context.formatClock(now + minutes * 60_000L)),
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.secondary,
                     )
@@ -418,7 +422,11 @@ private fun SetupPanel(
                         .padding(horizontal = 16.dp, vertical = 8.dp),
                 ) {
                     // A bit smaller than in duration mode, so it fits between the 9 and the 3 of the face.
-                    Text(formatMinuteOfDay(clockMinuteOfDay), style = MaterialTheme.typography.displayMedium)
+                    // "11:30 PM" is wider still, so it gets a smaller size.
+                    Text(
+                        context.formatMinuteOfDay(clockMinuteOfDay),
+                        style = if (DateFormat.is24HourFormat(context)) MaterialTheme.typography.displayMedium else MaterialTheme.typography.headlineLarge,
+                    )
                     Spacer(Modifier.height(8.dp))
                     Text(
                         stringResource(R.string.in_duration, formatDuration(TimeCalc.millisUntil(now, clockTime, zone))),
@@ -443,7 +451,7 @@ private fun SetupPanel(
                 if (mode == Mode.DURATION) {
                     PresetRow(model.presets, selected = minutes, label = { "$it" }) { minutes = it }
                 } else {
-                    PresetRow(model.clockPresets, selected = clockMinuteOfDay, label = ::formatMinuteOfDay) { clockMinuteOfDay = it }
+                    PresetRow(model.clockPresets, selected = clockMinuteOfDay, label = context::formatMinuteOfDay) { clockMinuteOfDay = it }
                 }
                 HorizontalDivider(Modifier.padding(vertical = if (wide) 8.dp else 16.dp), color = MaterialTheme.colorScheme.outlineVariant)
                 EndActions(model, wide, onClick = onOpenSettings)
@@ -496,7 +504,6 @@ private fun RunningPanel(
 ) {
     val buttons = model.timerButtons
     val context = LocalContext.current
-    val zone = ZoneId.systemDefault()
     // Smoothly animate the ring when the timer is extended (progress jumps up).
     val progress by animateFloatAsState(state.progress(now), label = "progress")
 
@@ -523,7 +530,7 @@ private fun RunningPanel(
                 Text(TimeCalc.formatRemaining(state.remainingMs(now)), style = MaterialTheme.typography.displayLarge)
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    stringResource(R.string.ends_at, TimeCalc.formatClock(state.endAt, zone)),
+                    stringResource(R.string.ends_at, context.formatClock(state.endAt)),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
