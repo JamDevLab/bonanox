@@ -6,6 +6,12 @@ Alle nennenswerten Änderungen werden hier dokumentiert. Das Format folgt [Keep 
 
 ## [Unreleased]
 
+### Behoben
+
+- Die Musik stoppt auch dann noch, wenn Android den Alarm des Timers mehr als zwei Minuten zu spät zustellt.
+- Beim Start eines Timers öffnen sich nicht mehr die Benachrichtigungseinstellungen, wenn Benachrichtigungen nicht erlaubt sind.
+- Ein neuer Timer, der während des Endes des alten startet, blockiert den Ton anderer Apps nicht mehr.
+
 ## [0.4.1] - 2026-12-19
 
 ### Behoben
@@ -96,7 +102,8 @@ Alle nennenswerten Änderungen werden hier dokumentiert. Das Format folgt [Keep 
   - Keine Internet-Berechtigung
   - Keine Werbung, kein Tracking
 
-[Unreleased]: https://github.com/JamDevLab/bonanox/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/JamDevLab/bonanox/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/JamDevLab/bonanox/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/JamDevLab/bonanox/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/JamDevLab/bonanox/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/JamDevLab/bonanox/compare/v0.2.0...v0.3.0
