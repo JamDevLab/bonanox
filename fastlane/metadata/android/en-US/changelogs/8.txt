@@ -1,0 +1,1 @@
+Fixed: the music also stops when Android delivers the alarm late, a running timer continues after a reboot or app update, changed settings apply to a running timer, and times follow the 12-hour or 24-hour format of the phone.

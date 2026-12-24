@@ -1,0 +1,1 @@
+Behoben: Die Musik stoppt auch, wenn Android den Alarm verspätet zustellt, ein laufender Timer läuft nach einem Neustart oder App-Update weiter, geänderte Einstellungen gelten auch für einen laufenden Timer, und Uhrzeiten folgen dem 12- oder 24-Stunden-Format des Handys.

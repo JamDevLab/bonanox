@@ -6,6 +6,8 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-25
+
 ### Fixed
 
 - The music still stops when Android delivers the timer's alarm more than two minutes late.
@@ -111,7 +113,8 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
   - No internet permission
   - No ads, no tracking
 
-[Unreleased]: https://github.com/JamDevLab/bonanox/compare/v0.4.1...HEAD
+[Unreleased]: https://github.com/JamDevLab/bonanox/compare/v0.4.2...HEAD
+[0.4.2]: https://github.com/JamDevLab/bonanox/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/JamDevLab/bonanox/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/JamDevLab/bonanox/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/JamDevLab/bonanox/compare/v0.3.0...v0.3.1
