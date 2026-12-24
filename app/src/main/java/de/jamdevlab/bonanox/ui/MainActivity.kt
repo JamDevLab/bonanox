@@ -170,9 +170,11 @@ internal fun HomeScreen(model: SettingsModel, previewIssues: List<SetupIssue>? =
     val adminActive = remember(resumeCount, showSettings) { ScreenLocker.isAdminActive(context) }
     val overlayAllowed = remember(resumeCount, showSettings) { ScreenOverlay.canDraw(context) }
 
+    // Only the setup hint may lead to the system settings; starting a timer must not leave the app.
+    var fromHint by remember { mutableStateOf(false) }
     val notificationPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         resumeCount++
-        if (!granted) {
+        if (!granted && fromHint) {
             // Denied twice: Android no longer shows the dialog, so send the user to the settings page.
             context.safeStart(
                 Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
@@ -267,7 +269,10 @@ internal fun HomeScreen(model: SettingsModel, previewIssues: List<SetupIssue>? =
                             onAction = {
                                 when (issue) {
                                     SetupIssue.NOTIFICATIONS ->
-                                        if (Build.VERSION.SDK_INT >= 33) notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                                        if (Build.VERSION.SDK_INT >= 33) {
+                                            fromHint = true
+                                            notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                                        }
                                     SetupIssue.EXACT_ALARM -> context.safeStart(exactAlarmIntent(context))
                                     SetupIssue.BATTERY -> context.safeStart(batteryIntent(context))
                                     SetupIssue.LOCK -> when (model.lockMethod) {
@@ -311,6 +316,7 @@ internal fun HomeScreen(model: SettingsModel, previewIssues: List<SetupIssue>? =
                             onOpenSettings = { settingsAtEnd = true; showSettings = true },
                         ) { ms ->
                             if (Build.VERSION.SDK_INT >= 33 && SetupIssue.NOTIFICATIONS in issues) {
+                                fromHint = false
                                 notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
                             }
                             TimerService.start(context, ms)

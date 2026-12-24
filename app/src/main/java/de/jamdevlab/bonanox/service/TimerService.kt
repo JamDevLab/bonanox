@@ -111,6 +111,7 @@ class TimerService : Service() {
             }
             else -> {
                 // ACTION_WAKE from the alarm, or a resume from the UI after the process was restarted.
+                TimerStore.loadForAlarm(this)
                 goForeground()
                 if (TimerStore.state.value is TimerState.Running) onStateChanged() else stopTimer()
             }

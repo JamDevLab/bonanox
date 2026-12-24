@@ -39,12 +39,16 @@ class MediaController(context: Context) {
             .setOnAudioFocusChangeListener { }
             .build()
         audio.requestAudioFocus(request)
-        sendPauseKey()
-        delay(1_000)
-        // Some players need a second nudge (e.g. while buffering).
-        if (audio.isMusicActive) sendPauseKey()
-        delay(300)
-        audio.abandonAudioFocusRequest(request)
+        try {
+            sendPauseKey()
+            delay(1_000)
+            // Some players need a second nudge (e.g. while buffering).
+            if (audio.isMusicActive) sendPauseKey()
+            delay(300)
+        } finally {
+            // Also when a new timer cancels this.
+            audio.abandonAudioFocusRequest(request)
+        }
     }
 
     private fun sendPauseKey() {

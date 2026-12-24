@@ -88,6 +88,15 @@ class TimerLogicTest {
     }
 
     @Test
+    fun restoreDropsOnlyTimersThatEndedTooLongAgo() {
+        val running = TimerState.Running(min, 10 * min)
+        assertEquals(running, TimerLogic.restore(min, 10 * min, now = 5 * min, maxLateMs = 2 * min))
+        assertEquals(TimerState.Idle, TimerLogic.restore(min, 10 * min, now = 13 * min, maxLateMs = 2 * min))
+        assertEquals(running, TimerLogic.restore(min, 10 * min, now = 13 * min, maxLateMs = 60 * min))
+        assertEquals(TimerState.Idle, TimerLogic.restore(0, 0, now = 0, maxLateMs = 60 * min))
+    }
+
+    @Test
     fun attentiveWindow() {
         val s = TimerLogic.start(now = 0, durationMs = 10 * min)
         assertFalse(TimerLogic.isAttentive(s, 7 * min, fadeMs = min, windowMs = 2 * min))

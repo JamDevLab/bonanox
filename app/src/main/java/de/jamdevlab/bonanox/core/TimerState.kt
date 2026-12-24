@@ -65,6 +65,11 @@ object TimerLogic {
         }
     }
 
+    /** The stored timer, or idle if there is none or it ended more than [maxLateMs] ago. */
+    fun restore(startedAt: Long, endAt: Long, now: Long, maxLateMs: Long): TimerState =
+        if (startedAt > 0 && endAt > startedAt && endAt >= now - maxLateMs) TimerState.Running(startedAt, endAt)
+        else TimerState.Idle
+
     /**
      * True in the last [windowMs] before the end (and during the fade): the "is the user still awake?"
      * window in which shaking or turning on the screen extends the timer.

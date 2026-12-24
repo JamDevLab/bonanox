@@ -3,6 +3,7 @@ package de.jamdevlab.bonanox.service
 import android.content.Context
 import androidx.core.content.edit
 import de.jamdevlab.bonanox.Surfaces
+import de.jamdevlab.bonanox.core.TimerLogic
 import de.jamdevlab.bonanox.core.TimerState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -28,16 +29,26 @@ object TimerStore {
     fun load(context: Context) {
         if (loaded) return
         loaded = true
-        val p = prefs(context)
-        val start = p.getLong(KEY_START, 0)
-        val end = p.getLong(KEY_END, 0)
         // A timer that ended long ago (e.g. the phone was rebooted) must not suddenly pause and lock
         // when the app is opened the next day, so it is dropped.
-        val stale = end < System.currentTimeMillis() - STALE_AFTER_MS
-        _state.value = if (end > start && start > 0 && !stale) TimerState.Running(start, end) else TimerState.Idle
+        _state.value = stored(context, STALE_AFTER_MS)
+    }
+
+    /**
+     * For the timer's own alarm: without the exact-alarm permission Android may deliver it many minutes
+     * late to a new process, where [load] has already dropped the timer. The music must still stop.
+     */
+    fun loadForAlarm(context: Context) {
+        if (_state.value == TimerState.Idle) _state.value = stored(context, ALARM_LATE_MS)
+    }
+
+    private fun stored(context: Context, maxLateMs: Long): TimerState {
+        val p = prefs(context)
+        return TimerLogic.restore(p.getLong(KEY_START, 0), p.getLong(KEY_END, 0), System.currentTimeMillis(), maxLateMs)
     }
 
     private const val STALE_AFTER_MS = 2 * 60_000L
+    private const val ALARM_LATE_MS = 60 * 60_000L
 
     fun set(context: Context, newState: TimerState) {
         _state.value = newState
